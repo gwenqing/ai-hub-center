@@ -7,6 +7,7 @@ import { QuickStartSection } from '@/shared/components/quick-start'
 import { useSearchSkills } from '@/shared/hooks/use-skill-queries'
 import { normalizeSearchQuery } from '@/shared/lib/search-query'
 import { Button } from '@/shared/ui/button'
+import { BRAND } from '@/shared/brand'
 
 export function HomePage() {
   const { t } = useTranslation()
@@ -36,7 +37,7 @@ export function HomePage() {
       <div className="text-center space-y-8 py-16 animate-fade-up">
         <div className="space-y-4">
           <h1 className="text-6xl md:text-7xl lg:text-8xl font-bold text-brand-gradient leading-tight">
-            SkillHub
+            {BRAND.name}
           </h1>
           <p className="text-xl md:text-2xl max-w-2xl mx-auto" style={{ color: 'hsl(var(--text-secondary))' }}>
             {t('home.subtitle')}

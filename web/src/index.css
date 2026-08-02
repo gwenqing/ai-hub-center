@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    /* SkillHub — 浅色主题 (indigo-violet brand) */
+    /* AI 资源中心 — 浅色主题 (indigo-violet brand) */
     --background: 210 20% 98%;
     --foreground: 220 26% 14%;
     --card: 0 0% 100%;
@@ -36,7 +36,7 @@
     --success: 160 60% 45%;
     --warning: 38 92% 58%;
 
-    /* Brand — Nexus 企业版：靛蓝 → 青色，比原紫色更沉稳 */
+    /* Brand — AI 资源中心：靛蓝 → 青色，比原紫色更沉稳 */
     --brand-start: #4F46E5;
     --brand-end: #0EA5E9;
     --brand-gradient: linear-gradient(135deg, #4F46E5 0%, #0EA5E9 100%);

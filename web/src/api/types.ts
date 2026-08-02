@@ -156,6 +156,9 @@ export interface BatchMemberResponse {
   results: BatchMemberResult[]
 }
 
+// Resource types
+export type ResourceType = 'SKILL' | 'MCP' | 'PLUGIN'
+
 // Skill types
 export interface SkillSummary {
   id: number
@@ -175,6 +178,7 @@ export interface SkillSummary {
   publishedVersion?: SkillLifecycleVersion
   ownerPreviewVersion?: SkillLifecycleVersion
   resolutionMode?: string
+  resourceType?: ResourceType
 }
 
 export type LabelItem = Omit<components['schemas']['SkillLabelDto'], 'slug' | 'type' | 'displayName'> & {
@@ -250,6 +254,7 @@ export interface SkillDetail {
   ownerPreviewVersion?: SkillLifecycleVersion
   ownerPreviewReviewComment?: string
   resolutionMode?: string
+  resourceType?: ResourceType
 }
 
 export interface SubmitPromotionRequest {

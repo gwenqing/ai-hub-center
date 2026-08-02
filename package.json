@@ -1,8 +1,8 @@
 {
-  "name": "nexus",
+  "name": "ai-hub-center",
   "version": "0.1.0",
   "private": true,
-  "description": "企业级 Skill / MCP / Plugin 统一能力市场（Nexus，基于 iFLYTEK SkillHub 二次开发）",
+  "description": "企业级 Skill / MCP / Plugin 统一能力市场（基于 iFLYTEK SkillHub 二次开发）",
   "packageManager": "pnpm@10.11.0",
   "engines": {
     "node": ">=20.0.0",

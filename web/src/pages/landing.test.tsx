@@ -16,7 +16,7 @@ vi.mock('react-i18next', async () => {
 })
 
 vi.mock('@/shared/brand', () => ({
-  BRAND: { name: '资源中心', initial: '资' },
+  BRAND: { name: 'AI 资源中心', initial: 'AI' },
 }))
 
 vi.mock('@/shared/components/landing-quick-start', () => ({

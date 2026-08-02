@@ -4,6 +4,7 @@ import { useParams, useNavigate, useRouterState, useSearch } from '@tanstack/rea
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { ArrowLeft, ArrowUpCircle, ChevronDown, ChevronUp, Clock, Folder, Globe, Lock, RefreshCw, ShieldCheck, Terminal, User, Users } from 'lucide-react'
 import { MarkdownRenderer } from '@/features/skill/markdown-renderer'
+import { ResourceTypeBadge } from '@/features/skill/resource-type-badge'
 import { resolvePackageRelativeLink } from '@/features/skill/package-relative-link'
 import { FileTree } from '@/features/skill/file-tree'
 import { FilePreviewDialog } from '@/features/skill/file-preview-dialog'
@@ -776,7 +777,8 @@ export function SkillDetailPage() {
             <ArrowLeft className="h-4 w-4" />
             {t('skillDetail.back')}
           </Button>
-          <div className="flex items-center gap-3 mb-1">
+          <div className="flex flex-wrap items-center gap-3 mb-1">
+            <ResourceTypeBadge type={skill.resourceType} />
             <NamespaceBadge type="GLOBAL" name={namespace} />
             {skill.status && (
               <span className={cn(

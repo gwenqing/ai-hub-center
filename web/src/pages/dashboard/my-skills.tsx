@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useLocation, useNavigate, useSearch } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '@/features/auth/use-auth'
+import { ResourceTypeBadge } from '@/features/skill/resource-type-badge'
 import { Button } from '@/shared/ui/button'
 import { Card } from '@/shared/ui/card'
 import { Input } from '@/shared/ui/input'
@@ -367,9 +368,12 @@ export function MySkillsPage() {
                   >
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
-                        <h3 className="font-semibold font-heading text-lg mb-1 group-hover:text-primary transition-colors">
-                          {skill.displayName}
-                        </h3>
+                        <div className="mb-1 flex flex-wrap items-center gap-2">
+                          <h3 className="font-semibold font-heading text-lg group-hover:text-primary transition-colors">
+                            {skill.displayName}
+                          </h3>
+                          <ResourceTypeBadge type={skill.resourceType} />
+                        </div>
                         {skill.summary && (
                           <p className="text-sm text-muted-foreground mb-3 leading-relaxed">{skill.summary}</p>
                         )}

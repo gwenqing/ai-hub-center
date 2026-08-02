@@ -6,9 +6,9 @@
  */
 export const BRAND = {
   /** 界面显示的名字 */
-  name: '资源中心',
+  name: 'AI 资源中心',
   /** Logo 方块里的字 */
-  initial: '资',
+  initial: 'AI',
 } as const
 
 /** 主色渐变：靛蓝 → 青色 */

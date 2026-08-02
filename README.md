@@ -1,11 +1,11 @@
-# Nexus
+# AI 资源中心
 
 > 企业级 Skill / MCP / Plugin 统一能力市场  
 > 基于[科大讯飞 SkillHub](https://github.com/iflytek/skillhub) 二次开发，Apache-2.0 许可证
 
-**Nexus** 是公司内部的 AI 能力枢纽：Skill、MCP、Plugin 在这里汇聚，Codex、Claude Code、Cursor、OpenClaw 等 Agent 与 IDE 从这里取用。
+**AI 资源中心**是公司内部的能力枢纽：Skill、MCP、Plugin 在这里汇聚，Codex、Claude Code、Cursor、OpenClaw 等 Agent 与 IDE 从这里取用。
 
-面向 Codex、Claude Code、Cursor、OpenClaw 等 Agent 和 IDE，提供 Skill 能力的发现、安装、审核、版本管理和使用统计服务。平台分三期建设：第一期 Skill 市场、第二期 MCP 市场、第三期 Plugin 市场。
+面向 Codex、Claude Code、Cursor、OpenClaw 等 Agent 和 IDE，提供 AI 资源的发现、安装、审核、版本管理和使用统计服务。平台分三期建设：第一期 Skill 市场、第二期 MCP 市场、第三期 Plugin 市场。
 
 ## 目录
 
@@ -46,11 +46,11 @@ flowchart TD
 
 ### 第二期（规划）：MCP 市场
 
-SkillHub 增加 MCP 类型，引入 ToolHive 作为 MCP 安装与运行引擎：
+AI 资源中心增加 MCP 类型，引入 ToolHive 作为 MCP 安装与运行引擎：
 
 ```mermaid
 flowchart LR
-    HUB["SkillHub 平台"] --> CLI["企业 CLI"]
+    HUB["AI 资源中心"] --> CLI["企业 CLI"]
     CLI --> SKILL["Skill 安装"]
     CLI --> ENGINE["ToolHive 引擎"]
     ENGINE --> MCP["MCP 安装与运行"]
@@ -58,7 +58,7 @@ flowchart LR
 
 ### 第三期（规划）：Plugin 市场
 
-SkillHub 增加 Plugin 类型，复用 ToolHive Plugin Adapter，Claude Code / Codex Plugin 优先支持。
+AI 资源中心增加 Plugin 类型，复用 ToolHive Plugin Adapter，Claude Code / Codex Plugin 优先支持。
 
 ---
 

@@ -6,6 +6,7 @@ import { NamespaceBadge } from '@/shared/components/namespace-badge'
 import { getHeadlineVersion } from '@/shared/lib/skill-lifecycle'
 import { formatCompactCount } from '@/shared/lib/number-format'
 import { Bookmark } from 'lucide-react'
+import { ResourceTypeBadge } from './resource-type-badge'
 
 interface SkillCardProps {
   skill: SkillSummary
@@ -43,10 +44,13 @@ export function SkillCard({ skill, onClick, highlightStarred = true }: SkillCard
     >
       <div className="flex h-full flex-col">
         <div className="flex items-start justify-between mb-3">
-          <div className="space-y-2">
-            <h3 className="font-semibold text-lg group-hover:text-primary transition-colors" style={{ color: 'hsl(var(--foreground))' }}>
-              {skill.displayName}
-            </h3>
+          <div className="min-w-0 space-y-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="font-semibold text-lg group-hover:text-primary transition-colors" style={{ color: 'hsl(var(--foreground))' }}>
+                {skill.displayName}
+              </h3>
+              <ResourceTypeBadge type={skill.resourceType} />
+            </div>
           </div>
           <div className="flex items-center gap-2">
             <NamespaceBadge type="DEPARTMENT" name={`@${skill.namespace}`} />

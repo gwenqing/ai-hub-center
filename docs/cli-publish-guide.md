@@ -33,7 +33,7 @@ CI 工作流（`.github/workflows/release-cli.yml`）在收到 `cli-v*` 格式�
 
 | 方式 | 操作 | 适用场景 |
 |------|------|----------|
-| A. 改包名（推荐） | 改为 `@gwenqing/skillhub` 或 `skillhub-nexus` | 作为独立产品发布 |
+| A. 改包名（推荐） | 改为 `@gwenqing/ai-hub-cli` 或 `ai-resource-hub-cli` | 作为独立产品发布 |
 | B. 跳过 npm 发布 | CI 手动触发时勾选 `skip_npm=true` | 只要 GitHub Release，不上 npm |
 | C. 用上游 npm 包 | 不改包名，本地 `npm link` 测试，不走 CI 发布 | 纯本地调试 |
 

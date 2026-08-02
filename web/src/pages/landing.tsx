@@ -19,8 +19,8 @@ import type { SkillSummary } from '@/api/types'
 const SEARCH_SUGGESTIONS = ['development', 'automation', 'documents', 'research'] as const
 
 /**
- * 公司内部技能中心首页。
- * 目标：同事打开就能找到技能、装上用起来。
+ * 公司内部 AI 资源中心首页。
+ * 目标：同事打开就能找到资源、装上用起来。
  * 没有推销内容。
  */
 export function LandingPage() {
