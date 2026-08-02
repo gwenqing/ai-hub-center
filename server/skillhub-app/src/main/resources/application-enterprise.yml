@@ -1,0 +1,47 @@
+# 企业扩展 Spring Profile
+# 激活方式：SPRING_PROFILES_ACTIVE=local,enterprise
+#
+# 此文件只配置企业扩展功能的开关和默认值。
+# 基础配置（数据库、Redis、存储）继续由 application-local.yml 或
+# 环境变量控制。
+
+skillhub:
+  enterprise:
+    # 四级权限（PERSONAL / PROJECT / DEPARTMENT / PUBLIC）
+    # false 时退回到原有三级权限逻辑，便于渐进上线
+    visibility-scope:
+      enabled: ${ENTERPRISE_VISIBILITY_SCOPE_ENABLED:true}
+
+    # 多维分类（人员角色 / 工程阶段 / 技术栈）
+    category:
+      enabled: ${ENTERPRISE_CATEGORY_ENABLED:true}
+
+    # 外部平台同步
+    external-adapter:
+      enabled: ${ENTERPRISE_EXTERNAL_ADAPTER_ENABLED:false}
+      # 全量同步间隔（cron 表达式）
+      sync-cron: ${ENTERPRISE_SYNC_CRON:0 0 2 * * *}
+
+    # 安装事件统计
+    install-events:
+      enabled: ${ENTERPRISE_INSTALL_EVENTS_ENABLED:true}
+      # 每日统计聚合任务（cron 表达式）
+      aggregate-cron: ${ENTERPRISE_AGGREGATE_CRON:0 30 1 * * *}
+      # 排行榜快照生成任务
+      ranking-cron: ${ENTERPRISE_RANKING_CRON:0 0 3 * * *}
+
+    # 公司 RAM 同步（提供用户组织关系）
+    ram:
+      enabled: ${ENTERPRISE_RAM_ENABLED:false}
+      base-url: ${ENTERPRISE_RAM_BASE_URL:}
+      app-id: ${ENTERPRISE_RAM_APP_ID:}
+      app-secret: ${ENTERPRISE_RAM_APP_SECRET:}
+      # 增量同步间隔
+      sync-cron: ${ENTERPRISE_RAM_SYNC_CRON:0 */30 * * * *}
+
+    # 公司 SSO（OIDC 接入，优先级高于 GitHub/GitLab OAuth2）
+    sso:
+      enabled: ${ENTERPRISE_SSO_ENABLED:false}
+      issuer-uri: ${SSO_ISSUER_URI:}
+      client-id: ${SSO_CLIENT_ID:}
+      client-secret: ${SSO_CLIENT_SECRET:}

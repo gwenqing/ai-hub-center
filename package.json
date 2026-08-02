@@ -1,0 +1,54 @@
+{
+  "name": "nexus",
+  "version": "0.1.0",
+  "private": true,
+  "description": "企业级 Skill / MCP / Plugin 统一能力市场（Nexus，基于 iFLYTEK SkillHub 二次开发）",
+  "packageManager": "pnpm@10.11.0",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=10"
+  },
+  "scripts": {
+    "doctor": "node scripts/dev/doctor.mjs",
+    "dev": "node scripts/dev/run.mjs",
+    "dev:server": "node scripts/dev/run.mjs server",
+    "dev:web": "node scripts/dev/run.mjs web",
+    "dev:scanner": "node scripts/dev/run.mjs scanner",
+    "mw:up": "node scripts/dev/middleware.mjs up",
+    "mw:down": "node scripts/dev/middleware.mjs down",
+    "mw:status": "node scripts/dev/middleware.mjs status",
+    "db:init": "node scripts/dev/db.mjs init",
+    "db:migrate": "node scripts/dev/db.mjs migrate",
+    "db:info": "node scripts/dev/db.mjs info",
+    "db:reset": "node scripts/dev/db.mjs reset",
+    "build": "node scripts/dev/build.mjs",
+    "build:server": "node scripts/dev/build.mjs server",
+    "build:web": "pnpm --filter skillhub-web run build",
+    "build:cli": "pnpm --filter @astron-team/skillhub run build",
+    "test": "node scripts/dev/test.mjs",
+    "test:server": "node scripts/dev/test.mjs server",
+    "test:web": "pnpm --filter skillhub-web run test",
+    "test:cli": "pnpm --filter @astron-team/skillhub run test",
+    "typecheck": "pnpm --filter skillhub-web run typecheck",
+    "lint": "pnpm --filter skillhub-web run lint",
+    "generate-api": "pnpm --filter skillhub-web run generate-api"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ],
+    "overrides": {
+      "vite@<6.4.3": "^6.4.3",
+      "esbuild@<0.28.1": "^0.28.1",
+      "js-yaml@<4.2.0": "^4.2.0",
+      "undici@<7.28.0": "^7.28.0",
+      "@babel/core@<7.29.6": "^7.29.6",
+      "postcss@<8.5.10": "^8.5.10",
+      "picomatch@<2.3.2": "^2.3.2",
+      "picomatch@>=4.0.0 <4.0.4": "^4.0.4",
+      "flatted@<3.4.2": "^3.4.2",
+      "brace-expansion@<1.1.13": "^1.1.13",
+      "brace-expansion@>=2.0.0 <2.0.3": "^2.0.3"
+    }
+  }
+}
