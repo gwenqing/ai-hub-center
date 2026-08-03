@@ -44,6 +44,8 @@ import type {
   LabelDefinition,
   LabelItem,
   BatchMemberResponse,
+  FeishuQrConfig,
+  FeishuLoginRequest,
 } from './types'
 import { ApiError } from '@/shared/lib/api-error'
 import i18n from '@/i18n/config'
@@ -301,6 +303,20 @@ export async function getCurrentUser(): Promise<User | null> {
 
 export const authApi = {
   getMe: getCurrentUser,
+
+  async fetchFeishuQrConfig(): Promise<FeishuQrConfig> {
+    return fetchJson<FeishuQrConfig>('/api/v1/auth/feishu/qr-config')
+  },
+
+  async feishuLogin(request: FeishuLoginRequest): Promise<User> {
+    return fetchJson<User>('/api/v1/auth/feishu/login', {
+      method: 'POST',
+      headers: await ensureCsrfHeaders({
+        'Content-Type': 'application/json',
+      }),
+      body: JSON.stringify(request),
+    })
+  },
 
   async getProviders(returnTo?: string): Promise<OAuthProvider[]> {
     const params = returnTo ? `?returnTo=${encodeURIComponent(returnTo)}` : ''
@@ -1361,9 +1377,6 @@ export const notificationApi = {
 }
 
 export const enterpriseApi = {
-  async listCategories(): Promise<import('./types').CategoryDimension[]> {
-    return fetchJson<import('./types').CategoryDimension[]>(`${WEB_API_PREFIX}/enterprise/categories`)
-  },
   async getStats(): Promise<import('./types').PortalStats> {
     return fetchJson<import('./types').PortalStats>(`${WEB_API_PREFIX}/enterprise/stats`)
   },

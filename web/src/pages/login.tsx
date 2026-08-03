@@ -7,9 +7,11 @@ import { LoginButton } from '@/features/auth/login-button'
 import { SessionBootstrapEntry } from '@/features/auth/session-bootstrap-entry'
 import { useAuthMethods } from '@/features/auth/use-auth-methods'
 import { usePasswordLogin } from '@/features/auth/use-password-login'
+import { FeishuQrLogin } from '@/features/auth/feishu-qr-login'
 import { Button } from '@/shared/ui/button'
 import { Input } from '@/shared/ui/input'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/tabs'
+import { cn } from '@/shared/lib/utils'
 
 /**
  * Authentication entry page.
@@ -37,6 +39,8 @@ export function LoginPage() {
       method.methodType === 'DIRECT_PASSWORD' && method.provider === directAuthConfig.provider)
     : undefined
   const bootstrapMethod = authMethods?.find((method) => method.methodType === 'SESSION_BOOTSTRAP')
+  const feishuMethod = authMethods?.find((method) =>
+    method.methodType === 'QR_CODE' && method.provider === 'feishu')
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -89,9 +93,10 @@ export function LoginPage() {
             />
 
             <Tabs defaultValue="password" className="space-y-6">
-              <TabsList className="grid w-full grid-cols-2">
+              <TabsList className={cn('grid w-full', feishuMethod ? 'grid-cols-3' : 'grid-cols-2')}>
                 <TabsTrigger value="password">{t('login.tabPassword')}</TabsTrigger>
                 <TabsTrigger value="oauth">{t('login.tabOAuth')}</TabsTrigger>
+                {feishuMethod ? <TabsTrigger value="feishu">{t('login.tabFeishu')}</TabsTrigger> : null}
               </TabsList>
 
               <TabsContent value="password">
@@ -185,6 +190,12 @@ export function LoginPage() {
                 </p>
                 <LoginButton returnTo={returnTo} />
               </TabsContent>
+
+              {feishuMethod ? (
+                <TabsContent value="feishu">
+                  <FeishuQrLogin />
+                </TabsContent>
+              ) : null}
             </Tabs>
           </div>
         </div>

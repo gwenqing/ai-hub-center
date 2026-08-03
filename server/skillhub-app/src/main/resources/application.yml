@@ -94,6 +94,13 @@ spring:
             enable: ${SPRING_MAIL_SMTP_STARTTLS_ENABLE:false}
 
 skillhub:
+  feishu:
+    enabled: ${SKILLHUB_FEISHU_ENABLED:false}
+    app-id: ${FEISHU_APP_ID:}
+    app-secret: ${FEISHU_APP_SECRET:}
+    redirect-uri: ${FEISHU_REDIRECT_URI:}
+    enterprise-domain: ${FEISHU_ENTERPRISE_DOMAIN:inovance.com}
+    api-base-url: ${FEISHU_API_BASE_URL:https://open.feishu.cn}
   builtin-skills:
     enabled: ${SKILLHUB_BUILTIN_SKILLS_ENABLED:true}
   redis:

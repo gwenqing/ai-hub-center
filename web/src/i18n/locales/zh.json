@@ -12,25 +12,23 @@
   },
   "landing": {
     "hero": {
-      "title": "发现与分享 AI 资源",
-      "subtitle": "使用社区驱动的资源构建强大的 AI 代理",
-      "searchPlaceholder": "搜索资源...",
+      "title": "让好用的 AI 能力，成为每个人的生产力",
+      "subtitle": "把散落的最佳实践，沉淀为随取随用的 Skill、MCP 与 Plugin。一次发现，持续复用。",
+      "searchPlaceholder": "告诉我们你想完成什么...",
       "exploreSkills": "探索资源",
       "publishSkill": "发布资源"
     },
-    "searchSuggestions": "试试搜索",
+    "searchSuggestions": "从一个任务开始",
     "suggestions": {
-      "development": "开发工具",
-      "automation": "自动化工作流",
-      "documents": "文档处理",
-      "research": "研究分析"
+      "development": "审查一段代码",
+      "automation": "自动化重复工作",
+      "documents": "整理文档与汇报",
+      "research": "连接知识库"
     },
     "securityValue": "全流程",
     "securityLabel": "安全扫描与审核",
-    "categoryTitle": "按你的工作方式探索",
-    "categoryDescription": "从角色、研发流程和技术栈出发，快速缩小范围，找到真正适合团队的 Agent 资源。",
     "curated": "团队精选",
-    "fresh": "持续更新",
+    "fresh": "新鲜能力",
     "features": {
       "secure": {
         "title": "安全私密",
@@ -66,7 +64,39 @@
       "title": "为什么选择 AI 资源中心",
       "subtitle": "专为企业打造的私有化 Agent 资源管理平台"
     },
-    "badge": "企业级 Agent 资源注册中心",
+    "badge": "可信 · 可复用 · 可治理",
+    "permissionNote": "所见资源，均已按你的权限过滤",
+    "resourceTypes": {
+      "title": "三种资源形态，一套能力入口",
+      "description": "从可复用的工作方法，到实时系统连接，再到完整能力扩展。",
+      "available": "{{count}} 个可用",
+      "planned": "规划接入",
+      "skill": {
+        "title": "Skill",
+        "description": "把成熟的方法、知识与流程打包，让 Agent 拿来就能做事。"
+      },
+      "mcp": {
+        "title": "MCP",
+        "description": "让 AI 安全连接业务系统、数据和工具，获得实时行动能力。"
+      },
+      "plugin": {
+        "title": "Plugin",
+        "description": "组合多种能力，为 Agent 与 IDE 提供完整、可安装的扩展体验。"
+      }
+    },
+    "official": {
+      "eyebrow": "首选清单",
+      "title": "值得从这里开始",
+      "description": "经过认真遴选，兼顾可信度、通用性与持续维护，让每一次尝试更有把握。",
+      "empty": "首选清单正在持续完善，先去探索更多资源"
+    },
+    "popular": {
+      "eyebrow": "正在发生"
+    },
+    "stats": {
+      "eyebrow": "能力在流动",
+      "title": "每一次复用，都让好能力走得更远"
+    },
     "tagline": "发布、发现、管理",
     "taglineHighlight": " Agent 资源包",
     "description": "自托管的私有 Agent 资源注册平台，为团队提供安全、高效的共享与协作空间",
@@ -110,26 +140,26 @@
     "footerGithub": "GitHub",
     "footerCommunity": "社区",
     "quickStart": {
-      "title": "快速开始",
+      "title": "把能力带进你的工作流",
       "subtitle": "Quick Start",
-      "description": "选择你的使用方式，复制说明后继续完成接入",
+      "description": "选择你习惯的方式，几步完成接入，让资源真正开始工作",
       "tip": "💡 提示：访问资源详情页可获取带环境变量的一键复制安装命令",
       "tabs": {
-        "agent": "我是 Agent",
-        "human": "我是 Human",
-        "cli": "CLI"
+        "agent": "交给 Agent",
+        "human": "手动接入",
+        "cli": "使用 CLI"
       },
       "cli": {
         "description": "安装 SkillHub CLI 到本地，后续可运行 skillhub install 安装资源",
         "command": "npm i -g @astron-team/skillhub"
       },
       "agent": {
-        "description": "发送提示词给你的 Agent，以设置 AI 资源中心",
+        "description": "把这条指令发给你的 Agent，让它自动完成资源中心配置",
         "command": "阅读 https://www.example.com/registry/skill.md，并按照说明完成 AI 资源中心的配置",
         "commandTemplate": "阅读 {{url}}，并按照说明完成 AI 资源中心的配置"
       },
       "human": {
-        "description": "使用 CLI 工具查找和安装资源",
+        "description": "通过兼容工具搜索并安装需要的资源",
         "command": "npx clawhub search <keyword>"
       },
       "steps": {
@@ -151,14 +181,14 @@
     }
   },
   "home": {
-    "subtitle": "公司内部 Agent 资源中心",
+    "subtitle": "统一的 Agent 资源发现与复用中心",
     "description": "聚合团队可复用的能力，让每个人更快找到解决问题的资源",
-    "browseSkills": "探索资源",
+    "browseSkills": "开始探索",
     "publishSkill": "发布资源",
-    "popularTitle": "热门下载",
-    "popularDescription": "社区最受欢迎的资源",
-    "latestTitle": "最新发布",
-    "latestDescription": "刚刚发布的新资源",
+    "popularTitle": "大家正在用",
+    "popularDescription": "真实使用沉淀出的高频资源，也许正好解决你的下一个问题",
+    "latestTitle": "新鲜上架",
+    "latestDescription": "新的方法、新的连接、新的可能，持续加入资源中心",
     "viewAll": "查看全部 →",
     "quickStart": {
       "title": "快速开始",
@@ -227,6 +257,13 @@
     "subtitle": "选择一个方式登录以继续",
     "tabPassword": "账号密码",
     "tabOAuth": "OAuth",
+    "tabFeishu": "飞书扫码",
+    "feishuLoading": "正在加载飞书二维码...",
+    "feishuLoadFailed": "飞书二维码加载失败，请刷新后重试。",
+    "feishuHint": "请使用飞书扫码并确认授权",
+    "feishuCallbackTitle": "飞书登录",
+    "feishuCallbackWorking": "正在完成登录，请稍候...",
+    "feishuCallbackInvalid": "回调参数无效，请返回登录页重新扫码。",
     "username": "用户名",
     "password": "密码",
     "usernamePlaceholder": "输入用户名",
@@ -857,7 +894,6 @@
     "noExamplesDescription": "该资源暂未提供使用示例。在 SKILL.md 中添加 \"examples\" 字段即可在此展示。",
     "examplePrompt": "示例输入",
     "exampleExpected": "预期输出",
-    "categoriesSectionTitle": "分类",
     "loginToRate": "登录后可以收藏和评分",
     "install": "安装",
     "installMethodClawhub": "ClawHub CLI",
@@ -1239,7 +1275,7 @@
     "formatHint": "仅支持 .zip 格式"
   },
   "layout": {
-    "footerDescription": "企业内部 Agent 资源中心，让团队能力安全沉淀、持续复用"
+    "footerDescription": "统一的 Agent 资源中心，让可信能力安全沉淀、持续复用"
   },
   "nsReviews": {
     "title": "命名空间审核",
@@ -1611,15 +1647,9 @@
       "skills": "可用资源",
       "versions": "已发布版本",
       "downloads": "累计下载",
-      "contributors": "贡献者",
-      "categories": "分类条目"
-    },
-    "categories": {
-      "title": "按分类浏览",
-      "subtitle": "从人员角色、工程阶段、技术栈三个维度发现适合你的资源",
-      "dimensionTabs": "分类维度切换",
-      "skillCount": "{{count}} 个资源",
-      "noSkills": "暂无资源"
+      "installs": "累计安装",
+      "namespaces": "组织空间",
+      "contributors": "贡献者"
     }
   },
   "common": {

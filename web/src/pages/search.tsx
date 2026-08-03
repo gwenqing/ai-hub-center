@@ -11,7 +11,6 @@ import { EmptyState } from '@/shared/components/empty-state'
 import { Pagination } from '@/shared/components/pagination'
 import { useSearchSkills } from '@/shared/hooks/use-skill-queries'
 import { useVisibleLabels } from '@/shared/hooks/use-label-queries'
-import { useEnterpriseCategories } from '@/shared/hooks/use-enterprise-queries'
 import { useMyStars } from '@/shared/hooks/use-user-queries'
 import { formatNamespaceSearchInput, normalizeSearchQuery, parseNamespaceSearchInput } from '@/shared/lib/search-query'
 import { Button } from '@/shared/ui/button'
@@ -94,10 +93,6 @@ export function SearchPage() {
   const q = normalizeSearchQuery(searchParams.q || '')
   const namespace = (searchParams.namespace || '').replace(/^@/, '')
   const selectedLabel = searchParams.label || ''
-  // Categories are multi-select across dimensions (role + stage + tech stack),
-  // carried in the URL as a comma-separated list so links stay shareable.
-  const categoryParam = searchParams.category || ''
-  const selectedCategories = categoryParam ? categoryParam.split(',').filter(Boolean) : []
   const sort = searchParams.sort || 'newest'
   const page = searchParams.page ?? 0
   const starredOnly = searchParams.starredOnly ?? false
@@ -126,14 +121,12 @@ export function SearchPage() {
     q,
     namespace: namespace || undefined,
     label: selectedLabel || undefined,
-    category: selectedCategories.length > 0 ? selectedCategories.join(',') : undefined,
     sort,
     page,
     size: PAGE_SIZE,
     starredOnly,
   })
   const { data: labels } = useVisibleLabels()
-  const { data: categoryDimensions } = useEnterpriseCategories(!starredOnly)
   const {
     data: starredSkills,
     isLoading: isLoadingStarred,
@@ -172,28 +165,21 @@ export function SearchPage() {
   }
 
   const handleSortChange = (newSort: string) => {
-    navigate({ to: '/search', search: { q, namespace, label: selectedLabel, category: categoryParam || undefined, sort: newSort, page: 0, starredOnly } })
+    navigate({ to: '/search', search: { q, namespace, label: selectedLabel, sort: newSort, page: 0, starredOnly } })
   }
 
   const handlePageChange = (newPage: number) => {
     blurActiveElement()
-    navigate({ to: '/search', search: { q, namespace, label: selectedLabel, category: categoryParam || undefined, sort, page: newPage, starredOnly } })
+    navigate({ to: '/search', search: { q, namespace, label: selectedLabel, sort, page: newPage, starredOnly } })
   }
 
   const handleLabelToggle = (label: string) => {
     const nextLabel = selectedLabel === label ? '' : label
-    navigate({ to: '/search', search: { q, namespace, label: nextLabel, category: categoryParam || undefined, sort, page: 0, starredOnly } })
-  }
-
-  const handleCategoryToggle = (slug: string) => {
-    const next = selectedCategories.includes(slug)
-      ? selectedCategories.filter((s) => s !== slug)
-      : [...selectedCategories, slug]
-    navigate({ to: '/search', search: { q, namespace, label: selectedLabel, category: next.join(',') || undefined, sort, page: 0, starredOnly } })
+    navigate({ to: '/search', search: { q, namespace, label: nextLabel, sort, page: 0, starredOnly } })
   }
 
   const handleNamespaceClear = () => {
-    navigate({ to: '/search', search: { q, namespace: '', label: selectedLabel, category: categoryParam || undefined, sort, page: 0, starredOnly } })
+    navigate({ to: '/search', search: { q, namespace: '', label: selectedLabel, sort, page: 0, starredOnly } })
   }
 
   const handleStarredToggle = () => {
@@ -207,7 +193,7 @@ export function SearchPage() {
       return
     }
 
-    navigate({ to: '/search', search: { q, namespace, label: selectedLabel, category: categoryParam || undefined, sort, page: 0, starredOnly: !starredOnly } })
+    navigate({ to: '/search', search: { q, namespace, label: selectedLabel, sort, page: 0, starredOnly: !starredOnly } })
   }
 
   const handleSkillClick = (namespace: string, slug: string) => {
@@ -336,31 +322,6 @@ export function SearchPage() {
           ) : null}
         </div>
 
-        {/* Category dimension filters — one row per dimension */}
-        {!starredOnly && categoryDimensions && categoryDimensions.length > 0 && (
-          <div className="space-y-2">
-            {categoryDimensions.map((dim) => (
-              <div key={dim.slug} className="flex items-center gap-3 flex-wrap">
-                <span className="text-sm font-medium text-muted-foreground min-w-[5rem]">{dim.displayName}</span>
-                <div className="flex gap-2 flex-wrap">
-                  {dim.items.map((item) => (
-                    <Button
-                      key={item.slug}
-                      variant={selectedCategories.includes(item.slug) ? 'default' : 'outline'}
-                      size="sm"
-                      onClick={() => handleCategoryToggle(item.slug)}
-                    >
-                      {item.displayName}
-                      {item.skillCount > 0 && (
-                        <span className="ml-1 text-xs opacity-60">({item.skillCount})</span>
-                      )}
-                    </Button>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
       </div>
 
       {/* Results */}

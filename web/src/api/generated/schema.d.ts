@@ -1364,6 +1364,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/feishu/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["login_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/direct/login": {
         parameters: {
             query?: never;
@@ -1662,6 +1678,54 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["confirm"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/web/skills/{skillId}/telemetry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["reportEvent"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/cli/v1/skills/{skillId}/telemetry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["reportEvent_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/skills/{skillId}/telemetry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["reportEvent_2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2852,6 +2916,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/web/enterprise/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getStats"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/enterprise/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getStats_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/whoami": {
         parameters: {
             query?: never;
@@ -3036,6 +3132,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["me"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/feishu/qr-config": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["qrConfig"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3420,7 +3532,8 @@ export interface components {
         };
         UpdateMemberRoleRequest: {
             /** @enum {string} */
-            role: "OWNER" | "ADMIN" | "MEMBER" | "VIEWER";        };
+            role: "OWNER" | "ADMIN" | "MEMBER" | "VIEWER";
+        };
         ApiResponseMemberResponse: {
             /** Format: int32 */
             code?: number;
@@ -3747,7 +3860,8 @@ export interface components {
         MemberRequest: {
             userId: string;
             /** @enum {string} */
-            role: "OWNER" | "ADMIN" | "MEMBER" | "VIEWER";        };
+            role: "OWNER" | "ADMIN" | "MEMBER" | "VIEWER";
+        };
         ApiResponseBatchMemberResponse: {
             /** Format: int32 */
             code?: number;
@@ -3878,6 +3992,10 @@ export interface components {
             currentPassword: string;
             newPassword: string;
         };
+        FeishuLoginRequest: {
+            code: string;
+            state: string;
+        };
         DirectLoginRequest: {
             provider: string;
             username: string;
@@ -3993,6 +4111,24 @@ export interface components {
             /** Format: int64 */
             mergeRequestId: number;
         };
+        InstallEventReportRequest: {
+            eventId: string;
+            eventType: string;
+            /** Format: int64 */
+            versionId?: number;
+            client?: string;
+            scope?: string;
+            cliVersion?: string;
+        };
+        ApiResponseBoolean: {
+            /** Format: int32 */
+            code?: number;
+            msg?: string;
+            data?: boolean;
+            /** Format: date-time */
+            timestamp?: string;
+            requestId?: string;
+        };
         ApiResponseCliPublishResponse: {
             /** Format: int32 */
             code?: number;
@@ -4094,15 +4230,6 @@ export interface components {
             publishedVersion?: components["schemas"]["SkillLifecycleVersionResponse"];
             ownerPreviewVersion?: components["schemas"]["SkillLifecycleVersionResponse"];
             resolutionMode?: string;
-        };
-        ApiResponseBoolean: {
-            /** Format: int32 */
-            code?: number;
-            msg?: string;
-            data?: boolean;
-            /** Format: date-time */
-            timestamp?: string;
-            requestId?: string;
         };
         ApiResponseSkillRatingStatusResponse: {
             /** Format: int32 */
@@ -4311,6 +4438,10 @@ export interface components {
             status?: string;
             /** Format: int64 */
             downloadCount?: number;
+            /** Format: int64 */
+            installCount?: number;
+            /** Format: int64 */
+            callCount?: number;
             /** Format: int32 */
             starCount?: number;
             /** Format: int32 */
@@ -4640,6 +4771,29 @@ export interface components {
             /** Format: int32 */
             size?: number;
         };
+        ApiResponsePortalStatsDto: {
+            /** Format: int32 */
+            code?: number;
+            msg?: string;
+            data?: components["schemas"]["PortalStatsDto"];
+            /** Format: date-time */
+            timestamp?: string;
+            requestId?: string;
+        };
+        PortalStatsDto: {
+            /** Format: int64 */
+            skillCount?: number;
+            /** Format: int64 */
+            publishedVersionCount?: number;
+            /** Format: int64 */
+            downloadCount?: number;
+            /** Format: int64 */
+            installCount?: number;
+            /** Format: int64 */
+            contributorCount?: number;
+            /** Format: int64 */
+            namespaceCount?: number;
+        };
         ClawHubWhoamiResponse: {
             user?: components["schemas"]["User"];
         };
@@ -4849,6 +5003,20 @@ export interface components {
             provider?: string;
             displayName?: string;
             actionUrl?: string;
+        };
+        ApiResponseFeishuQrConfigResponse: {
+            /** Format: int32 */
+            code?: number;
+            msg?: string;
+            data?: components["schemas"]["FeishuQrConfigResponse"];
+            /** Format: date-time */
+            timestamp?: string;
+            requestId?: string;
+        };
+        FeishuQrConfigResponse: {
+            appId?: string;
+            redirectUri?: string;
+            state?: string;
         };
         AdminUserSummaryResponse: {
             id?: string;
@@ -7930,6 +8098,30 @@ export interface operations {
             };
         };
     };
+    login_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeishuLoginRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseAuthMeResponse"];
+                };
+            };
+        };
+    };
     directLogin: {
         parameters: {
             query?: never;
@@ -8392,6 +8584,84 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ApiResponseMessageResponse"];
+                };
+            };
+        };
+    };
+    reportEvent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                skillId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InstallEventReportRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseBoolean"];
+                };
+            };
+        };
+    };
+    reportEvent_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                skillId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InstallEventReportRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseBoolean"];
+                };
+            };
+        };
+    };
+    reportEvent_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                skillId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InstallEventReportRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseBoolean"];
                 };
             };
         };
@@ -10257,6 +10527,46 @@ export interface operations {
             };
         };
     };
+    getStats: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePortalStatsDto"];
+                };
+            };
+        };
+    };
+    getStats_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePortalStatsDto"];
+                };
+            };
+        };
+    };
     whoami: {
         parameters: {
             query?: never;
@@ -10541,6 +10851,26 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ApiResponseAuthMeResponse"];
+                };
+            };
+        };
+    };
+    qrConfig: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseFeishuQrConfigResponse"];
                 };
             };
         };

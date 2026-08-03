@@ -105,10 +105,6 @@ vi.mock('@/shared/hooks/use-label-queries', () => ({
   }),
 }))
 
-vi.mock('@/shared/hooks/use-enterprise-queries', () => ({
-  useEnterpriseCategories: () => ({ data: [] }),
-}))
-
 vi.mock('@/shared/hooks/use-user-queries', () => ({
   useMyStars: () => ({
     data: [],

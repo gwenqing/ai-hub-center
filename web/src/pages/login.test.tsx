@@ -30,6 +30,10 @@ vi.mock('@/features/auth/login-button', () => ({
   LoginButton: () => null,
 }))
 
+vi.mock('@/features/auth/feishu-qr-login', () => ({
+  FeishuQrLogin: () => null,
+}))
+
 vi.mock('@/features/auth/session-bootstrap-entry', () => ({
   SessionBootstrapEntry: () => null,
 }))
@@ -59,6 +63,10 @@ vi.mock('@/shared/ui/tabs', () => ({
   TabsContent: ({ children }: { children: unknown }) => children,
   TabsList: ({ children }: { children: unknown }) => children,
   TabsTrigger: ({ children }: { children: unknown }) => children,
+}))
+
+vi.mock('@/shared/lib/utils', () => ({
+  cn: (...values: string[]) => values.filter(Boolean).join(' '),
 }))
 
 import { renderToStaticMarkup } from 'react-dom/server'

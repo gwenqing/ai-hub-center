@@ -21,7 +21,6 @@ export function PortalStats() {
     { key: 'versions', value: data?.publishedVersionCount },
     { key: 'downloads', value: data?.downloadCount },
     { key: 'contributors', value: data?.contributorCount },
-    { key: 'categories', value: data?.categoryItemCount },
   ] as const
 
   return (

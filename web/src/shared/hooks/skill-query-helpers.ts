@@ -19,10 +19,6 @@ export function buildSkillSearchUrl(params: SearchParams) {
     queryParams.append('label', params.label)
   }
 
-  if (params.category) {
-    queryParams.append('category', params.category)
-  }
-
   if (params.sort) {
     queryParams.append('sort', params.sort)
   }

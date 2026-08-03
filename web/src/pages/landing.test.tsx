@@ -27,10 +27,6 @@ vi.mock('@/features/skill/skill-card', () => ({
   SkillCard: () => null,
 }))
 
-vi.mock('@/features/enterprise/category-browser', () => ({
-  CategoryBrowser: () => null,
-}))
-
 vi.mock('@/shared/components/skeleton-loader', () => ({
   SkeletonList: () => null,
 }))
@@ -44,7 +40,7 @@ vi.mock('@/shared/hooks/use-skill-queries', () => ({
 
 vi.mock('@/shared/hooks/use-enterprise-queries', () => ({
   usePortalStats: () => ({
-    data: { skillCount: 17, publishedVersionCount: 17, contributorCount: 3 },
+    data: { skillCount: 17, publishedVersionCount: 17, downloadCount: 42, installCount: 12, contributorCount: 3, namespaceCount: 5 },
     isLoading: false,
   }),
 }))
@@ -78,32 +74,37 @@ describe('LandingPage', () => {
     const html = renderToStaticMarkup(<LandingPage />)
 
     expect(html).toContain('资源中心')
-    expect(html).toContain('home.subtitle')
+    expect(html).toContain('landing.hero.title')
+    expect(html).toContain('landing.hero.subtitle')
   })
 
-  it('renders the four content sections', () => {
+  it('renders the group resource discovery sections', () => {
     const html = renderToStaticMarkup(<LandingPage />)
 
-    expect(html).toContain('landing.categoryTitle')
+    expect(html).toContain('landing.resourceTypes.title')
+    expect(html).toContain('landing.official.title')
     expect(html).toContain('home.popularTitle')
     expect(html).toContain('home.latestTitle')
   })
 
-  it('presents one unified resource discovery experience', () => {
+  it('presents all planned resource protocols without pretending they are already available', () => {
     const html = renderToStaticMarkup(<LandingPage />)
 
     expect(html).toContain('landing.searchSuggestions')
-    expect(html).not.toContain('MCP')
-    expect(html).not.toContain('Plugin')
-    expect(html).not.toContain('landing.comingSoon')
+    expect(html).toContain('landing.resourceTypes.skill.title')
+    expect(html).toContain('landing.resourceTypes.mcp.title')
+    expect(html).toContain('landing.resourceTypes.plugin.title')
+    expect(html).toContain('landing.resourceTypes.planned')
   })
 
   it('renders live stats from the portal stats endpoint', () => {
     const html = renderToStaticMarkup(<LandingPage />)
 
-    // 17 skills / 17 versions / 3 contributors from the mocked hook
+    // 17 resources / 12 installs / 42 downloads / 5 organization spaces from the mocked hook
     expect(html).toContain('17')
     expect(html).toContain('enterprise.stats.skills')
+    expect(html).toContain('enterprise.stats.installs')
+    expect(html).toContain('enterprise.stats.namespaces')
   })
 
   it('does not render removed marketing sections', () => {

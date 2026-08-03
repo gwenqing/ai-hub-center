@@ -12,25 +12,23 @@
   },
   "landing": {
     "hero": {
-      "title": "Discover & Share AI Resources",
-      "subtitle": "Build powerful AI agents with community-driven resources",
-      "searchPlaceholder": "Search resources...",
+      "title": "Turn proven AI capabilities into everyone's productivity",
+      "subtitle": "Transform scattered best practices into ready-to-use Skills, MCP servers, and Plugins. Discover once, reuse continuously.",
+      "searchPlaceholder": "Tell us what you want to accomplish...",
       "exploreSkills": "Explore Resources",
       "publishSkill": "Publish Resource"
     },
-    "searchSuggestions": "Try searching",
+    "searchSuggestions": "Start with a task",
     "suggestions": {
-      "development": "Development",
-      "automation": "Automation",
-      "documents": "Documents",
-      "research": "Research"
+      "development": "Review some code",
+      "automation": "Automate repetitive work",
+      "documents": "Create documents & reports",
+      "research": "Connect a knowledge base"
     },
     "securityValue": "End-to-end",
     "securityLabel": "Security scan & review",
-    "categoryTitle": "Explore your way",
-    "categoryDescription": "Start with a role, delivery stage, or technology stack and quickly find the right Agent resources for your team.",
     "curated": "Team picks",
-    "fresh": "Just published",
+    "fresh": "Fresh capabilities",
     "features": {
       "secure": {
         "title": "Secure & Private",
@@ -66,7 +64,39 @@
       "title": "Why AI Resource Hub",
       "subtitle": "A private Agent resource platform designed for enterprise teams"
     },
-    "badge": "Enterprise Agent Resource Registry",
+    "badge": "Trusted · Reusable · Governed",
+    "permissionNote": "Every resource shown is filtered to your access",
+    "resourceTypes": {
+      "title": "Three resource formats. One capability gateway.",
+      "description": "From reusable ways of working to live system connections and complete extensions.",
+      "available": "{{count}} available",
+      "planned": "Planned",
+      "skill": {
+        "title": "Skill",
+        "description": "Package proven methods, knowledge, and workflows so Agents can get straight to work."
+      },
+      "mcp": {
+        "title": "MCP",
+        "description": "Connect AI securely to business systems, data, and tools for real-time action."
+      },
+      "plugin": {
+        "title": "Plugin",
+        "description": "Combine capabilities into a complete, installable extension experience for Agents and IDEs."
+      }
+    },
+    "official": {
+      "eyebrow": "First picks",
+      "title": "The best place to begin",
+      "description": "Carefully selected for trust, broad usefulness, and active maintenance—so every trial starts with confidence.",
+      "empty": "The first-picks list is growing. Explore more resources in the meantime."
+    },
+    "popular": {
+      "eyebrow": "In motion"
+    },
+    "stats": {
+      "eyebrow": "Capabilities in motion",
+      "title": "Every reuse helps great capabilities travel further"
+    },
     "tagline": "Publish, Discover, Manage",
     "taglineHighlight": " Agent Resources",
     "description": "A self-hosted private Agent resource registry for secure, efficient sharing and collaboration across teams",
@@ -110,26 +140,26 @@
     "footerGithub": "GitHub",
     "footerCommunity": "Community",
     "quickStart": {
-      "title": "Quick Start",
+      "title": "Bring capabilities into your workflow",
       "subtitle": "快速开始",
-      "description": "Choose how you want to work, then copy the setup instruction and continue",
+      "description": "Choose the way you work, connect in a few steps, and put resources to work",
       "tip": "💡 Tip: Visit the resource detail page for one-click install commands with environment variables",
       "tabs": {
-        "agent": "I am Agent",
-        "human": "I am Human",
-        "cli": "CLI"
+        "agent": "Ask an Agent",
+        "human": "Connect manually",
+        "cli": "Use the CLI"
       },
       "cli": {
         "description": "Install the SkillHub CLI locally to run skillhub install for resources.",
         "command": "npm i -g @astron-team/skillhub"
       },
       "agent": {
-        "description": "Send a prompt to your Agent to set up the AI Resource Hub",
+        "description": "Send this instruction to your Agent and let it configure the resource hub for you",
         "command": "Read https://www.example.com/registry/skill.md and follow the instructions to set up the AI Resource Hub",
         "commandTemplate": "Read {{url}} and follow the instructions to set up the AI Resource Hub"
       },
       "human": {
-        "description": "Use the CLI tool to install Resources",
+        "description": "Use a compatible tool to find and install the resources you need",
         "command": "npx clawhub search <keyword>"
       },
       "steps": {
@@ -151,14 +181,14 @@
     }
   },
   "home": {
-    "subtitle": "Your internal hub for Agent resources",
+    "subtitle": "A unified hub for discovering and reusing Agent resources",
     "description": "Turn your team's reusable capabilities into resources anyone can discover and apply",
-    "browseSkills": "Explore Resources",
+    "browseSkills": "Start Exploring",
     "publishSkill": "Publish Resource",
-    "popularTitle": "Popular Downloads",
-    "popularDescription": "Most popular resources in the community",
-    "latestTitle": "Latest Releases",
-    "latestDescription": "Freshly published resources",
+    "popularTitle": "What people are using",
+    "popularDescription": "High-use resources shaped by real work—one might solve your next problem",
+    "latestTitle": "Freshly added",
+    "latestDescription": "New methods, new connections, and new possibilities keep arriving",
     "viewAll": "View All →",
     "quickStart": {
       "title": "Quick Start",
@@ -195,6 +225,8 @@
       "relevance": "Relevance",
       "downloads": "Downloads",
       "installs": "Installs",
+      "namespaces": "Organization spaces",
+      "installs": "Installs",
       "calls": "Invocations",
       "rating": "Top rated",
       "stars": "Stars",
@@ -227,6 +259,13 @@
     "subtitle": "Choose a method to continue",
     "tabPassword": "Password",
     "tabOAuth": "OAuth",
+    "tabFeishu": "Feishu QR",
+    "feishuLoading": "Loading Feishu QR code...",
+    "feishuLoadFailed": "Unable to load the Feishu QR code. Refresh and try again.",
+    "feishuHint": "Scan with Feishu and approve access",
+    "feishuCallbackTitle": "Feishu Login",
+    "feishuCallbackWorking": "Completing sign-in...",
+    "feishuCallbackInvalid": "Invalid callback parameters. Return to login and scan again.",
     "username": "Username",
     "password": "Password",
     "usernamePlaceholder": "Enter username",
@@ -857,7 +896,6 @@
     "noExamplesDescription": "This resource has no usage examples yet. Add an \"examples\" block to SKILL.md to show examples here.",
     "examplePrompt": "Prompt",
     "exampleExpected": "Expected output",
-    "categoriesSectionTitle": "Categories",
     "loginToRate": "Login to star and rate",
     "install": "Install",
     "installMethodClawhub": "ClawHub CLI",
@@ -1611,15 +1649,7 @@
       "skills": "Available resources",
       "versions": "Published versions",
       "downloads": "Downloads",
-      "contributors": "Contributors",
-      "categories": "Categories"
-    },
-    "categories": {
-      "title": "Browse by Category",
-      "subtitle": "Find resources by role, engineering stage or tech stack",
-      "dimensionTabs": "Category dimension tabs",
-      "skillCount": "{{count}} resources",
-      "noSkills": "No resources yet"
+      "contributors": "Contributors"
     }
   },
   "common": {

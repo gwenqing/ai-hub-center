@@ -71,8 +71,8 @@ function createRoleProtectedRouteComponent<TModule extends Record<string, unknow
 }
 
 const LandingPage = createLazyRouteComponent(() => import('@/pages/landing'), 'LandingPage')
-const HomePage = createLazyRouteComponent(() => import('@/pages/home'), 'HomePage')
 const LoginPage = createLazyRouteComponent(() => import('@/pages/login'), 'LoginPage')
+const FeishuCallbackPage = createLazyRouteComponent(() => import('@/pages/feishu-callback'), 'FeishuCallbackPage')
 const RegisterPage = createLazyRouteComponent(() => import('@/pages/register'), 'RegisterPage')
 const ResetPasswordPage = createLazyRouteComponent(() => import('@/pages/reset-password'), 'ResetPasswordPage')
 const PrivacyPolicyPage = createLazyRouteComponent(() => import('@/pages/privacy'), 'PrivacyPolicyPage')
@@ -170,7 +170,9 @@ const landingRoute = createRoute({
 const skillsRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: 'skills',
-  component: HomePage,
+  beforeLoad: () => {
+    throw redirect({ to: '/' })
+  },
 })
 
 const loginRoute = createRoute({
@@ -181,6 +183,16 @@ const loginRoute = createRoute({
     reason: typeof search.reason === 'string' ? search.reason : undefined,
   }),
   component: LoginPage,
+})
+
+const feishuCallbackRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: 'auth/feishu/callback',
+  validateSearch: (search: Record<string, unknown>): { code?: string; state?: string } => ({
+    code: typeof search.code === 'string' ? search.code : undefined,
+    state: typeof search.state === 'string' ? search.state : undefined,
+  }),
+  component: FeishuCallbackPage,
 })
 
 const registerRoute = createRoute({
@@ -208,12 +220,11 @@ const searchRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: 'search',
   component: SearchPage,
-  validateSearch: (search: Record<string, unknown>): { q: string; namespace?: string; label?: string; category?: string; sort: string; page: number; starredOnly: boolean } => {
+  validateSearch: (search: Record<string, unknown>): { q: string; namespace?: string; label?: string; sort: string; page: number; starredOnly: boolean } => {
     return {
       q: normalizeSearchQuery(typeof search.q === 'string' ? search.q : ''),
       namespace: typeof search.namespace === 'string' && search.namespace ? search.namespace.replace(/^@/, '') : undefined,
       label: typeof search.label === 'string' && search.label ? search.label : undefined,
-      category: typeof search.category === 'string' && search.category ? search.category : undefined,
       sort: (search.sort as string) || 'newest',
       page: Number(search.page) || 0,
       starredOnly: search.starredOnly === true || search.starredOnly === 'true',
@@ -448,6 +459,7 @@ const routeTree = rootRoute.addChildren([
   landingRoute,
   skillsRoute,
   loginRoute,
+  feishuCallbackRoute,
   registerRoute,
   resetPasswordRoute,
   privacyRoute,

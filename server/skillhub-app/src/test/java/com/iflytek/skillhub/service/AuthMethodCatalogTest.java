@@ -6,6 +6,7 @@ import static org.mockito.Mockito.mock;
 import com.iflytek.skillhub.auth.bootstrap.PassiveSessionAuthenticator;
 import com.iflytek.skillhub.auth.direct.DirectAuthProvider;
 import com.iflytek.skillhub.auth.direct.DirectAuthRequest;
+import com.iflytek.skillhub.auth.feishu.FeishuProperties;
 import com.iflytek.skillhub.auth.rbac.PlatformPrincipal;
 import com.iflytek.skillhub.config.AuthSessionBootstrapProperties;
 import com.iflytek.skillhub.config.DirectAuthProperties;
@@ -30,7 +31,8 @@ class AuthMethodCatalogTest {
             new DirectAuthProperties(),
             new AuthSessionBootstrapProperties(),
             List.of(),
-            List.of()
+            List.of(),
+            new FeishuProperties()
         );
 
         assertThat(catalog.listOAuthProviders(null))
@@ -88,7 +90,8 @@ class AuthMethodCatalogTest {
             directAuthProperties,
             bootstrapProperties,
             List.of(directProvider),
-            List.of(bootstrapProvider)
+            List.of(bootstrapProvider),
+            new FeishuProperties()
         );
 
         assertThat(catalog.listMethods(null))
@@ -137,7 +140,8 @@ class AuthMethodCatalogTest {
             directAuthProperties,
             bootstrapProperties,
             List.of(directProvider),
-            List.of(bootstrapProvider)
+            List.of(bootstrapProvider),
+            new FeishuProperties()
         );
 
         assertThat(catalog.listMethods(null))
@@ -146,6 +150,23 @@ class AuthMethodCatalogTest {
                 "direct-private-sso:private-sso",
                 "bootstrap-private-sso:private-sso"
             );
+    }
+
+    @Test
+    void listMethodsShouldExposeFeishuQrOnlyWhenEnabled() {
+        FeishuProperties feishu = new FeishuProperties();
+        feishu.setEnabled(true);
+        AuthMethodCatalog catalog = new AuthMethodCatalog(
+                new OAuth2ClientProperties(),
+                new DirectAuthProperties(),
+                new AuthSessionBootstrapProperties(),
+                List.of(),
+                List.of(),
+                feishu);
+
+        assertThat(catalog.listMethods(null))
+                .extracting(method -> method.id() + ":" + method.methodType())
+                .contains("feishu-qr:QR_CODE");
     }
 
     private static OAuth2ClientProperties.Registration registration(String clientId, String clientName) {

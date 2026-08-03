@@ -22,7 +22,6 @@ import com.iflytek.skillhub.dto.SkillVersionDetailResponse;
 import com.iflytek.skillhub.dto.SkillVersionResponse;
 import com.iflytek.skillhub.metrics.SkillHubMetrics;
 import com.iflytek.skillhub.ratelimit.RateLimit;
-import com.iflytek.skillhub.service.SkillCategoryAppService;
 import com.iflytek.skillhub.service.SkillLabelAppService;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.data.domain.Page;
@@ -51,21 +50,18 @@ public class SkillController extends BaseApiController {
     private final SkillQueryService skillQueryService;
     private final SkillDownloadService skillDownloadService;
     private final SkillLabelAppService skillLabelAppService;
-    private final SkillCategoryAppService skillCategoryAppService;
     private final SkillHubMetrics metrics;
 
     public SkillController(
             SkillQueryService skillQueryService,
             SkillDownloadService skillDownloadService,
             SkillLabelAppService skillLabelAppService,
-            SkillCategoryAppService skillCategoryAppService,
             SkillHubMetrics metrics,
             ApiResponseFactory responseFactory) {
         super(responseFactory);
         this.skillQueryService = skillQueryService;
         this.skillDownloadService = skillDownloadService;
         this.skillLabelAppService = skillLabelAppService;
-        this.skillCategoryAppService = skillCategoryAppService;
         this.metrics = metrics;
     }
 
@@ -102,7 +98,6 @@ public class SkillController extends BaseApiController {
                 detail.hidden(),
                 namespace,
                 skillLabelAppService.listSkillLabelsBySkillId(detail.id()),
-                skillCategoryAppService.listCategoriesBySkillId(detail.id()),
                 detail.canManageLifecycle(),
                 detail.canSubmitPromotion(),
                 detail.canInteract(),

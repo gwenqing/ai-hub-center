@@ -3,6 +3,7 @@ package com.iflytek.skillhub.service;
 import com.iflytek.skillhub.auth.bootstrap.PassiveSessionAuthenticator;
 import com.iflytek.skillhub.auth.direct.DirectAuthProvider;
 import com.iflytek.skillhub.auth.oauth.OAuthLoginRedirectSupport;
+import com.iflytek.skillhub.auth.feishu.FeishuProperties;
 import com.iflytek.skillhub.config.AuthSessionBootstrapProperties;
 import com.iflytek.skillhub.config.DirectAuthProperties;
 import com.iflytek.skillhub.dto.AuthMethodResponse;
@@ -28,17 +29,20 @@ public class AuthMethodCatalog {
     private final AuthSessionBootstrapProperties sessionBootstrapProperties;
     private final List<DirectAuthProvider> directAuthProviders;
     private final List<PassiveSessionAuthenticator> passiveSessionAuthenticators;
+    private final FeishuProperties feishuProperties;
 
     public AuthMethodCatalog(OAuth2ClientProperties oAuth2ClientProperties,
                              DirectAuthProperties directAuthProperties,
                              AuthSessionBootstrapProperties sessionBootstrapProperties,
                              List<DirectAuthProvider> directAuthProviders,
-                             List<PassiveSessionAuthenticator> passiveSessionAuthenticators) {
+                             List<PassiveSessionAuthenticator> passiveSessionAuthenticators,
+                             FeishuProperties feishuProperties) {
         this.oAuth2ClientProperties = oAuth2ClientProperties;
         this.directAuthProperties = directAuthProperties;
         this.sessionBootstrapProperties = sessionBootstrapProperties;
         this.directAuthProviders = directAuthProviders;
         this.passiveSessionAuthenticators = passiveSessionAuthenticators;
+        this.feishuProperties = feishuProperties;
     }
 
     public List<AuthProviderResponse> listOAuthProviders(String returnTo) {
@@ -78,6 +82,16 @@ public class AuthMethodCatalog {
             "Local Account",
             "/api/v1/auth/local/login"
         ));
+
+        if (feishuProperties.isEnabled()) {
+            methods.add(new AuthMethodResponse(
+                    "feishu-qr",
+                    "QR_CODE",
+                    "feishu",
+                    "Feishu",
+                    "/api/v1/auth/feishu/qr-config"
+            ));
+        }
 
         oAuth2ClientProperties.getRegistration().entrySet().stream()
             .filter(entry -> isValidOAuthProvider(entry.getValue()))

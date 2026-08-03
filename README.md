@@ -219,7 +219,7 @@ pnpm dev
 | Profile | 用途 |
 |---|---|
 | `local` | 本地开发默认，启用 mock 鉴权、本地文件存储 |
-| `enterprise` | 企业扩展功能（四级权限、多维分类、外部平台同步） |
+| `enterprise` | 企业扩展功能（四级权限、外部平台同步） |
 | `local,enterprise` | 本地开发 + 企业扩展（推荐开发时使用） |
 
 ---
@@ -238,9 +238,10 @@ V44__enterprise_*.sql       # 企业扩展迁移（V44+）
 | 文件 | 内容 |
 |---|---|
 | `V44__enterprise_org_and_acl.sql` | 组织单元、成员关系、资源 ACL、四级可见范围 |
-| `V45__enterprise_category_system.sql` | 多维分类体系（维度 + 分类项 + 预置数据） |
+| `V45__enterprise_category_system.sql` | 已退役分类体系的历史迁移（不可从已发布的 Flyway 历史删除） |
 | `V46__enterprise_external_adapter.sql` | 外部 Skill 平台注册与映射 |
 | `V47__enterprise_install_events.sql` | 安装事件、每日统计聚合、排行榜快照 |
+| `V51__drop_enterprise_category_system.sql` | 删除已退役分类体系的数据表 |
 
 添加新迁移：
 
@@ -267,10 +268,6 @@ pnpm db:migrate
 | `PUBLIC` | 公司内所有人可见 |
 
 鉴权由 `EnterpriseVisibilityResolver` 处理，叠加在原有 `VisibilityChecker` 之上，不改动上游代码。
-
-### 多维分类
-
-预置三个维度：人员角色、软件工程阶段、技术栈。可在管理界面添加自定义维度和分类项。一个 Skill 可跨维度多选分类项。
 
 ### 外部平台接入
 
@@ -315,13 +312,12 @@ skillhub install team/code-review --client codex --scope project
 - [x] 四级权限（PERSONAL / PROJECT / DEPARTMENT / PUBLIC）
 - [x] 资源级 ACL
 - [x] 上传、审核、版本管理、安全扫描
-- [x] 多维分类（人员角色、工程阶段、技术栈）
 - [x] ZIP 下载与 CLI 安装
 - [x] Claude Code / Codex / Cursor / OpenClaw 适配
 - [x] 安装事件统计与排行榜
 - [ ] 外部平台适配器实现（接入公司内部 Skill 平台）
 - [ ] 公司 SSO / RAM 对接
-- [ ] 管理后台（分类管理、平台注册、审核界面）
+- [ ] 管理后台（平台注册、审核界面）
 
 ### 第二期：MCP 市场
 

@@ -24,6 +24,13 @@ spring:
             client-secret: ${OAUTH2_GITHUB_CLIENT_SECRET:local-placeholder}
 
 skillhub:
+  feishu:
+    enabled: true
+    app-id: cli_a69f8468523e100c
+    app-secret: ${FEISHU_APP_SECRET:}
+    redirect-uri: http://localhost:3000/auth/feishu/callback
+    enterprise-domain: inovance.com
+    api-base-url: https://open.feishu.cn
   auth:
     mock:
       enabled: true

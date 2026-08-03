@@ -43,7 +43,6 @@ class SkillSearchControllerTest {
                 eq(0),
                 eq(20),
                 eq(null),
-                eq(null),
                 any(),
                 any()))
                 .thenReturn(new SkillSearchAppService.SearchResponse(List.of(), 0, 0, 20));
@@ -68,7 +67,6 @@ class SkillSearchControllerTest {
                 eq(0),
                 eq(12),
                 eq(null),
-                eq(null),
                 any(),
                 any()))
                 .thenReturn(new SkillSearchAppService.SearchResponse(List.of(), 0, 0, 12));
@@ -91,7 +89,6 @@ class SkillSearchControllerTest {
                 eq(0),
                 eq(20),
                 eq(List.of("code-generation", "official")),
-                eq(null),
                 any(),
                 any()))
                 .thenReturn(new SkillSearchAppService.SearchResponse(List.of(), 0, 0, 20));
@@ -112,7 +109,6 @@ class SkillSearchControllerTest {
                 eq("newest"),
                 eq(0),
                 eq(20),
-                eq(null),
                 eq(null),
                 any(),
                 any()))
@@ -135,7 +131,6 @@ class SkillSearchControllerTest {
                 eq("newest"),
                 eq(0),
                 eq(20),
-                eq(null),
                 eq(null),
                 any(),
                 any()))

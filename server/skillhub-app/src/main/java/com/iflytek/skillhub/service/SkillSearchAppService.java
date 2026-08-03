@@ -80,24 +80,11 @@ public class SkillSearchAppService {
             List<String> labelSlugs,
             String userId,
             Map<Long, NamespaceRole> userNsRoles) {
-        return search(keyword, namespaceSlug, sortBy, page, size, labelSlugs, List.of(), userId, userNsRoles);
-    }
-
-    public SearchResponse search(
-            String keyword,
-            String namespaceSlug,
-            String sortBy,
-            int page,
-            int size,
-            List<String> labelSlugs,
-            List<String> categoryItemSlugs,
-            String userId,
-            Map<Long, NamespaceRole> userNsRoles) {
 
         Long namespaceId = resolveNamespaceId(namespaceSlug, userId, userNsRoles);
         SearchVisibilityScope scope = buildVisibilityScope(userId, userNsRoles);
         return searchVisibleSkills(keyword, namespaceId, sortBy != null ? sortBy : "newest",
-                page, size, labelSlugs, categoryItemSlugs, scope, false);
+                page, size, labelSlugs, scope, false);
     }
 
     public SearchResponse searchInstallableLatest(
@@ -111,7 +98,7 @@ public class SkillSearchAppService {
         Long namespaceId = resolveNamespaceId(namespaceSlug, userId, userNsRoles);
         SearchVisibilityScope scope = buildVisibilityScope(userId, userNsRoles);
         return searchVisibleSkills(keyword, namespaceId, sortBy != null ? sortBy : "newest",
-                page, size, List.of(), List.of(), scope, true);
+                page, size, List.of(), scope, true);
     }
 
     private Long resolveNamespaceId(String namespaceSlug, String userId, Map<Long, NamespaceRole> userNsRoles) {
@@ -159,7 +146,6 @@ public class SkillSearchAppService {
             int page,
             int size,
             List<String> labelSlugs,
-            List<String> categoryItemSlugs,
             SearchVisibilityScope scope,
             boolean requireInstallableLatest) {
         SearchResult result = searchQueryService.search(new SearchQuery(
@@ -170,8 +156,7 @@ public class SkillSearchAppService {
                 page,
                 size,
                 normalizeLabelSlugs(labelSlugs),
-                requireInstallableLatest,
-                normalizeCategorySlugs(categoryItemSlugs)
+                requireInstallableLatest
         ));
         List<SkillSummaryResponse> pageItems = mapVisibleSkillSummaries(result.skillIds());
         return new SearchResponse(pageItems, result.total(), page, size);
@@ -182,17 +167,6 @@ public class SkillSearchAppService {
             return List.of();
         }
         return labelSlugs.stream()
-                .filter(value -> value != null && !value.isBlank())
-                .map(value -> value.trim().toLowerCase(java.util.Locale.ROOT))
-                .distinct()
-                .toList();
-    }
-
-    private List<String> normalizeCategorySlugs(List<String> slugs) {
-        if (slugs == null || slugs.isEmpty()) {
-            return List.of();
-        }
-        return slugs.stream()
                 .filter(value -> value != null && !value.isBlank())
                 .map(value -> value.trim().toLowerCase(java.util.Locale.ROOT))
                 .distinct()

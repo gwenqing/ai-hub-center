@@ -26,6 +26,7 @@ public class RouteSecurityPolicyRegistry {
             RouteAuthorizationPolicy.permitAll(null, "/api/v1/auth/session/bootstrap"),
             RouteAuthorizationPolicy.permitAll(null, "/api/v1/auth/direct/login"),
             RouteAuthorizationPolicy.permitAll(null, "/api/v1/auth/local/**"),
+            RouteAuthorizationPolicy.permitAll(null, "/api/v1/auth/feishu/**"),
             RouteAuthorizationPolicy.permitAll(null, "/api/v1/auth/device/**"),
             RouteAuthorizationPolicy.permitAll(null, "/api/v1/check"),
             RouteAuthorizationPolicy.permitAll(null, "/actuator/health"),
@@ -67,10 +68,8 @@ public class RouteSecurityPolicyRegistry {
             RouteAuthorizationPolicy.permitAll(HttpMethod.GET, "/api/web/skills/*/*/tags/*/files"),
             RouteAuthorizationPolicy.permitAll(HttpMethod.GET, "/api/web/skills/*/*/tags/*/file"),
             RouteAuthorizationPolicy.permitAll(HttpMethod.GET, "/api/web/labels"),
-            // 企业门户：分类维度与真实统计，门户首页匿名可见
-            RouteAuthorizationPolicy.permitAll(HttpMethod.GET, "/api/v1/enterprise/categories"),
+            // 企业门户统计，门户首页匿名可见
             RouteAuthorizationPolicy.permitAll(HttpMethod.GET, "/api/v1/enterprise/stats"),
-            RouteAuthorizationPolicy.permitAll(HttpMethod.GET, "/api/web/enterprise/categories"),
             RouteAuthorizationPolicy.permitAll(HttpMethod.GET, "/api/web/enterprise/stats"),
             RouteAuthorizationPolicy.roles(HttpMethod.DELETE, "/api/v1/skills/id/*", "SUPER_ADMIN"),
             RouteAuthorizationPolicy.roles(HttpMethod.DELETE, "/api/v1/skills/*/*", "SUPER_ADMIN"),
@@ -92,19 +91,14 @@ public class RouteSecurityPolicyRegistry {
             // 安装回执上报：CLI 认证用户可上报，匿名拒绝
             RouteAuthorizationPolicy.authenticated(HttpMethod.POST, "/api/v1/skills/*/telemetry"),
             RouteAuthorizationPolicy.authenticated(HttpMethod.POST, "/api/web/skills/*/telemetry"),
-            RouteAuthorizationPolicy.authenticated(HttpMethod.POST, "/api/cli/v1/skills/*/telemetry"),
-            // Skill 分类管理：登录用户可修改自己 skill 的分类
-            RouteAuthorizationPolicy.authenticated(HttpMethod.PUT, "/api/web/skills/*/categories"),
-            RouteAuthorizationPolicy.authenticated(HttpMethod.PUT, "/api/v1/skills/*/categories"),
-            // Skill 分类读取：公开可访问
-            RouteAuthorizationPolicy.permitAll(HttpMethod.GET, "/api/web/skills/*/*/categories"),
-            RouteAuthorizationPolicy.permitAll(HttpMethod.GET, "/api/v1/skills/*/*/categories")
+            RouteAuthorizationPolicy.authenticated(HttpMethod.POST, "/api/cli/v1/skills/*/telemetry")
     );
 
     private static final List<ApiTokenPolicy> API_TOKEN_POLICIES = List.of(
             ApiTokenPolicy.allow(null, "/api/v1/health"),
             ApiTokenPolicy.allow(null, "/api/v1/auth/providers"),
             ApiTokenPolicy.allow(null, "/api/v1/auth/me"),
+            ApiTokenPolicy.allow(null, "/api/v1/auth/feishu/**"),
             ApiTokenPolicy.allow(null, "/api/v1/auth/device/**"),
             ApiTokenPolicy.allow(null, "/api/v1/check"),
             ApiTokenPolicy.allow(HttpMethod.GET, "/api/v1/whoami"),

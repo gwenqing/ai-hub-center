@@ -9,7 +9,6 @@ public record PortalStatsDto(
         long downloadCount,
         long installCount,
         long contributorCount,
-        long namespaceCount,
-        long categoryItemCount
+        long namespaceCount
 ) {
 }

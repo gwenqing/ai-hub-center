@@ -1,6 +1,5 @@
 package com.iflytek.skillhub.dto;
 
-import com.iflytek.skillhub.dto.enterprise.SkillCategoryItemDto;
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -23,7 +22,6 @@ public record SkillDetailResponse(
         boolean hidden,
         String namespace,
         List<SkillLabelDto> labels,
-        List<SkillCategoryItemDto> categories,
         boolean canManageLifecycle,
         boolean canSubmitPromotion,
         boolean canInteract,
@@ -34,4 +32,3 @@ public record SkillDetailResponse(
         String ownerPreviewReviewComment,
         String resolutionMode
 ) {}
-

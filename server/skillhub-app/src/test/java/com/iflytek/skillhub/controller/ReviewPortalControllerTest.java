@@ -186,7 +186,6 @@ class ReviewPortalControllerTest {
                                 false,
                                 "team-a",
                                 List.<com.iflytek.skillhub.dto.SkillLabelDto>of(),
-                                List.<com.iflytek.skillhub.dto.enterprise.SkillCategoryItemDto>of(),
                                 false,
                                 false,
                                 false,

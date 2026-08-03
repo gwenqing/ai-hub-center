@@ -1,12 +1,12 @@
 import { useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
-import type { Ref } from 'react'
-import { ArrowRight, BadgeCheck, PackageOpen, ShieldCheck, Sparkles, UsersRound } from 'lucide-react'
+import type { ComponentType, Ref } from 'react'
+import { Activity, ArrowRight, Building2, Download, PackageOpen, ShieldCheck } from 'lucide-react'
 import { SearchBar } from '@/features/search/search-bar'
 import { SkillCard } from '@/features/skill/skill-card'
 import { SkeletonList } from '@/shared/components/skeleton-loader'
 import { LandingQuickStartSection } from '@/shared/components/landing-quick-start'
-import { CategoryBrowser } from '@/features/enterprise/category-browser'
+import { ResourceTypeBrowser } from '@/features/enterprise/resource-type-browser'
 import { useSearchSkills } from '@/shared/hooks/use-skill-queries'
 import { usePortalStats } from '@/shared/hooks/use-enterprise-queries'
 import { normalizeSearchQuery } from '@/shared/lib/search-query'
@@ -19,7 +19,7 @@ import type { SkillSummary } from '@/api/types'
 const SEARCH_SUGGESTIONS = ['development', 'automation', 'documents', 'research'] as const
 
 /**
- * 公司内部 AI 资源中心首页。
+ * AI 资源中心首页。
  * 目标：同事打开就能找到资源、装上用起来。
  * 没有推销内容。
  */
@@ -27,14 +27,17 @@ export function LandingPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
 
+  const { data: featuredSkills, isLoading: isLoadingFeatured } = useSearchSkills({ label: 'official', sort: 'downloads', size: 6 })
   const { data: popularSkills, isLoading: isLoadingPopular } = useSearchSkills({ sort: 'downloads', size: 6 })
   const { data: latestSkills, isLoading: isLoadingLatest } = useSearchSkills({ sort: 'newest', size: 6 })
   const { data: stats } = usePortalStats()
 
   const heroView = useInView()
-  const categoryView = useInView()
+  const typeView = useInView()
+  const featuredView = useInView()
   const popularView = useInView()
   const latestView = useInView()
+  const statsView = useInView()
   const qsView = useInView()
 
   const handleSearch = (query: string) =>
@@ -53,23 +56,20 @@ export function LandingPage() {
         className={`landing-hero relative isolate transition-all duration-700 ${heroView.inView ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}
       >
         <div className="landing-hero-grid" aria-hidden="true" />
-        <div className="relative mx-auto flex max-w-6xl flex-col items-center px-6 pb-16 pt-20 text-center md:px-12 md:pb-20 md:pt-28">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/60 px-4 py-2 text-sm font-medium text-slate-600 shadow-sm backdrop-blur-xl">
-            <Sparkles className="h-4 w-4 text-indigo-500" aria-hidden="true" />
-            {t('landing.badge')}
+        <div className="relative mx-auto flex max-w-6xl flex-col items-center px-6 pb-14 pt-16 text-center md:px-12 md:pb-16 md:pt-20">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/65 px-4 py-2 text-sm font-medium text-slate-600 shadow-sm backdrop-blur-xl">
+            <Building2 className="h-4 w-4 text-indigo-500" aria-hidden="true" />
+            {BRAND.name} · {t('landing.badge')}
           </div>
 
-          <h1 className="max-w-4xl text-5xl font-semibold tracking-[-0.05em] text-slate-950 sm:text-6xl md:text-7xl">
-            {BRAND.name}
+          <h1 className="max-w-5xl text-balance text-4xl font-semibold tracking-[-0.045em] text-slate-950 sm:text-5xl md:text-6xl">
+            {t('landing.hero.title')}
           </h1>
-          <p className="mt-5 max-w-2xl text-lg font-medium leading-relaxed text-slate-600 md:text-xl">
-            {t('home.subtitle')}
-          </p>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-500 md:text-base">
-            {t('home.description')}
+          <p className="mt-5 max-w-3xl text-balance text-base leading-relaxed text-slate-600 md:text-lg">
+            {t('landing.hero.subtitle')}
           </p>
 
-          <div className="landing-search-panel mt-10 w-full max-w-3xl rounded-[28px] border border-white/80 bg-white/55 p-3 shadow-[0_28px_70px_-30px_rgba(79,70,229,0.4)] backdrop-blur-2xl md:p-5">
+          <div className="landing-search-panel mt-8 w-full max-w-3xl rounded-[28px] border border-white/80 bg-white/60 p-3 shadow-[0_28px_70px_-30px_rgba(79,70,229,0.4)] backdrop-blur-2xl md:p-5">
             <SearchBar placeholder={t('landing.hero.searchPlaceholder')} onSearch={handleSearch} />
             <div className="mt-3 flex flex-wrap items-center justify-center gap-2 px-2">
               <span className="text-xs text-slate-400">{t('landing.searchSuggestions')}</span>
@@ -89,72 +89,47 @@ export function LandingPage() {
             </div>
           </div>
 
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <Button onClick={() => browseAll('downloads')} className="h-11 rounded-full px-6 shadow-lg shadow-indigo-500/20">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-4 text-sm text-slate-500">
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+              {t('landing.permissionNote')}
+            </span>
+            <Button onClick={() => browseAll('relevance')} variant="ghost" className="h-9 rounded-full px-4 text-indigo-600">
               {t('home.browseSkills')}
               <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
             </Button>
-            <Button variant="outline" onClick={() => navigate({ to: '/dashboard/publish' })} className="h-11 rounded-full border-white/80 bg-white/65 px-6 backdrop-blur-xl">
-              {t('home.publishSkill')}
-            </Button>
           </div>
         </div>
       </section>
 
-      <section className="border-y border-slate-200/70 bg-white/70 backdrop-blur-xl">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-y-8 px-6 py-8 md:grid-cols-4 md:px-12 md:py-10">
-          <div className="flex items-center gap-3 border-r border-slate-200 pr-4">
-            <PackageOpen className="hidden h-6 w-6 text-indigo-500 sm:block" strokeWidth={1.7} aria-hidden="true" />
-            <div>
-              <div className="text-2xl font-semibold tabular-nums text-slate-950 md:text-3xl">
-                {stats ? formatCompactCount(stats.skillCount) : '—'}
-              </div>
-              <div className="mt-1 text-xs text-slate-500 md:text-sm">{t('enterprise.stats.skills')}</div>
-            </div>
-          </div>
-          <div className="flex items-center gap-3 md:border-r md:border-slate-200 md:px-6">
-            <BadgeCheck className="hidden h-6 w-6 text-cyan-500 sm:block" strokeWidth={1.7} aria-hidden="true" />
-            <div>
-              <div className="text-2xl font-semibold tabular-nums text-slate-950 md:text-3xl">
-                {stats ? formatCompactCount(stats.publishedVersionCount) : '—'}
-              </div>
-              <div className="mt-1 text-xs text-slate-500 md:text-sm">{t('enterprise.stats.versions')}</div>
-            </div>
-          </div>
-          <div className="flex items-center gap-3 border-r border-slate-200 pr-4 md:px-6">
-            <UsersRound className="hidden h-6 w-6 text-violet-500 sm:block" strokeWidth={1.7} aria-hidden="true" />
-            <div>
-              <div className="text-2xl font-semibold tabular-nums text-slate-950 md:text-3xl">
-                {stats ? formatCompactCount(stats.contributorCount) : '—'}
-              </div>
-              <div className="mt-1 text-xs text-slate-500 md:text-sm">{t('enterprise.stats.contributors')}</div>
-            </div>
-          </div>
-          <div className="flex items-center gap-3 pl-4 md:pl-6">
-            <ShieldCheck className="hidden h-6 w-6 text-emerald-500 sm:block" strokeWidth={1.7} aria-hidden="true" />
-            <div>
-              <div className="text-base font-semibold text-slate-950 md:text-lg">{t('landing.securityValue')}</div>
-              <div className="mt-1 text-xs text-slate-500 md:text-sm">{t('landing.securityLabel')}</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div className="mx-auto max-w-6xl space-y-20 px-6 pt-20 md:px-12">
+      <div className="mx-auto max-w-6xl space-y-16 px-6 pt-14 md:px-12 md:pt-16">
         <section
-          ref={categoryView.ref}
-          className={`rounded-[32px] border border-slate-200/80 bg-white/80 p-6 shadow-[0_24px_70px_-48px_rgba(15,23,42,0.35)] transition-all duration-500 md:p-9 ${categoryView.inView ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}
+          ref={typeView.ref}
+          className={`transition-all duration-500 ${typeView.inView ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}
         >
-          <SectionHeading title={t('landing.categoryTitle')} description={t('landing.categoryDescription')} />
-          <div className="mt-7">
-            <CategoryBrowser />
+          <SectionHeading title={t('landing.resourceTypes.title')} description={t('landing.resourceTypes.description')} />
+          <div className="mt-6">
+            <ResourceTypeBrowser skillCount={stats?.skillCount} />
           </div>
         </section>
 
         <SkillSection
+          sectionRef={featuredView.ref}
+          isVisible={featuredView.inView}
+          eyebrow={t('landing.official.eyebrow')}
+          title={t('landing.official.title')}
+          description={t('landing.official.description')}
+          emptyMessage={t('landing.official.empty')}
+          isLoading={isLoadingFeatured}
+          skills={featuredSkills?.items ?? []}
+          onViewAll={() => navigate({ to: '/search', search: { q: '', label: 'official', sort: 'downloads', page: 0, starredOnly: false } })}
+          onSkillClick={handleSkillClick}
+        />
+
+        <SkillSection
           sectionRef={popularView.ref}
           isVisible={popularView.inView}
-          eyebrow={t('landing.curated')}
+          eyebrow={t('landing.popular.eyebrow')}
           title={t('home.popularTitle')}
           description={t('home.popularDescription')}
           isLoading={isLoadingPopular}
@@ -175,6 +150,24 @@ export function LandingPage() {
           onSkillClick={handleSkillClick}
         />
       </div>
+
+      <section
+        ref={statsView.ref}
+        className={`mx-auto mt-16 max-w-6xl px-6 transition-all duration-500 md:px-12 ${statsView.inView ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}
+      >
+        <div className="rounded-[28px] border border-slate-200/80 bg-slate-950 px-6 py-7 text-white md:px-9">
+          <div className="mb-6">
+            <div className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">{t('landing.stats.eyebrow')}</div>
+            <h2 className="mt-2 text-xl font-semibold md:text-2xl">{t('landing.stats.title')}</h2>
+          </div>
+          <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
+            <StatItem icon={PackageOpen} value={stats?.skillCount} label={t('enterprise.stats.skills')} />
+            <StatItem icon={Activity} value={stats?.installCount} label={t('enterprise.stats.installs')} />
+            <StatItem icon={Download} value={stats?.downloadCount} label={t('enterprise.stats.downloads')} />
+            <StatItem icon={Building2} value={stats?.namespaceCount} label={t('enterprise.stats.namespaces')} />
+          </div>
+        </div>
+      </section>
 
       <section
         ref={qsView.ref}
@@ -206,6 +199,7 @@ interface SkillSectionProps {
   eyebrow: string
   title: string
   description: string
+  emptyMessage?: string
   isLoading: boolean
   skills: SkillSummary[]
   onViewAll: () => void
@@ -218,6 +212,7 @@ function SkillSection({
   eyebrow,
   title,
   description,
+  emptyMessage,
   isLoading,
   skills,
   onViewAll,
@@ -241,6 +236,10 @@ function SkillSection({
       </div>
       {isLoading ? (
         <SkeletonList count={6} />
+      ) : skills.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50/70 px-6 py-10 text-center text-sm text-slate-500">
+          {emptyMessage ?? t('search.noResults')}
+        </div>
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {skills.map((skill) => (
@@ -252,5 +251,25 @@ function SkillSection({
         {t('home.viewAll')}
       </Button>
     </section>
+  )
+}
+
+interface StatItemProps {
+  icon: ComponentType<{ className?: string; strokeWidth?: number }>
+  value?: number
+  label: string
+}
+
+function StatItem({ icon: Icon, value, label }: StatItemProps) {
+  return (
+    <div className="flex items-center gap-3">
+      <Icon className="hidden h-5 w-5 text-cyan-300 sm:block" strokeWidth={1.8} aria-hidden="true" />
+      <div>
+        <div className="text-2xl font-semibold tabular-nums md:text-3xl">
+          {value === undefined ? '—' : formatCompactCount(value)}
+        </div>
+        <div className="mt-1 text-xs text-slate-400 md:text-sm">{label}</div>
+      </div>
+    </div>
   )
 }

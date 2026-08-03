@@ -75,7 +75,6 @@ public class ReviewSkillDetailAppService {
                 snapshot.skill().isHidden(),
                 context.namespace().getSlug(),
                 List.of(),
-                List.of(),
                 false,
                 false,
                 false,

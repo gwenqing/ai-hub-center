@@ -12,10 +12,6 @@ skillhub:
     visibility-scope:
       enabled: ${ENTERPRISE_VISIBILITY_SCOPE_ENABLED:true}
 
-    # 多维分类（人员角色 / 工程阶段 / 技术栈）
-    category:
-      enabled: ${ENTERPRISE_CATEGORY_ENABLED:true}
-
     # 外部平台同步
     external-adapter:
       enabled: ${ENTERPRISE_EXTERNAL_ADAPTER_ENABLED:false}

@@ -15,9 +15,17 @@ export type OAuthProvider = Omit<components['schemas']['AuthProviderResponse'], 
   authorizationUrl: string
 }
 
+export type FeishuQrConfig = Omit<components['schemas']['FeishuQrConfigResponse'], 'appId' | 'redirectUri' | 'state'> & {
+  appId: string
+  redirectUri: string
+  state: string
+}
+
+export type FeishuLoginRequest = components['schemas']['FeishuLoginRequest']
+
 export interface AuthMethod {
   id: string
-  methodType: 'PASSWORD' | 'OAUTH_REDIRECT' | 'DIRECT_PASSWORD' | 'SESSION_BOOTSTRAP' | string
+  methodType: 'PASSWORD' | 'OAUTH_REDIRECT' | 'DIRECT_PASSWORD' | 'SESSION_BOOTSTRAP' | 'QR_CODE' | string
   provider: string
   displayName: string
   actionUrl: string
@@ -217,14 +225,6 @@ export interface SkillLifecycleVersion {
   status: string
 }
 
-export interface SkillCategoryItem {
-  dimensionSlug: string
-  dimensionDisplayName: string
-  slug: string
-  displayName: string
-  icon?: string
-}
-
 export interface SkillDetail {
   id: number
   slug: string
@@ -244,7 +244,6 @@ export interface SkillDetail {
   hidden: boolean
   namespace: string
   labels?: LabelItem[]
-  categories?: SkillCategoryItem[]
   canManageLifecycle: boolean
   canSubmitPromotion: boolean
   canInteract: boolean
@@ -347,8 +346,6 @@ export interface SearchParams {
   q?: string
   namespace?: string
   label?: string
-  /** 分类项 slug，对应 category_item.slug，可传多个用逗号分隔（单值时直接传字符串）。 */
-  category?: string
   sort?: string
   page?: number
   size?: number
@@ -541,24 +538,6 @@ export interface NotificationUnreadCount {
   count: number
 }
 
-// ─── 企业门户（分类维度 + 真实统计）────────────────────────────────────────────
-
-/** 分类项，如：后端开发、代码评审、Java。 */
-export interface CategoryItem {
-  slug: string
-  displayName: string
-  icon?: string | null
-  skillCount: number
-}
-
-/** 分类维度，如：人员角色、软件工程阶段、技术栈。 */
-export interface CategoryDimension {
-  slug: string
-  displayName: string
-  multiValue: boolean
-  items: CategoryItem[]
-}
-
 /** 门户首页统计，全部来自数据库实时聚合，不使用硬编码数字。 */
 export interface PortalStats {
   skillCount: number
@@ -567,5 +546,4 @@ export interface PortalStats {
   installCount: number
   contributorCount: number
   namespaceCount: number
-  categoryItemCount: number
 }

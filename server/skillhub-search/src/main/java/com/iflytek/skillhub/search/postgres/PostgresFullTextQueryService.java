@@ -147,19 +147,6 @@ public class PostgresFullTextQueryService implements SearchQueryService {
             sql.append(") ");
         }
 
-        // Category filtering (role / SDLC stage / tech stack dimensions).
-        // Multiple selected items are AND-combined so narrowing across dimensions works:
-        // e.g. role=backend-dev AND tech-stack=java returns only skills carrying both.
-        if (query.categoryItemSlugs() != null && !query.categoryItemSlugs().isEmpty()) {
-            sql.append("AND d.skill_id IN (");
-            sql.append("SELECT sc.skill_id FROM skill_category sc ");
-            sql.append("JOIN category_item ci ON ci.id = sc.category_item_id ");
-            sql.append("WHERE LOWER(ci.slug) IN :categoryItemSlugs AND ci.enabled = TRUE ");
-            sql.append("GROUP BY sc.skill_id ");
-            sql.append("HAVING COUNT(DISTINCT LOWER(ci.slug)) = :categoryItemCount");
-            sql.append(") ");
-        }
-
         // Full-text search
         if (hasKeyword) {
             sql.append("AND (");
@@ -221,11 +208,6 @@ public class PostgresFullTextQueryService implements SearchQueryService {
             nativeQuery.setParameter("labelSlugs", query.labelSlugs());
         }
 
-        if (query.categoryItemSlugs() != null && !query.categoryItemSlugs().isEmpty()) {
-            nativeQuery.setParameter("categoryItemSlugs", query.categoryItemSlugs());
-            nativeQuery.setParameter("categoryItemCount", (long) query.categoryItemSlugs().size());
-        }
-
         if (hasKeyword) {
             if (hasTsQuery) {
                 nativeQuery.setParameter("tsQuery", tsQuery);
@@ -268,11 +250,6 @@ public class PostgresFullTextQueryService implements SearchQueryService {
 
         if (query.labelSlugs() != null && !query.labelSlugs().isEmpty()) {
             countQuery.setParameter("labelSlugs", query.labelSlugs());
-        }
-
-        if (query.categoryItemSlugs() != null && !query.categoryItemSlugs().isEmpty()) {
-            countQuery.setParameter("categoryItemSlugs", query.categoryItemSlugs());
-            countQuery.setParameter("categoryItemCount", (long) query.categoryItemSlugs().size());
         }
 
         if (hasKeyword) {
