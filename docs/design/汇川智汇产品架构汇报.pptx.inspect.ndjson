@@ -1,0 +1,471 @@
+{"kind":"deck","id":"pr/h2d0s3","name":"Deck"}
+{"kind":"layout","layoutId":"6eabaa6e-1542-4fc0-830d-a064eb08bba7","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"e3c9a183-8323-40c6-922e-8c44ac55c3e8","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/d5p10p","slide":1,"title":"汇川智汇","textShapes":6}
+{"kind":"shape","id":"sh/218zy94j","slide":1,"bbox":[0,0,16,720]}
+{"kind":"textbox","id":"sh/pozito3a","slide":1,"text":"汇川智汇","textPreview":"汇川智汇","textChars":4,"textLines":1,"bbox":[76,126,680,90]}
+{"kind":"textbox","id":"sh/4nqh0jmp","slide":1,"text":"INOVANCE AI Hub","textPreview":"INOVANCE AI Hub","textChars":15,"textLines":1,"bbox":[80,220,560,38]}
+{"kind":"textbox","id":"sh/rq10vylg","slide":1,"text":"产品架构汇报","textPreview":"产品架构汇报","textChars":6,"textLines":1,"bbox":[80,314,560,58]}
+{"kind":"textbox","id":"sh/qp8z2t4v","slide":1,"text":"连接需求、能力与贡献者的 AI 能力中心","textPreview":"连接需求、能力与贡献者的 AI 能力中心","textChars":20,"textLines":1,"bbox":[80,390,650,44]}
+{"kind":"shape","id":"sh/dsjixo36","slide":1,"bbox":[80,470,1080,0]}
+{"kind":"textbox","id":"sh/cra14jm1","slide":1,"text":"汇报日期  2026.08.05","textPreview":"汇报日期  2026.08.05","textChars":16,"textLines":1,"bbox":[80,500,340,30]}
+{"kind":"textbox","id":"sh/7ux0ju5w","slide":1,"text":"让每一个需求，找到合适的 AI 能力","textPreview":"让每一个需求，找到合适的 AI 能力","textChars":18,"textLines":1,"bbox":[720,540,470,56]}
+{"kind":"notes","id":"nt/d5p10p","slide":1,"text":"开场只讲一句：今天汇报的不是一个资源网站，而是如何把企业已经存在的 AI 能力连接起来，让员工从需求出发找到可执行路径。\n\n[Sources]\n- /Users/admin/Documents/ai-hub-center/docs/design/汇川智汇技术可行性评估与实施架构.md\n- /Users/admin/Documents/ai-hub-center/docs/design/汇川技术AI能力中心品牌与产品命名研究.md\n[/Sources]"}
+{"kind":"slide","id":"sl/9zqthq","slide":2,"title":"先给结论：做一个连接层，而不是再造运行平台","textShapes":14}
+{"kind":"textbox","id":"sh/t4j290f6","slide":2,"name":"title-2","text":"先给结论：做一个连接层，而不是再造运行平台","textPreview":"先给结论：做一个连接层，而不是再造运行平台","textChars":21,"textLines":1,"bbox":[64,42,1110,54]}
+{"kind":"shape","id":"sh/m1sjylwv","slide":2,"bbox":[64,106,64,4]}
+{"kind":"textbox","id":"sh/721k7qxg","slide":2,"text":"汇川智汇  ·  INOVANCE AI Hub","textPreview":"汇川智汇  ·  INOVANCE AI Hub","textChars":24,"textLines":1,"bbox":[64,680,360,18]}
+{"kind":"textbox","id":"sh/kza1wbep","slide":2,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[1170,680,42,18]}
+{"kind":"textbox","id":"sh/l0j25gfa","slide":2,"text":"汇川智汇","textPreview":"汇川智汇","textChars":4,"textLines":1,"bbox":[70,150,500,76]}
+{"kind":"textbox","id":"sh/yx8ju1gj","slide":2,"text":"把分散的 AI 能力，转化为可发现、可信任、可复用的企业资产。","textPreview":"把分散的 AI 能力，转化为可发现、可信任、可复用的企业资产。","textChars":31,"textLines":1,"bbox":[72,235,520,112]}
+{"kind":"shape","id":"sh/zyhk36x4","slide":2,"bbox":[628,142,0,430]}
+{"kind":"textbox","id":"sh/cvq1sbyt","slide":2,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[680,154,66,44]}
+{"kind":"textbox","id":"sh/xwz21gfe","slide":2,"text":"统一入口","textPreview":"统一入口","textChars":4,"textLines":1,"bbox":[760,148,300,42]}
+{"kind":"textbox","id":"sh/pknu10ja","slide":2,"text":"员工用业务语言描述需求，不必先懂 Skill、MCP 或 Agent","textPreview":"员工用业务语言描述需求，不必先懂 Skill、MCP 或 Agent","textChars":34,"textLines":1,"bbox":[760,194,390,58]}
+{"kind":"textbox","id":"sh/ojedsvip","slide":2,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[680,288,66,44]}
+{"kind":"textbox","id":"sh/3i5czq14","slide":2,"text":"平台中立","textPreview":"平台中立","textChars":4,"textLines":1,"bbox":[760,282,300,42]}
+{"kind":"textbox","id":"sh/2xwvql0j","slide":2,"text":"inoai 是重要来源和运行入口之一，能力中心不从属于任何单一平台","textPreview":"inoai 是重要来源和运行入口之一，能力中心不从属于任何单一平台","textChars":33,"textLines":1,"bbox":[760,328,390,58]}
+{"kind":"textbox","id":"sh/1wnuxgje","slide":2,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[680,422,66,44]}
+{"kind":"textbox","id":"sh/gvetob2t","slide":2,"text":"闭环增长","textPreview":"闭环增长","textChars":4,"textLines":1,"bbox":[760,416,300,42]}
+{"kind":"textbox","id":"sh/fu5cvq18","slide":2,"text":"找到就使用，找不到就进入求助与共创，最终沉淀为新能力","textPreview":"找到就使用，找不到就进入求助与共创，最终沉淀为新能力","textChars":26,"textLines":1,"bbox":[760,462,390,58]}
+{"kind":"notes","id":"nt/9zqthq","slide":2,"text":"管理层需要先得到三个判断：第一，产品是统一入口；第二，不和 inoai 争夺运行职责；第三，没有结果也不是终点，而是能力供给的起点。\n\n[Sources]\n- /Users/admin/Documents/ai-hub-center/docs/design/汇川智汇技术可行性评估与实施架构.md\n[/Sources]"}
+{"kind":"slide","id":"sl/6wpg5b","slide":3,"title":"真正的问题不是能力少，而是能力与需求没有连接","textShapes":13}
+{"kind":"textbox","id":"sh/1cnup836","slide":3,"name":"title-3","text":"真正的问题不是能力少，而是能力与需求没有连接","textPreview":"真正的问题不是能力少，而是能力与需求没有连接","textChars":22,"textLines":1,"bbox":[64,42,1110,54]}
+{"kind":"shape","id":"sh/epwvudkf","slide":3,"bbox":[64,106,64,4]}
+{"kind":"textbox","id":"sh/zq5cnil0","slide":3,"text":"汇川智汇  ·  INOVANCE AI Hub","textPreview":"汇川智汇  ·  INOVANCE AI Hub","textChars":24,"textLines":1,"bbox":[64,680,360,18]}
+{"kind":"textbox","id":"sh/cnuds329","slide":3,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[1170,680,42,18]}
+{"kind":"shape","id":"sh/do3ul83u","slide":3,"bbox":[84,168,10,10]}
+{"kind":"textbox","id":"sh/qlcbqtkj","slide":3,"text":"供给分散","textPreview":"供给分散","textChars":4,"textLines":1,"bbox":[112,155,250,36]}
+{"kind":"textbox","id":"sh/rmlcjylo","slide":3,"text":"inoai、部门平台、研发团队和个人 IDE 各自沉淀，缺少统一坐标","textPreview":"inoai、部门平台、研发团队和个人 IDE 各自沉淀，缺少统一坐标","textChars":34,"textLines":1,"bbox":[366,155,750,36]}
+{"kind":"shape","id":"sh/4juto32d","slide":3,"bbox":[84,240,10,10]}
+{"kind":"textbox","id":"sh/pk3uho3y","slide":3,"text":"语言错位","textPreview":"语言错位","textChars":4,"textLines":1,"bbox":[112,227,250,36]}
+{"kind":"textbox","id":"sh/9orqlwre","slide":3,"text":"员工说工作目标，平台却要求先知道 Skill、MCP、Agent 等技术名词","textPreview":"员工说工作目标，平台却要求先知道 Skill、MCP、Agent 等技术名词","textChars":38,"textLines":1,"bbox":[366,227,750,36]}
+{"kind":"shape","id":"sh/8nipsrqt","slide":3,"bbox":[84,312,10,10]}
+{"kind":"textbox","id":"sh/nm9ojm98","slide":3,"text":"结果断裂","textPreview":"结果断裂","textChars":4,"textLines":1,"bbox":[112,299,250,36]}
+{"kind":"textbox","id":"sh/ml07qh8n","slide":3,"text":"找到资源后仍不知道能否使用、在哪里运行、需要什么权限","textPreview":"找到资源后仍不知道能否使用、在哪里运行、需要什么权限","textChars":26,"textLines":1,"bbox":[366,299,750,36]}
+{"kind":"shape","id":"sh/lkr6hcr2","slide":3,"bbox":[84,384,10,10]}
+{"kind":"textbox","id":"sh/0jipo7qh","slide":3,"text":"需求流失","textPreview":"需求流失","textChars":4,"textLines":1,"bbox":[112,371,250,36]}
+{"kind":"textbox","id":"sh/zipof29c","slide":3,"text":"没有搜索结果时需求被放弃，无法转化为新方案和新供给","textPreview":"没有搜索结果时需求被放弃，无法转化为新方案和新供给","textChars":25,"textLines":1,"bbox":[366,371,750,36]}
+{"kind":"shape","id":"sh/yhg7mh8r","slide":3,"bbox":[665,145,520,360]}
+{"kind":"textbox","id":"sh/cvypk7ql","slide":3,"text":"当前入口仍以技术资源搜索为中心","textPreview":"当前入口仍以技术资源搜索为中心","textChars":15,"textLines":1,"bbox":[690,475,470,34]}
+{"kind":"textbox","id":"sh/4z2p07yh","slide":3,"text":"目标：从“搜资源”升级为“解决工作问题”","textPreview":"目标：从“搜资源”升级为“解决工作问题”","textChars":20,"textLines":1,"bbox":[72,545,1090,44]}
+{"kind":"image","id":"im/6pgnqtov","slide":3,"name":"","geometry":"roundRect","alt":"Current product interface screenshot","bbox":[682,164,486,300]}
+{"kind":"notes","id":"nt/6wpg5b","slide":3,"text":"先承认当前系统有价值，但它仍然是技术资源市场的心智。升级的原因不是视觉老，而是信息架构没有承接普通员工的工作问题。\n\n[Sources]\n- /Users/admin/Documents/ai-hub-center/docs/design/nexus-v2-hero.png\n- /Users/admin/Documents/ai-hub-center/docs/design/汇川智汇技术可行性评估与实施架构.md\n[/Sources]"}
+{"kind":"slide","id":"sl/r0or28","slide":4,"title":"产品定位：企业 AI 能力的目录、匹配、治理与共创网络","textShapes":14}
+{"kind":"textbox","id":"sh/dkb6xczu","slide":4,"name":"title-4","text":"产品定位：企业 AI 能力的目录、匹配、治理与共创网络","textPreview":"产品定位：企业 AI 能力的目录、匹配、治理与共创网络","textChars":27,"textLines":1,"bbox":[64,42,1110,54]}
+{"kind":"shape","id":"sh/qhknmx03","slide":4,"bbox":[64,106,64,4]}
+{"kind":"textbox","id":"sh/ritov2ho","slide":4,"text":"汇川智汇  ·  INOVANCE AI Hub","textPreview":"汇川智汇  ·  INOVANCE AI Hub","textChars":24,"textLines":1,"bbox":[64,680,360,18]}
+{"kind":"textbox","id":"sh/0nmps7i5","slide":4,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[1170,680,42,18]}
+{"kind":"shape","id":"sh/1ov6lczq","slide":4,"name":"hub-center","bbox":[510,245,260,150]}
+{"kind":"textbox","id":"sh/el47qx0f","slide":4,"text":"汇川智汇","textPreview":"汇川智汇","textChars":4,"textLines":1,"bbox":[540,273,200,46]}
+{"kind":"textbox","id":"sh/zmdoj2hk","slide":4,"text":"AI 能力中心","textPreview":"AI 能力中心","textChars":7,"textLines":1,"bbox":[540,327,200,30]}
+{"kind":"shape","id":"sh/8bmpwrih","slide":4,"bbox":[90,170,260,116]}
+{"kind":"textbox","id":"sh/9cf6pwz2","slide":4,"text":"能力目录","textPreview":"能力目录","textChars":4,"textLines":1,"bbox":[114,188,212,36]}
+{"kind":"textbox","id":"sh/tg7mt4ji","slide":4,"text":"统一收录与描述","textPreview":"统一收录与描述","textChars":7,"textLines":1,"bbox":[114,232,212,28]}
+{"kind":"shape","id":"sh/8fyl0jix","slide":4,"bbox":[90,390,260,116]}
+{"kind":"textbox","id":"sh/7ep4re1c","slide":4,"text":"需求匹配","textPreview":"需求匹配","textChars":4,"textLines":1,"bbox":[114,408,212,36]}
+{"kind":"textbox","id":"sh/6dg3y907","slide":4,"text":"从工作目标找方案","textPreview":"从工作目标找方案","textChars":8,"textLines":1,"bbox":[114,452,212,28]}
+{"kind":"shape","id":"sh/hkrmxoju","slide":4,"bbox":[930,170,260,116]}
+{"kind":"textbox","id":"sh/gjy54ji9","slide":4,"text":"可信治理","textPreview":"可信治理","textChars":4,"textLines":1,"bbox":[954,188,212,36]}
+{"kind":"textbox","id":"sh/vip4ve1o","slide":4,"text":"权限、版本、安全","textPreview":"权限、版本、安全","textChars":8,"textLines":1,"bbox":[954,232,212,28]}
+{"kind":"shape","id":"sh/uhg32903","slide":4,"bbox":[930,390,260,116]}
+{"kind":"textbox","id":"sh/xonmlkja","slide":4,"text":"需求共创","textPreview":"需求共创","textChars":4,"textLines":1,"bbox":[954,408,212,36]}
+{"kind":"textbox","id":"sh/wnelszip","slide":4,"text":"无结果转为新供给","textPreview":"无结果转为新供给","textChars":8,"textLines":1,"bbox":[954,452,212,28]}
+{"kind":"shape","id":"sh/oril8zql","slide":4,"bbox":[350,228,160,92]}
+{"kind":"shape","id":"sh/psrm14r6","slide":4,"bbox":[350,320,160,128]}
+{"kind":"shape","id":"sh/25g36p8v","slide":4,"bbox":[770,228,160,92]}
+{"kind":"shape","id":"sh/n694zu90","slide":4,"bbox":[770,320,160,128]}
+{"kind":"shape","id":"sh/cvi5czqx","slide":4,"bbox":[300,545,680,54]}
+{"kind":"textbox","id":"sh/xwrm54ri","slide":4,"text":"不负责模型推理、Agent 执行、Workflow 调度和 MCP 运行","textPreview":"不负责模型推理、Agent 执行、Workflow 调度和 MCP 运行","textChars":36,"textLines":1,"bbox":[330,554,620,34]}
+{"kind":"notes","id":"nt/r0or28","slide":4,"text":"这页要把边界讲死：我们建设的是连接与治理网络，不是新的运行底座。这样既避免重复建设，也能保持对 inoai 和其他平台的中立。\n\n[Sources]\n- /Users/admin/Documents/ai-hub-center/docs/design/汇川智汇技术可行性评估与实施架构.md\n[/Sources]"}
+{"kind":"slide","id":"sl/cy9eai","slide":5,"title":"inoai 与汇川智汇是两个独立产品，形成深度集成","textShapes":14}
+{"kind":"textbox","id":"sh/e10fulsf","slide":5,"name":"title-5","text":"inoai 与汇川智汇是两个独立产品，形成深度集成","textPreview":"inoai 与汇川智汇是两个独立产品，形成深度集成","textChars":25,"textLines":1,"bbox":[64,42,1110,54]}
+{"kind":"shape","id":"sh/14repgr6","slide":5,"bbox":[64,106,64,4]}
+{"kind":"textbox","id":"sh/03ixwbal","slide":5,"text":"汇川智汇  ·  INOVANCE AI Hub","textPreview":"汇川智汇  ·  INOVANCE AI Hub","textChars":24,"textLines":1,"bbox":[64,680,360,18]}
+{"kind":"textbox","id":"sh/n69wrq9w","slide":5,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[1170,680,42,18]}
+{"kind":"shape","id":"sh/250fyl8r","slide":5,"name":"inoai","bbox":[90,165,430,350]}
+{"kind":"textbox","id":"sh/psbyt0r2","slide":5,"text":"inoai","textPreview":"inoai","textChars":5,"textLines":1,"bbox":[130,200,350,52]}
+{"kind":"textbox","id":"sh/o72x0vqh","slide":5,"text":"基于 Dify 的 AI 应用创建与运行平台","textPreview":"基于 Dify 的 AI 应用创建与运行平台","textChars":22,"textLines":1,"bbox":[132,260,346,58]}
+{"kind":"textbox","id":"sh/3apwfm9s","slide":5,"text":"创建  ·  调试  ·  发布  ·  运行","textPreview":"创建  ·  调试  ·  发布  ·  运行","textChars":23,"textLines":1,"bbox":[140,350,330,34]}
+{"kind":"textbox","id":"sh/i9gfm1s7","slide":5,"text":"Agent / Workflow / Tool","textPreview":"Agent / Workflow / Tool","textChars":23,"textLines":1,"bbox":[140,400,330,34]}
+{"kind":"shape","id":"sh/kbi9orat","slide":5,"name":"hub","bbox":[760,165,430,350]}
+{"kind":"textbox","id":"sh/lcraxwre","slide":5,"text":"汇川智汇","textPreview":"汇川智汇","textChars":4,"textLines":1,"bbox":[800,200,350,52]}
+{"kind":"textbox","id":"sh/y90rmhs3","slide":5,"text":"跨平台 AI 能力发现与协作入口","textPreview":"跨平台 AI 能力发现与协作入口","textChars":16,"textLines":1,"bbox":[802,260,346,58]}
+{"kind":"textbox","id":"sh/ja98vm9o","slide":5,"text":"汇聚  ·  治理  ·  匹配  ·  共创","textPreview":"汇聚  ·  治理  ·  匹配  ·  共创","textChars":23,"textLines":1,"bbox":[810,350,330,34]}
+{"kind":"textbox","id":"sh/8zi9sra5","slide":5,"text":"连接 inoai、IDE 与其他平台","textPreview":"连接 inoai、IDE 与其他平台","textChars":18,"textLines":1,"bbox":[810,400,330,34]}
+{"kind":"textbox","id":"sh/t0ra1wrq","slide":5,"text":"元数据 · 发布状态\n使用入口 · 结果事件","textPreview":"元数据 · 发布状态 | 使用入口 · 结果事件","textChars":22,"textLines":2,"bbox":[525,272,230,62]}
+{"kind":"textbox","id":"sh/6d0rqhsz","slide":5,"text":"↔","textPreview":"↔","textChars":1,"textLines":1,"bbox":[590,335,100,58]}
+{"kind":"textbox","id":"sh/7e9szm9k","slide":5,"text":"同一团队建设 ≠ 同一个产品","textPreview":"同一团队建设 ≠ 同一个产品","textChars":14,"textLines":1,"bbox":[380,560,520,38]}
+{"kind":"notes","id":"nt/cy9eai","slide":5,"text":"强调 inoai 不是本次命名对象，也不是能力中心的上级。最深的集成关系是：inoai 提供能力，汇川智汇让能力被发现和治理，使用仍回到 inoai。\n\n[Sources]\n- /Users/admin/Documents/ai-hub-center/docs/design/汇川智汇技术可行性评估与实施架构.md\n[/Sources]"}
+{"kind":"slide","id":"sl/7r5eqq","slide":6,"title":"用户获得的不是搜索结果，而是一条可执行路径","textShapes":24}
+{"kind":"textbox","id":"sh/hcjq10be","slide":6,"name":"title-6","text":"用户获得的不是搜索结果，而是一条可执行路径","textPreview":"用户获得的不是搜索结果，而是一条可执行路径","textChars":21,"textLines":1,"bbox":[64,42,1110,54]}
+{"kind":"shape","id":"sh/u9srqlsn","slide":6,"bbox":[64,106,64,4]}
+{"kind":"textbox","id":"sh/va18zqt8","slide":6,"text":"汇川智汇  ·  INOVANCE AI Hub","textPreview":"汇川智汇  ·  INOVANCE AI Hub","textChars":24,"textLines":1,"bbox":[64,680,360,18]}
+{"kind":"textbox","id":"sh/87apobax","slide":6,"text":"06","textPreview":"06","textChars":2,"textLines":1,"bbox":[1170,680,42,18]}
+{"kind":"shape","id":"sh/98jqxgb2","slide":6,"bbox":[72,190,196,170]}
+{"kind":"textbox","id":"sh/m587m1sr","slide":6,"text":"1","textPreview":"1","textChars":1,"textLines":1,"bbox":[90,207,34,32]}
+{"kind":"textbox","id":"sh/76h8v6tc","slide":6,"text":"描述需求","textPreview":"描述需求","textChars":4,"textLines":1,"bbox":[92,248,156,34]}
+{"kind":"textbox","id":"sh/k3qpkbal","slide":6,"text":"用业务语言说目标","textPreview":"用业务语言说目标","textChars":8,"textLines":1,"bbox":[90,300,160,40]}
+{"kind":"shape","id":"sh/l4zqtgb6","slide":6,"bbox":[308,190,196,170]}
+{"kind":"textbox","id":"sh/pg3i1sju","slide":6,"text":"2","textPreview":"2","textChars":1,"textLines":1,"bbox":[326,207,34,32]}
+{"kind":"textbox","id":"sh/4fuh8n29","slide":6,"text":"澄清条件","textPreview":"澄清条件","textChars":4,"textLines":1,"bbox":[328,248,156,34]}
+{"kind":"textbox","id":"sh/3el0zi14","slide":6,"text":"数据、权限、输出","textPreview":"数据、权限、输出","textChars":8,"textLines":1,"bbox":[326,300,160,40]}
+{"kind":"shape","id":"sh/itcz6dkj","slide":6,"bbox":[544,190,196,170]}
+{"kind":"textbox","id":"sh/hs3ix8jy","slide":6,"text":"3","textPreview":"3","textChars":1,"textLines":1,"bbox":[562,207,34,32]}
+{"kind":"textbox","id":"sh/gruh432d","slide":6,"text":"匹配方案","textPreview":"匹配方案","textChars":4,"textLines":1,"bbox":[564,248,156,34]}
+{"kind":"textbox","id":"sh/vq10vyls","slide":6,"text":"单能力或组合","textPreview":"单能力或组合","textChars":6,"textLines":1,"bbox":[562,300,160,40]}
+{"kind":"shape","id":"sh/upsz2tk7","slide":6,"bbox":[780,190,196,170]}
+{"kind":"textbox","id":"sh/tojit83m","slide":6,"text":"4","textPreview":"4","textChars":1,"textLines":1,"bbox":[798,207,34,32]}
+{"kind":"textbox","id":"sh/8nah032h","slide":6,"text":"前往使用","textPreview":"前往使用","textChars":4,"textLines":1,"bbox":[800,248,156,34]}
+{"kind":"textbox","id":"sh/k7e1g3ax","slide":6,"text":"inoai / IDE / 其他","textPreview":"inoai / IDE / 其他","textChars":16,"textLines":1,"bbox":[798,300,160,40]}
+{"kind":"shape","id":"sh/l8ni98bi","slide":6,"bbox":[1016,190,196,170]}
+{"kind":"textbox","id":"sh/y5wzets7","slide":6,"text":"5","textPreview":"5","textChars":1,"textLines":1,"bbox":[1034,207,34,32]}
+{"kind":"textbox","id":"sh/z6507yts","slide":6,"text":"结果回流","textPreview":"结果回流","textChars":4,"textLines":1,"bbox":[1036,248,156,34]}
+{"kind":"textbox","id":"sh/c3uhcja1","slide":6,"text":"成功、失败与评价","textPreview":"成功、失败与评价","textChars":8,"textLines":1,"bbox":[1034,300,160,40]}
+{"kind":"textbox","id":"sh/x4ni5obm","slide":6,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[268,245,40,52]}
+{"kind":"textbox","id":"sh/a1czatsv","slide":6,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[504,245,40,52]}
+{"kind":"textbox","id":"sh/b2l03etg","slide":6,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[740,245,40,52]}
+{"kind":"textbox","id":"sh/wzy1ona5","slide":6,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[976,245,40,52]}
+{"kind":"shape","id":"sh/h07ihsrq","slide":6,"bbox":[432,455,416,100]}
+{"kind":"textbox","id":"sh/ru947mds","slide":6,"text":"没有合适能力","textPreview":"没有合适能力","textChars":6,"textLines":1,"bbox":[454,472,150,30]}
+{"kind":"textbox","id":"sh/qt03ehcn","slide":6,"text":"自动生成需求草稿 → 专家认领 → 共同建设 → 沉淀新能力","textPreview":"自动生成需求草稿 → 专家认领 → 共同建设 → 沉淀新能力","textChars":30,"textLines":1,"bbox":[612,466,214,56]}
+{"kind":"shape","id":"sh/dwbm9wvy","slide":6,"bbox":[640,360,2,95]}
+{"kind":"notes","id":"nt/7r5eqq","slide":6,"text":"这是产品最重要的一页。搜索成功和搜索失败都必须进入闭环：成功就路由到正确平台，失败就沉淀成需求，并最终反哺能力供给。\n\n[Sources]\n- /Users/admin/Documents/ai-hub-center/docs/design/汇川智汇技术可行性评估与实施架构.md\n[/Sources]"}
+{"kind":"slide","id":"sl/ry2l2u","slide":7,"title":"产品架构围绕四个工作面展开","textShapes":16}
+{"kind":"textbox","id":"sh/kzepkrq9","slide":7,"name":"title-7","text":"产品架构围绕四个工作面展开","textPreview":"产品架构围绕四个工作面展开","textChars":13,"textLines":1,"bbox":[64,42,1110,54]}
+{"kind":"shape","id":"sh/zy58rm9o","slide":7,"bbox":[64,106,64,4]}
+{"kind":"textbox","id":"sh/yxw7ih83","slide":7,"text":"汇川智汇  ·  INOVANCE AI Hub","textPreview":"汇川智汇  ·  INOVANCE AI Hub","textChars":24,"textLines":1,"bbox":[64,680,360,18]}
+{"kind":"textbox","id":"sh/xwnqpcri","slide":7,"text":"07","textPreview":"07","textChars":2,"textLines":1,"bbox":[1170,680,42,18]}
+{"kind":"shape","id":"sh/cvepg7qd","slide":7,"bbox":[92,150,14,74]}
+{"kind":"shape","id":"sh/bu58n29s","slide":7,"bbox":[106,150,1060,74]}
+{"kind":"textbox","id":"sh/qtw7ex87","slide":7,"text":"发现面","textPreview":"发现面","textChars":3,"textLines":1,"bbox":[142,164,190,42]}
+{"kind":"textbox","id":"sh/p836lcrm","slide":7,"text":"需求对话 · 能力广场 · 解决方案","textPreview":"需求对话 · 能力广场 · 解决方案","textChars":18,"textLines":1,"bbox":[360,164,730,42]}
+{"kind":"textbox","id":"sh/o7upc7q1","slide":7,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[1100,167,40,36]}
+{"kind":"shape","id":"sh/u9krehg3","slide":7,"bbox":[92,255,14,74]}
+{"kind":"shape","id":"sh/fats7mho","slide":7,"bbox":[106,255,1060,74]}
+{"kind":"textbox","id":"sh/gb29g7y9","slide":7,"text":"资产面","textPreview":"资产面","textChars":3,"textLines":1,"bbox":[142,269,190,42]}
+{"kind":"textbox","id":"sh/hcba9czu","slide":7,"text":"能力目录 · 来源 · 版本 · 案例","textPreview":"能力目录 · 来源 · 版本 · 案例","textChars":19,"textLines":1,"bbox":[360,269,730,42]}
+{"kind":"textbox","id":"sh/6l0raxg7","slide":7,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[1100,272,40,36]}
+{"kind":"shape","id":"sh/7m9832hs","slide":7,"bbox":[92,360,14,74]}
+{"kind":"shape","id":"sh/8n29c7yd","slide":7,"bbox":[106,360,1060,74]}
+{"kind":"textbox","id":"sh/t8bq5czy","slide":7,"text":"共创面","textPreview":"共创面","textChars":3,"textLines":1,"bbox":[142,374,190,42]}
+{"kind":"textbox","id":"sh/yh0r6x0b","slide":7,"text":"需求广场 · 专家响应 · 验收沉淀","textPreview":"需求广场 · 专家响应 · 验收沉淀","textChars":18,"textLines":1,"bbox":[360,374,730,42]}
+{"kind":"textbox","id":"sh/ji98z2hg","slide":7,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[1100,377,40,36]}
+{"kind":"shape","id":"sh/nm5o7yx8","slide":7,"bbox":[92,465,14,74]}
+{"kind":"shape","id":"sh/mlwnetw3","slide":7,"bbox":[106,465,1060,74]}
+{"kind":"textbox","id":"sh/9o769ofe","slide":7,"text":"治理面","textPreview":"治理面","textChars":3,"textLines":1,"bbox":[142,479,190,42]}
+{"kind":"textbox","id":"sh/onypg3et","slide":7,"text":"审核 · 权限 · 安全 · 运营洞察","textPreview":"审核 · 权限 · 安全 · 运营洞察","textChars":19,"textLines":1,"bbox":[360,479,730,42]}
+{"kind":"textbox","id":"sh/bqpobyxk","slide":7,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[1100,482,40,36]}
+{"kind":"textbox","id":"sh/apg7itwz","slide":7,"text":"一个入口、四个工作面、同一套身份与治理规则","textPreview":"一个入口、四个工作面、同一套身份与治理规则","textChars":21,"textLines":1,"bbox":[270,578,740,34]}
+{"kind":"notes","id":"nt/ry2l2u","slide":7,"text":"四个工作面不是四套系统，而是同一个能力网络的四种任务视角。普通员工主要进入发现面，贡献者进入资产和共创面，管理员进入治理面。\n\n[Sources]\n- /Users/admin/Documents/ai-hub-center/docs/design/汇川智汇技术可行性评估与实施架构.md\n[/Sources]"}
+{"kind":"slide","id":"sl/ydhlrc","slide":8,"title":"统一的是目录身份，不是强迫所有能力拥有同一种生命周期","textShapes":16}
+{"kind":"textbox","id":"sh/03a9wz2p","slide":8,"name":"title-8","text":"统一的是目录身份，不是强迫所有能力拥有同一种生命周期","textPreview":"统一的是目录身份，不是强迫所有能力拥有同一种生命周期","textChars":26,"textLines":1,"bbox":[64,42,1110,54]}
+{"kind":"shape","id":"sh/z2h8nul4","slide":8,"bbox":[64,106,64,4]}
+{"kind":"textbox","id":"sh/e18ru9kj","slide":8,"text":"汇川智汇  ·  INOVANCE AI Hub","textPreview":"汇川智汇  ·  INOVANCE AI Hub","textChars":24,"textLines":1,"bbox":[64,680,360,18]}
+{"kind":"textbox","id":"sh/98jqto36","slide":8,"text":"08","textPreview":"08","textChars":2,"textLines":1,"bbox":[1170,680,42,18]}
+{"kind":"shape","id":"sh/o7a90j2l","slide":8,"name":"capability","bbox":[84,174,330,360]}
+{"kind":"textbox","id":"sh/n618relg","slide":8,"text":"Capability","textPreview":"Capability","textChars":10,"textLines":1,"bbox":[122,205,254,46]}
+{"kind":"textbox","id":"sh/m5sry9kv","slide":8,"text":"统一目录身份","textPreview":"统一目录身份","textChars":6,"textLines":1,"bbox":[122,257,254,30]}
+{"kind":"textbox","id":"sh/pczqhk32","slide":8,"text":"名称 · 场景 · 负责人\n来源 · 权限 · 健康度\n版本 · 可信状态 · 使用动作","textPreview":"名称 · 场景 · 负责人 | 来源 · 权限 · 健康度 | 版本 · 可信状态 · 使用动作","textChars":44,"textLines":3,"bbox":[124,320,250,112]}
+{"kind":"textbox","id":"sh/4bqpof2h","slide":8,"text":"只管理发现与治理共性","textPreview":"只管理发现与治理共性","textChars":10,"textLines":1,"bbox":[124,470,250,28]}
+{"kind":"shape","id":"sh/uhkrmxwj","slide":8,"bbox":[520,180,210,72]}
+{"kind":"textbox","id":"sh/vit8f2x4","slide":8,"text":"Skill","textPreview":"Skill","textChars":5,"textLines":1,"bbox":[538,198,174,34]}
+{"kind":"shape","id":"sh/gjm9one9","slide":8,"bbox":[765,180,210,72]}
+{"kind":"textbox","id":"sh/hkvqhsfu","slide":8,"text":"MCP","textPreview":"MCP","textChars":3,"textLines":1,"bbox":[783,198,174,34]}
+{"kind":"shape","id":"sh/il4rqxwf","slide":8,"bbox":[520,284,210,72]}
+{"kind":"textbox","id":"sh/3md8j2x0","slide":8,"text":"Agent","textPreview":"Agent","textChars":5,"textLines":1,"bbox":[538,302,174,34]}
+{"kind":"shape","id":"sh/4nm9s7el","slide":8,"bbox":[765,284,210,72]}
+{"kind":"textbox","id":"sh/5ovqlcf6","slide":8,"text":"Workflow","textPreview":"Workflow","textChars":8,"textLines":1,"bbox":[783,302,174,34]}
+{"kind":"shape","id":"sh/qp4ruhwr","slide":8,"bbox":[520,388,210,72]}
+{"kind":"textbox","id":"sh/rqx8nmxw","slide":8,"text":"Tool","textPreview":"Tool","textChars":4,"textLines":1,"bbox":[538,406,174,34]}
+{"kind":"shape","id":"sh/nex8bmt4","slide":8,"bbox":[765,388,210,72]}
+{"kind":"textbox","id":"sh/2do72hcj","slide":8,"text":"Plugin","textPreview":"Plugin","textChars":6,"textLines":1,"bbox":[783,406,174,34]}
+{"kind":"textbox","id":"sh/pgfqdwba","slide":8,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[435,310,70,60]}
+{"kind":"shape","id":"sh/of6p4rup","slide":8,"bbox":[520,512,455,72]}
+{"kind":"textbox","id":"sh/fqxo72t8","slide":8,"text":"Solution：经过验证的能力组合与业务路径","textPreview":"Solution：经过验证的能力组合与业务路径","textChars":23,"textLines":1,"bbox":[545,530,405,32]}
+{"kind":"textbox","id":"sh/ep47yxcn","slide":8,"text":"Solution 独立建模，不当作“大 Skill”","textPreview":"Solution 独立建模，不当作“大 Skill”","textChars":26,"textLines":1,"bbox":[985,525,190,46]}
+{"kind":"notes","id":"nt/ydhlrc","slide":8,"text":"技术上最关键的决策是建立 Capability。Skill、MCP、Agent 等共享目录字段，但保留各自的版本载体、运行入口和安全规则。Solution 是组合关系，必须独立建模。\n\n[Sources]\n- /Users/admin/Documents/ai-hub-center/docs/design/汇川智汇技术可行性评估与实施架构.md\n[/Sources]"}
+{"kind":"slide","id":"sl/lwpens","slide":9,"title":"五个入口覆盖员工、贡献者和治理者的完整任务","textShapes":19}
+{"kind":"textbox","id":"sh/1gj298ju","slide":9,"name":"title-9","text":"五个入口覆盖员工、贡献者和治理者的完整任务","textPreview":"五个入口覆盖员工、贡献者和治理者的完整任务","textChars":21,"textLines":1,"bbox":[64,42,1110,54]}
+{"kind":"shape","id":"sh/eds3et03","slide":9,"bbox":[64,106,64,4]}
+{"kind":"textbox","id":"sh/ze1k7y1o","slide":9,"text":"汇川智汇  ·  INOVANCE AI Hub","textPreview":"汇川智汇  ·  INOVANCE AI Hub","textChars":24,"textLines":1,"bbox":[64,680,360,18]}
+{"kind":"textbox","id":"sh/ojalk3i5","slide":9,"text":"09","textPreview":"09","textChars":2,"textLines":1,"bbox":[1170,680,42,18]}
+{"kind":"shape","id":"sh/9kjmd8jq","slide":9,"bbox":[66,175,12,350]}
+{"kind":"textbox","id":"sh/mhs3id0f","slide":9,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[94,185,58,36]}
+{"kind":"textbox","id":"sh/ni14by1k","slide":9,"text":"找能力","textPreview":"找能力","textChars":3,"textLines":1,"bbox":[94,238,182,70]}
+{"kind":"shape","id":"sh/4nql8ji1","slide":9,"bbox":[94,324,162,0]}
+{"kind":"textbox","id":"sh/poz21ojm","slide":9,"text":"描述需求\n获得方案","textPreview":"描述需求 | 获得方案","textChars":9,"textLines":2,"bbox":[94,350,174,92]}
+{"kind":"shape","id":"sh/18fup8v2","slide":9,"bbox":[304,175,12,350]}
+{"kind":"textbox","id":"sh/076dg3eh","slide":9,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[332,185,58,36]}
+{"kind":"textbox","id":"sh/z6dcnydc","slide":9,"text":"能力广场","textPreview":"能力广场","textChars":4,"textLines":1,"bbox":[332,238,182,70]}
+{"kind":"shape","id":"sh/e54vetwr","slide":9,"bbox":[332,324,162,0]}
+{"kind":"textbox","id":"sh/9cfut8ve","slide":9,"text":"浏览目录\n查看可信详情","textPreview":"浏览目录 | 查看可信详情","textChars":11,"textLines":2,"bbox":[332,350,174,92]}
+{"kind":"shape","id":"sh/ob6dk3et","slide":9,"bbox":[542,175,12,350]}
+{"kind":"textbox","id":"sh/naxcryd8","slide":9,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[570,185,58,36]}
+{"kind":"textbox","id":"sh/m9ovidwn","slide":9,"text":"解决方案","textPreview":"解决方案","textChars":4,"textLines":1,"bbox":[570,238,182,70]}
+{"kind":"shape","id":"sh/x0zexsva","slide":9,"bbox":[570,324,162,0]}
+{"kind":"textbox","id":"sh/wzqdonep","slide":9,"text":"复用成熟路径\n跨平台执行","textPreview":"复用成熟路径 | 跨平台执行","textChars":12,"textLines":2,"bbox":[570,350,174,92]}
+{"kind":"shape","id":"sh/wjyxkrm1","slide":9,"bbox":[780,175,12,350]}
+{"kind":"textbox","id":"sh/hk7ytw3m","slide":9,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[808,185,58,36]}
+{"kind":"textbox","id":"sh/uhwfih4v","slide":9,"text":"需求共创","textPreview":"需求共创","textChars":4,"textLines":1,"bbox":[808,238,182,70]}
+{"kind":"shape","id":"sh/vi5wrmlg","slide":9,"bbox":[808,324,162,0]}
+{"kind":"textbox","id":"sh/47yxob2x","slide":9,"text":"发布缺口\n认领与验收","textPreview":"发布缺口 | 认领与验收","textChars":10,"textLines":2,"bbox":[808,350,174,92]}
+{"kind":"shape","id":"sh/587yxg3i","slide":9,"bbox":[1018,175,12,350]}
+{"kind":"textbox","id":"sh/i5gfm1k7","slide":9,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[1046,185,58,36]}
+{"kind":"textbox","id":"sh/36pgv6ls","slide":9,"text":"工作台 / 治理","textPreview":"工作台 / 治理","textChars":8,"textLines":1,"bbox":[1046,238,182,70]}
+{"kind":"shape","id":"sh/kbexc7mt","slide":9,"bbox":[1046,324,162,0]}
+{"kind":"textbox","id":"sh/lcnelc3e","slide":9,"text":"维护资产\n审核与洞察","textPreview":"维护资产 | 审核与洞察","textChars":10,"textLines":2,"bbox":[1046,350,174,92]}
+{"kind":"textbox","id":"sh/nid87e98","slide":9,"text":"首页第一句话：今天想让 AI 帮你完成什么工作？","textPreview":"首页第一句话：今天想让 AI 帮你完成什么工作？","textChars":24,"textLines":1,"bbox":[190,572,900,42]}
+{"kind":"notes","id":"nt/lwpens","slide":9,"text":"导航不再按技术类型组织。员工首先找能力和方案；贡献者维护资产并响应需求；治理人员在同一个框架里处理审核、安全和运营。\n\n[Sources]\n- /Users/admin/Documents/ai-hub-center/docs/design/汇川智汇技术可行性评估与实施架构.md\n[/Sources]"}
+{"kind":"slide","id":"sl/ktuhgq","slide":10,"title":"智能匹配不是聊天机器人，而是一条受权限约束的检索流水线","textShapes":29}
+{"kind":"textbox","id":"sh/kr2dwrul","slide":10,"name":"title-10","text":"智能匹配不是聊天机器人，而是一条受权限约束的检索流水线","textPreview":"智能匹配不是聊天机器人，而是一条受权限约束的检索流水线","textChars":27,"textLines":1,"bbox":[64,42,1110,54]}
+{"kind":"shape","id":"sh/z6tcnmd0","slide":10,"bbox":[64,106,64,4]}
+{"kind":"textbox","id":"sh/y50vuhcf","slide":10,"text":"汇川智汇  ·  INOVANCE AI Hub","textPreview":"汇川智汇  ·  INOVANCE AI Hub","textChars":24,"textLines":1,"bbox":[64,680,360,18]}
+{"kind":"textbox","id":"sh/x4rulcvu","slide":10,"text":"10","textPreview":"10","textChars":2,"textLines":1,"bbox":[1170,680,42,18]}
+{"kind":"shape","id":"sh/c3ids7ep","slide":10,"bbox":[55,205,166,150]}
+{"kind":"textbox","id":"sh/b29cj2d4","slide":10,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[69,219,34,26]}
+{"kind":"textbox","id":"sh/a10bqxwj","slide":10,"text":"需求理解","textPreview":"需求理解","textChars":4,"textLines":1,"bbox":[71,258,134,34]}
+{"kind":"textbox","id":"sh/p0ruhsvy","slide":10,"text":"目标 / 输入 / 输出","textPreview":"目标 / 输入 / 输出","textChars":12,"textLines":1,"bbox":[69,308,138,30]}
+{"kind":"shape","id":"sh/ozito7ed","slide":10,"bbox":[257,205,166,150]}
+{"kind":"textbox","id":"sh/ahkzy9wj","slide":10,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[271,219,34,26]}
+{"kind":"textbox","id":"sh/vit07ex4","slide":10,"text":"权限计算","textPreview":"权限计算","textChars":4,"textLines":1,"bbox":[273,258,134,34]}
+{"kind":"textbox","id":"sh/wj2h0jep","slide":10,"text":"先确定可见范围","textPreview":"先确定可见范围","textChars":7,"textLines":1,"bbox":[271,308,138,30]}
+{"kind":"shape","id":"sh/xkbi9ofa","slide":10,"bbox":[459,205,166,150]}
+{"kind":"textbox","id":"sh/mtkzu9wn","slide":10,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[473,219,34,26]}
+{"kind":"textbox","id":"sh/net03ex8","slide":10,"text":"混合召回","textPreview":"混合召回","textChars":4,"textLines":1,"bbox":[475,258,134,34]}
+{"kind":"textbox","id":"sh/8f2hwjet","slide":10,"text":"关键词 + 向量","textPreview":"关键词 + 向量","textChars":8,"textLines":1,"bbox":[473,308,138,30]}
+{"kind":"shape","id":"sh/9gbi5ofy","slide":10,"bbox":[661,205,166,150]}
+{"kind":"textbox","id":"sh/yp0zqpwb","slide":10,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[675,219,34,26]}
+{"kind":"textbox","id":"sh/zq9gzuxw","slide":10,"text":"硬约束","textPreview":"硬约束","textChars":3,"textLines":1,"bbox":[677,258,134,34]}
+{"kind":"textbox","id":"sh/3upw7qdo","slide":10,"text":"数据 / 平台 / 权限","textPreview":"数据 / 平台 / 权限","textChars":12,"textLines":1,"bbox":[675,308,138,30]}
+{"kind":"shape","id":"sh/2twfylc3","slide":10,"bbox":[863,205,166,150]}
+{"kind":"textbox","id":"sh/pw7e90vu","slide":10,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[877,219,34,26]}
+{"kind":"textbox","id":"sh/4vyx0vu9","slide":10,"text":"可信重排","textPreview":"可信重排","textChars":4,"textLines":1,"bbox":[879,258,134,34]}
+{"kind":"textbox","id":"sh/rypwbad0","slide":10,"text":"质量 / 健康 / 案例","textPreview":"质量 / 健康 / 案例","textChars":12,"textLines":1,"bbox":[877,308,138,30]}
+{"kind":"shape","id":"sh/qxgf25cf","slide":10,"bbox":[1065,205,166,150]}
+{"kind":"textbox","id":"sh/dk7edkvq","slide":10,"text":"06","textPreview":"06","textChars":2,"textLines":1,"bbox":[1079,219,34,26]}
+{"kind":"textbox","id":"sh/czyx4ful","slide":10,"text":"方案解释","textPreview":"方案解释","textChars":4,"textLines":1,"bbox":[1081,258,134,34]}
+{"kind":"textbox","id":"sh/72lwz6dg","slide":10,"text":"理由 / 缺口 / 动作","textPreview":"理由 / 缺口 / 动作","textChars":12,"textLines":1,"bbox":[1079,308,138,30]}
+{"kind":"textbox","id":"sh/61cvq1cb","slide":10,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[221,255,36,44]}
+{"kind":"textbox","id":"sh/wvqlkn6h","slide":10,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[423,255,36,44]}
+{"kind":"textbox","id":"sh/xwz2ds72","slide":10,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[625,255,36,44]}
+{"kind":"textbox","id":"sh/at83idor","slide":10,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[827,255,36,44]}
+{"kind":"textbox","id":"sh/buhkbipc","slide":10,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[1029,255,36,44]}
+{"kind":"shape","id":"sh/orq1g36l","slide":10,"bbox":[140,425,1000,112]}
+{"kind":"textbox","id":"sh/9sz29876","slide":10,"text":"安全底线","textPreview":"安全底线","textChars":4,"textLines":1,"bbox":[175,447,150,34]}
+{"kind":"textbox","id":"sh/mpojetof","slide":10,"text":"权限过滤必须发生在模型调用之前；模型永远不能看到用户无权查看的能力内容。","textPreview":"权限过滤必须发生在模型调用之前；模型永远不能看到用户无权查看的能力内容。","textChars":36,"textLines":1,"bbox":[340,440,740,54]}
+{"kind":"textbox","id":"sh/nqhk7yp0","slide":10,"text":"PostgreSQL + pg_trgm + pgvector 足以支撑首期，不需要立刻引入 NoSQL 或图数据库","textPreview":"PostgreSQL + pg_trgm + pgvector 足以支撑首期，不需要立刻引入 NoSQL 或图数据库","textChars":58,"textLines":1,"bbox":[210,566,860,28]}
+{"kind":"notes","id":"nt/ktuhgq","slide":10,"text":"不要把这条能力讲成大模型聊天。它是一个可评测、可审计的检索系统：模型负责理解和解释，权限与生命周期由确定性规则负责。\n\n[Sources]\n- /Users/admin/Documents/ai-hub-center/server/skillhub-search/src/main/java/com/iflytek/skillhub/search/postgres/PostgresFullTextQueryService.java\n- /Users/admin/Documents/ai-hub-center/docs/design/汇川智汇技术可行性评估与实施架构.md\n[/Sources]"}
+{"kind":"slide","id":"sl/xq0tly","slide":11,"title":"inoai 接入优先做“索引 + 路由”，避免复制运行配置","textShapes":13}
+{"kind":"textbox","id":"sh/utwnad83","slide":11,"name":"title-11","text":"inoai 接入优先做“索引 + 路由”，避免复制运行配置","textPreview":"inoai 接入优先做“索引 + 路由”，避免复制运行配置","textChars":29,"textLines":1,"bbox":[64,42,1110,54]}
+{"kind":"shape","id":"sh/hwn6ls7u","slide":11,"bbox":[64,106,64,4]}
+{"kind":"textbox","id":"sh/gve5cnq9","slide":11,"text":"汇川智汇  ·  INOVANCE AI Hub","textPreview":"汇川智汇  ·  INOVANCE AI Hub","textChars":24,"textLines":1,"bbox":[64,680,360,18]}
+{"kind":"textbox","id":"sh/3y5on2p0","slide":11,"text":"11","textPreview":"11","textChars":2,"textLines":1,"bbox":[1170,680,42,18]}
+{"kind":"textbox","id":"sh/2xwnex8f","slide":11,"text":"inoai 是运行事实源","textPreview":"inoai 是运行事实源","textChars":12,"textLines":1,"bbox":[84,150,330,38]}
+{"kind":"textbox","id":"sh/p076ps7q","slide":11,"text":"汇川智汇是目录、治理与发现事实源","textPreview":"汇川智汇是目录、治理与发现事实源","textChars":16,"textLines":1,"bbox":[780,150,410,38]}
+{"kind":"shape","id":"sh/4zepg7q5","slide":11,"name":"inoai-source","bbox":[84,215,280,260]}
+{"kind":"textbox","id":"sh/j2loby9g","slide":11,"text":"inoai","textPreview":"inoai","textChars":5,"textLines":1,"bbox":[122,245,204,40]}
+{"kind":"textbox","id":"sh/y1cn2t8v","slide":11,"text":"Agent\nWorkflow\nTool\n权限与运行状态","textPreview":"Agent | Workflow | Tool | 权限与运行状态","textChars":27,"textLines":4,"bbox":[130,315,190,118]}
+{"kind":"shape","id":"sh/kzihofil","slide":11,"name":"hub-target","bbox":[916,215,280,260]}
+{"kind":"textbox","id":"sh/5krixkz6","slide":11,"text":"汇川智汇","textPreview":"汇川智汇","textChars":4,"textLines":1,"bbox":[954,245,204,40]}
+{"kind":"textbox","id":"sh/ix0zm50f","slide":11,"text":"元数据快照\n审核与权限\n来源健康\n打开与复制入口","textPreview":"元数据快照 | 审核与权限 | 来源健康 | 打开与复制入口","textChars":24,"textLines":4,"bbox":[960,315,192,118]}
+{"kind":"shape","id":"sh/jy90vah0","slide":11,"name":"sync","bbox":[462,236,356,216]}
+{"kind":"textbox","id":"sh/sn21szix","slide":11,"text":"双向连接器","textPreview":"双向连接器","textChars":5,"textLines":1,"bbox":[514,255,252,34]}
+{"kind":"textbox","id":"sh/tobi14z2","slide":11,"text":"Webhook + 定时对账\n幂等事件 + 增量游标\n重试 / 死信 / 审计","textPreview":"Webhook + 定时对账 | 幂等事件 + 增量游标 | 重试 / 死信 / 审计","textChars":39,"textLines":3,"bbox":[510,315,260,96]}
+{"kind":"shape","id":"sh/6l0zqp0r","slide":11,"bbox":[364,344,98,1]}
+{"kind":"shape","id":"sh/7mt0zuhc","slide":11,"bbox":[818,344,98,1]}
+{"kind":"textbox","id":"sh/oryhgvid","slide":11,"text":"不默认复制 DSL、知识库和密钥","textPreview":"不默认复制 DSL、知识库和密钥","textChars":16,"textLines":1,"bbox":[380,535,520,38]}
+{"kind":"textbox","id":"sh/9s7ip0zy","slide":11,"text":"发布状态、使用入口和结果事件形成闭环","textPreview":"发布状态、使用入口和结果事件形成闭环","textChars":18,"textLines":1,"bbox":[380,580,520,30]}
+{"kind":"notes","id":"nt/xq0tly","slide":11,"text":"首期不应该把 inoai 的应用全部搬进来。只同步可发现的元数据和审核快照，实际运行、知识库和密钥仍留在 inoai。连接器必须支持 Webhook 与定时对账。\n\n[Sources]\n- /Users/admin/Documents/ai-hub-center/server/skillhub-app/src/main/resources/db/migration/V46__enterprise_external_adapter.sql\n- /Users/admin/Documents/ai-hub-center/docs/design/汇川智汇技术可行性评估与实施架构.md\n[/Sources]"}
+{"kind":"slide","id":"sl/i8fzdp","slide":12,"title":"企业可信度来自三道门：身份、能力、使用","textShapes":16}
+{"kind":"textbox","id":"sh/hkbytwje","slide":12,"name":"title-12","text":"企业可信度来自三道门：身份、能力、使用","textPreview":"企业可信度来自三道门：身份、能力、使用","textChars":19,"textLines":1,"bbox":[64,42,1110,54]}
+{"kind":"shape","id":"sh/uhkfyhkn","slide":12,"bbox":[64,106,64,4]}
+{"kind":"textbox","id":"sh/fitgrm18","slide":12,"text":"汇川智汇  ·  INOVANCE AI Hub","textPreview":"汇川智汇  ·  INOVANCE AI Hub","textChars":24,"textLines":1,"bbox":[64,680,360,18]}
+{"kind":"textbox","id":"sh/sf2xw72x","slide":12,"text":"12","textPreview":"12","textChars":2,"textLines":1,"bbox":[1170,680,42,18]}
+{"kind":"shape","id":"sh/tgbypcj2","slide":12,"bbox":[105,170,16,330]}
+{"kind":"textbox","id":"sh/6d0fuxkr","slide":12,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[147,185,48,34]}
+{"kind":"textbox","id":"sh/7e9wn21c","slide":12,"text":"身份门","textPreview":"身份门","textChars":3,"textLines":1,"bbox":[147,235,260,40]}
+{"kind":"textbox","id":"sh/kbixs72l","slide":12,"text":"谁在访问？","textPreview":"谁在访问？","textChars":5,"textLines":1,"bbox":[147,286,260,32]}
+{"kind":"shape","id":"sh/5crelc36","slide":12,"bbox":[147,336,250,0]}
+{"kind":"textbox","id":"sh/d43m547u","slide":12,"text":"飞书 / OIDC\n部门与项目\n平台角色","textPreview":"飞书 / OIDC | 部门与项目 | 平台角色","textChars":20,"textLines":3,"bbox":[147,360,250,110]}
+{"kind":"shape","id":"sh/c3ulcz69","slide":12,"bbox":[485,170,16,330]}
+{"kind":"textbox","id":"sh/b2l43upo","slide":12,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[527,185,48,34]}
+{"kind":"textbox","id":"sh/q1s3apo3","slide":12,"text":"能力门","textPreview":"能力门","textChars":3,"textLines":1,"bbox":[527,235,260,40]}
+{"kind":"textbox","id":"sh/p0jm1k7i","slide":12,"text":"什么能被看见？","textPreview":"什么能被看见？","textChars":7,"textLines":1,"bbox":[527,286,260,32]}
+{"kind":"shape","id":"sh/ozal8f6x","slide":12,"bbox":[527,336,250,0]}
+{"kind":"textbox","id":"sh/3e14zaps","slide":12,"text":"来源可信\n版本审核\n安全扫描","textPreview":"来源可信 | 版本审核 | 安全扫描","textChars":14,"textLines":3,"bbox":[527,360,250,110]}
+{"kind":"shape","id":"sh/2ds36po7","slide":12,"bbox":[865,170,16,330]}
+{"kind":"textbox","id":"sh/1cjmxk7m","slide":12,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[907,185,48,34]}
+{"kind":"textbox","id":"sh/gbal4f61","slide":12,"text":"使用门","textPreview":"使用门","textChars":3,"textLines":1,"bbox":[907,235,260,40]}
+{"kind":"textbox","id":"sh/sfulkfyx","slide":12,"text":"能否真正使用？","textPreview":"能否真正使用？","textChars":7,"textLines":1,"bbox":[907,286,260,32]}
+{"kind":"shape","id":"sh/tgnmdkfi","slide":12,"bbox":[907,336,250,0]}
+{"kind":"textbox","id":"sh/6tc3i5gr","slide":12,"text":"来源权限\n数据分级\n短时上下文","textPreview":"来源权限 | 数据分级 | 短时上下文","textChars":15,"textLines":3,"bbox":[907,360,250,110]}
+{"kind":"textbox","id":"sh/7el4baxc","slide":12,"text":"AI 只参与理解与排序，不参与授权和生命周期裁决","textPreview":"AI 只参与理解与排序，不参与授权和生命周期裁决","textChars":24,"textLines":1,"bbox":[220,550,840,46]}
+{"kind":"notes","id":"nt/i8fzdp","slide":12,"text":"这页体现产品的企业级差异。推荐结果必须同时满足身份可见、能力可信和来源可用。模型不参与授权，不允许先检索全量再隐藏。\n\n[Sources]\n- /Users/admin/Documents/ai-hub-center/.agents/skills/api-and-namespace-design/SKILL.md\n- /Users/admin/Documents/ai-hub-center/.agents/skills/skill-lifecycle/SKILL.md\n[/Sources]"}
+{"kind":"slide","id":"sl/jpa1zy","slide":13,"title":"技术上可行：底座成熟，产品内核仍需建设","textShapes":22}
+{"kind":"textbox","id":"sh/h83atk7u","slide":13,"name":"title-13","text":"技术上可行：底座成熟，产品内核仍需建设","textPreview":"技术上可行：底座成熟，产品内核仍需建设","textChars":19,"textLines":1,"bbox":[64,42,1110,54]}
+{"kind":"shape","id":"sh/u5cby5o3","slide":13,"bbox":[64,106,64,4]}
+{"kind":"textbox","id":"sh/v6lsrapo","slide":13,"text":"汇川智汇  ·  INOVANCE AI Hub","textPreview":"汇川智汇  ·  INOVANCE AI Hub","textChars":24,"textLines":1,"bbox":[64,680,360,18]}
+{"kind":"textbox","id":"sh/4bet4z6l","slide":13,"text":"13","textPreview":"13","textChars":2,"textLines":1,"bbox":[1170,680,42,18]}
+{"kind":"textbox","id":"sh/5cnux47q","slide":13,"text":"8 / 10","textPreview":"8 / 10","textChars":6,"textLines":1,"bbox":[80,155,310,92]}
+{"kind":"textbox","id":"sh/i9wb2pof","slide":13,"text":"技术可行性","textPreview":"技术可行性","textChars":5,"textLines":1,"bbox":[86,245,260,34]}
+{"kind":"textbox","id":"sh/ja5svup0","slide":13,"text":"约 70%","textPreview":"约 70%","textChars":5,"textLines":1,"bbox":[80,338,310,74]}
+{"kind":"textbox","id":"sh/szet8z6h","slide":13,"text":"基础设施可复用","textPreview":"基础设施可复用","textChars":7,"textLines":1,"bbox":[86,410,260,34]}
+{"kind":"textbox","id":"sh/d07u1472","slide":13,"text":"约 30%","textPreview":"约 30%","textChars":5,"textLines":1,"bbox":[80,495,310,74]}
+{"kind":"textbox","id":"sh/hgjyp8nq","slide":13,"text":"目标业务功能已具备","textPreview":"目标业务功能已具备","textChars":9,"textLines":1,"bbox":[86,565,280,34]}
+{"kind":"shape","id":"sh/gfaxw3m5","slide":13,"bbox":[430,150,0,460]}
+{"kind":"textbox","id":"sh/fe1gny5k","slide":13,"text":"已经具备","textPreview":"已经具备","textChars":4,"textLines":1,"bbox":[485,155,250,34]}
+{"kind":"shape","id":"sh/udsfut4z","slide":13,"bbox":[490,215,9,9]}
+{"kind":"textbox","id":"sh/pkjyt8nm","slide":13,"text":"发布 / 版本 / 审核","textPreview":"发布 / 版本 / 审核","textChars":12,"textLines":1,"bbox":[516,202,250,34]}
+{"kind":"shape","id":"sh/4jax03m1","slide":13,"bbox":[490,270,9,9]}
+{"kind":"textbox","id":"sh/3i1gry5g","slide":13,"text":"权限 / 部门 / RBAC","textPreview":"权限 / 部门 / RBAC","textChars":14,"textLines":1,"bbox":[516,257,250,34]}
+{"kind":"shape","id":"sh/2hsfyt4v","slide":13,"bbox":[490,325,9,9]}
+{"kind":"textbox","id":"sh/5ozehoni","slide":13,"text":"安全扫描 / 存储","textPreview":"安全扫描 / 存储","textChars":9,"textLines":1,"bbox":[516,312,250,34]}
+{"kind":"shape","id":"sh/knqxojmx","slide":13,"bbox":[490,380,9,9]}
+{"kind":"textbox","id":"sh/w3upk3ip","slide":13,"text":"通知 / 审计 / 统计","textPreview":"通知 / 审计 / 统计","textChars":12,"textLines":1,"bbox":[516,367,250,34]}
+{"kind":"shape","id":"sh/x4n6t8za","slide":13,"bbox":[490,435,9,9]}
+{"kind":"textbox","id":"sh/ahc7id0z","slide":13,"text":"CLI / OpenAPI / Helm","textPreview":"CLI / OpenAPI / Helm","textChars":20,"textLines":1,"bbox":[516,422,250,34]}
+{"kind":"textbox","id":"sh/vilorihk","slide":13,"text":"必须新建","textPreview":"必须新建","textChars":4,"textLines":1,"bbox":[830,155,250,34]}
+{"kind":"shape","id":"sh/k7eponi1","slide":13,"bbox":[835,215,9,9]}
+{"kind":"textbox","id":"sh/58n6xszm","slide":13,"text":"Capability 目录内核","textPreview":"Capability 目录内核","textChars":15,"textLines":1,"bbox":[861,202,280,34]}
+{"kind":"shape","id":"sh/i5w7md0v","slide":13,"bbox":[835,270,9,9]}
+{"kind":"textbox","id":"sh/j65ovihg","slide":13,"text":"inoai 连接器","textPreview":"inoai 连接器","textChars":9,"textLines":1,"bbox":[861,257,280,34]}
+{"kind":"shape","id":"sh/sbepsnyx","slide":13,"bbox":[835,325,9,9]}
+{"kind":"textbox","id":"sh/tc7q1szi","slide":13,"text":"真实语义检索","textPreview":"真实语义检索","textChars":6,"textLines":1,"bbox":[861,312,280,34]}
+{"kind":"shape","id":"sh/369sr61k","slide":13,"bbox":[835,380,9,9]}
+{"kind":"textbox","id":"sh/250ri1kf","slide":13,"text":"Solution / Demand","textPreview":"Solution / Demand","textChars":17,"textLines":1,"bbox":[861,367,280,34]}
+{"kind":"shape","id":"sh/psratwjq","slide":13,"bbox":[835,435,9,9]}
+{"kind":"textbox","id":"sh/47i9kri5","slide":13,"text":"反馈与价值闭环","textPreview":"反馈与价值闭环","textChars":7,"textLines":1,"bbox":[861,422,280,34]}
+{"kind":"shape","id":"sh/f2psnm1o","slide":13,"bbox":[482,525,680,72]}
+{"kind":"textbox","id":"sh/u1grehk3","slide":13,"text":"验证：前端类型检查通过；8 个后端模块可完整编译打包","textPreview":"验证：前端类型检查通过；8 个后端模块可完整编译打包","textChars":26,"textLines":1,"bbox":[515,541,615,38]}
+{"kind":"notes","id":"nt/jpa1zy","slide":13,"text":"这页要避免过度乐观。底座不是问题，但产品核心并没有完成。当前代码可构建，前端类型检查通过；后端测试受本地 JDK 的 Mockito Agent 问题影响，不能宣称全绿。\n\n[Sources]\n- /Users/admin/Documents/ai-hub-center/docs/design/汇川智汇技术可行性评估与实施架构.md\n- /Users/admin/Documents/ai-hub-center/package.json\n- /Users/admin/Documents/ai-hub-center/server/pom.xml\n[/Sources]"}
+{"kind":"slide","id":"sl/opmx82","slide":14,"title":"保持模块化单体，优先稳定领域边界","textShapes":14}
+{"kind":"textbox","id":"sh/eton69k3","slide":14,"name":"title-14","text":"保持模块化单体，优先稳定领域边界","textPreview":"保持模块化单体，优先稳定领域边界","textChars":16,"textLines":1,"bbox":[64,42,1110,54]}
+{"kind":"shape","id":"sh/1wfm1o3u","slide":14,"bbox":[64,106,64,4]}
+{"kind":"textbox","id":"sh/0v658j29","slide":14,"text":"汇川智汇  ·  INOVANCE AI Hub","textPreview":"汇川智汇  ·  INOVANCE AI Hub","textChars":24,"textLines":1,"bbox":[64,680,360,18]}
+{"kind":"textbox","id":"sh/r6x4vels","slide":14,"text":"14","textPreview":"14","textChars":2,"textLines":1,"bbox":[1170,680,42,18]}
+{"kind":"shape","id":"sh/q5on29k7","slide":14,"bbox":[75,160,1130,56]}
+{"kind":"textbox","id":"sh/d8fmx43i","slide":14,"text":"Web  ·  CLI  ·  IDE 扩展  ·  管理工作台","textPreview":"Web  ·  CLI  ·  IDE 扩展  ·  管理工作台","textChars":32,"textLines":1,"bbox":[110,170,1060,34]}
+{"kind":"shape","id":"sh/s7654j2x","slide":14,"bbox":[75,250,240,250]}
+{"kind":"textbox","id":"sh/b2ho7ylw","slide":14,"text":"业务内核","textPreview":"业务内核","textChars":4,"textLines":1,"bbox":[97,270,196,38]}
+{"kind":"textbox","id":"sh/a18netkb","slide":14,"text":"Capability\nSolution\nDemand\nContribution","textPreview":"Capability | Solution | Demand | Contribution","textChars":39,"textLines":4,"bbox":[99,330,192,130]}
+{"kind":"shape","id":"sh/4vmdc761","slide":14,"bbox":[365,250,240,250]}
+{"kind":"textbox","id":"sh/5wvulc7m","slide":14,"text":"智能发现","textPreview":"智能发现","textChars":4,"textLines":1,"bbox":[387,270,196,38]}
+{"kind":"textbox","id":"sh/it4vaxob","slide":14,"text":"需求理解\n混合检索\n可信重排\n结果解释","textPreview":"需求理解 | 混合检索 | 可信重排 | 结果解释","textChars":19,"textLines":4,"bbox":[389,330,192,130]}
+{"kind":"shape","id":"sh/3udcj2pw","slide":14,"bbox":[655,250,240,250]}
+{"kind":"textbox","id":"sh/g72d8n65","slide":14,"text":"连接层","textPreview":"连接层","textChars":3,"textLines":1,"bbox":[677,270,196,38]}
+{"kind":"textbox","id":"sh/hsbuhs7q","slide":14,"text":"inoai\nIDE / CLI\n其他平台\nWebhook / Sync","textPreview":"inoai | IDE / CLI | 其他平台 | Webhook / Sync","textChars":35,"textLines":4,"bbox":[679,330,192,130]}
+{"kind":"shape","id":"sh/u5kb6d8z","slide":14,"bbox":[945,250,240,250]}
+{"kind":"textbox","id":"sh/v6tcfipk","slide":14,"text":"企业治理","textPreview":"企业治理","textChars":4,"textLines":1,"bbox":[967,270,196,38]}
+{"kind":"textbox","id":"sh/832t4nq9","slide":14,"text":"身份权限\n审核安全\n通知审计\n运营指标","textPreview":"身份权限 | 审核安全 | 通知审计 | 运营指标","textChars":19,"textLines":4,"bbox":[969,330,192,130]}
+{"kind":"shape","id":"sh/94buds7e","slide":14,"bbox":[75,535,1130,60]}
+{"kind":"textbox","id":"sh/poj2lkv6","slide":14,"text":"PostgreSQL + pgvector   ·   Redis   ·   S3/MinIO   ·   安全扫描   ·   Prometheus","textPreview":"PostgreSQL + pgvector   ·   Redis   ·   S3/MinIO   ·   安全扫描   ·   Prometheus","textChars":76,"textLines":1,"bbox":[115,547,1050,34]}
+{"kind":"textbox","id":"sh/ona1sfel","slide":14,"text":"现在不需要微服务、Kafka、NoSQL 或图数据库","textPreview":"现在不需要微服务、Kafka、NoSQL 或图数据库","textChars":26,"textLines":1,"bbox":[300,620,680,30]}
+{"kind":"notes","id":"nt/opmx82","slide":14,"text":"现阶段最重要的是稳定领域，而不是拆服务。当前 Maven 多模块和 PostgreSQL 足够。后续如果同步任务或 AI 检索需要独立扩缩容，再优先拆 Worker 和 AI Search。\n\n[Sources]\n- /Users/admin/Documents/ai-hub-center/.agents/skills/backend-module-structure/SKILL.md\n- /Users/admin/Documents/ai-hub-center/docs/design/汇川智汇技术可行性评估与实施架构.md\n[/Sources]"}
+{"kind":"slide","id":"sl/osdis3","slide":15,"title":"先跑通 inoai 闭环，再扩展智能匹配与共创","textShapes":21}
+{"kind":"textbox","id":"sh/jut0jyx0","slide":15,"name":"title-15","text":"先跑通 inoai 闭环，再扩展智能匹配与共创","textPreview":"先跑通 inoai 闭环，再扩展智能匹配与共创","textChars":23,"textLines":1,"bbox":[64,42,1110,54]}
+{"kind":"shape","id":"sh/kv21s3el","slide":15,"bbox":[64,106,64,4]}
+{"kind":"textbox","id":"sh/lwv2l8f6","slide":15,"text":"汇川智汇  ·  INOVANCE AI Hub","textPreview":"汇川智汇  ·  INOVANCE AI Hub","textChars":24,"textLines":1,"bbox":[64,680,360,18]}
+{"kind":"textbox","id":"sh/6h4judwr","slide":15,"text":"15","textPreview":"15","textChars":2,"textLines":1,"bbox":[1170,680,42,18]}
+{"kind":"textbox","id":"sh/7idknixc","slide":15,"text":"Phase 0","textPreview":"Phase 0","textChars":7,"textLines":1,"bbox":[82,150,230,28]}
+{"kind":"textbox","id":"sh/sjm1wnex","slide":15,"text":"2 周","textPreview":"2 周","textChars":3,"textLines":1,"bbox":[82,183,230,42]}
+{"kind":"shape","id":"sh/tkv2p8f2","slide":15,"bbox":[82,240,232,8]}
+{"kind":"textbox","id":"sh/ml0ji9wn","slide":15,"text":"工程基线","textPreview":"工程基线","textChars":4,"textLines":1,"bbox":[82,275,230,42]}
+{"kind":"textbox","id":"sh/nm90bexs","slide":15,"text":"修复 CI 与测试\n冻结模型和接口","textPreview":"修复 CI 与测试 | 冻结模型和接口","textChars":17,"textLines":2,"bbox":[82,335,230,92]}
+{"kind":"textbox","id":"sh/r6p83ypk","slide":15,"text":"Phase 1","textPreview":"Phase 1","textChars":7,"textLines":1,"bbox":[382,150,230,28]}
+{"kind":"textbox","id":"sh/q5g7utoz","slide":15,"text":"6–8 周","textPreview":"6–8 周","textChars":5,"textLines":1,"bbox":[382,183,230,42]}
+{"kind":"shape","id":"sh/ds7q587q","slide":15,"bbox":[382,240,232,8]}
+{"kind":"textbox","id":"sh/crypw365","slide":15,"text":"统一目录","textPreview":"统一目录","textChars":4,"textLines":1,"bbox":[382,275,230,42]}
+{"kind":"textbox","id":"sh/32p8zypo","slide":15,"text":"Capability 内核\ninoai 发布与使用","textPreview":"Capability 内核 | inoai 发布与使用","textChars":25,"textLines":2,"bbox":[382,335,230,92]}
+{"kind":"textbox","id":"sh/21g7qto3","slide":15,"text":"Phase 2","textPreview":"Phase 2","textChars":7,"textLines":1,"bbox":[682,150,230,28]}
+{"kind":"textbox","id":"sh/p47q187e","slide":15,"text":"6–8 周","textPreview":"6–8 周","textChars":5,"textLines":1,"bbox":[682,183,230,42]}
+{"kind":"shape","id":"sh/43yps36t","slide":15,"bbox":[682,240,232,8]}
+{"kind":"textbox","id":"sh/fy5ovepc","slide":15,"text":"智能匹配","textPreview":"智能匹配","textChars":4,"textLines":1,"bbox":[682,275,230,42]}
+{"kind":"textbox","id":"sh/uxw7m9or","slide":15,"text":"需求理解\n向量检索与评测","textPreview":"需求理解 | 向量检索与评测","textChars":12,"textLines":2,"bbox":[682,335,230,92]}
+{"kind":"textbox","id":"sh/itcry9sz","slide":15,"text":"Phase 3","textPreview":"Phase 3","textChars":7,"textLines":1,"bbox":[982,150,230,28]}
+{"kind":"textbox","id":"sh/ju587e94","slide":15,"text":"6–8 周","textPreview":"6–8 周","textChars":5,"textLines":1,"bbox":[982,183,230,42]}
+{"kind":"shape","id":"sh/kve90jap","slide":15,"bbox":[982,240,232,8]}
+{"kind":"textbox","id":"sh/5wnq9ora","slide":15,"text":"共创闭环","textPreview":"共创闭环","textChars":4,"textLines":1,"bbox":[982,275,230,42]}
+{"kind":"textbox","id":"sh/6xwr2tsv","slide":15,"text":"Solution / Demand\n认领、验收、沉淀","textPreview":"Solution / Demand | 认领、验收、沉淀","textChars":26,"textLines":2,"bbox":[982,335,230,92]}
+{"kind":"shape","id":"sh/7y58by9g","slide":15,"bbox":[160,500,960,84]}
+{"kind":"textbox","id":"sh/sze943a1","slide":15,"text":"12–16 周完成试点 MVP","textPreview":"12–16 周完成试点 MVP","textChars":15,"textLines":1,"bbox":[190,514,395,44]}
+{"kind":"textbox","id":"sh/t0nqdorm","slide":15,"text":"30–50 个真实 inoai 能力  ·  3 个高频场景  ·  完整使用回流","textPreview":"30–50 个真实 inoai 能力  ·  3 个高频场景  ·  完整使用回流","textChars":41,"textLines":1,"bbox":[600,514,470,44]}
+{"kind":"notes","id":"nt/osdis3","slide":15,"text":"路线必须以真实闭环排序。第一阶段只接 inoai 和 Skill，不同时扩所有来源。MVP 的退出条件不是开发完成，而是真实能力、真实场景和真实结果回流。\n\n[Sources]\n- /Users/admin/Documents/ai-hub-center/docs/design/汇川智汇技术可行性评估与实施架构.md\n[/Sources]"}
+{"kind":"slide","id":"sl/8vqmcu","slide":16,"title":"成功标准不是资源数量，而是需求被解决","textShapes":24}
+{"kind":"textbox","id":"sh/q1w76pcr","slide":16,"name":"title-16","text":"成功标准不是资源数量，而是需求被解决","textPreview":"成功标准不是资源数量，而是需求被解决","textChars":18,"textLines":1,"bbox":[64,42,1110,54]}
+{"kind":"shape","id":"sh/d4n6h4v2","slide":16,"bbox":[64,106,64,4]}
+{"kind":"textbox","id":"sh/s3ep8zuh","slide":16,"text":"汇川智汇  ·  INOVANCE AI Hub","textPreview":"汇川智汇  ·  INOVANCE AI Hub","textChars":24,"textLines":1,"bbox":[64,680,360,18]}
+{"kind":"textbox","id":"sh/f65ojud8","slide":16,"text":"16","textPreview":"16","textChars":2,"textLines":1,"bbox":[1170,680,42,18]}
+{"kind":"textbox","id":"sh/e5w7apcn","slide":16,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[78,145,50,40]}
+{"kind":"textbox","id":"sh/1s76l4ve","slide":16,"text":"找到","textPreview":"找到","textChars":2,"textLines":1,"bbox":[145,145,110,40]}
+{"kind":"textbox","id":"sh/07ypczut","slide":16,"text":"有效匹配率","textPreview":"有效匹配率","textChars":5,"textLines":1,"bbox":[285,145,260,40]}
+{"kind":"textbox","id":"sh/nuponed4","slide":16,"text":"用户是否获得可用能力或方案","textPreview":"用户是否获得可用能力或方案","textChars":13,"textLines":1,"bbox":[585,145,570,40]}
+{"kind":"shape","id":"sh/2tg7e9cj","slide":16,"bbox":[145,205,1010,0]}
+{"kind":"textbox","id":"sh/4zixsb25","slide":16,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[78,237,50,40]}
+{"kind":"textbox","id":"sh/p0re1wja","slide":16,"text":"用上","textPreview":"用上","textChars":2,"textLines":1,"bbox":[145,237,110,40]}
+{"kind":"textbox","id":"sh/2x0fq1kz","slide":16,"text":"首次使用成功率","textPreview":"首次使用成功率","textChars":7,"textLines":1,"bbox":[285,237,260,40]}
+{"kind":"textbox","id":"sh/3y9wz61k","slide":16,"text":"是否顺利打开、复制或安装","textPreview":"是否顺利打开、复制或安装","textChars":12,"textLines":1,"bbox":[585,237,570,40]}
+{"kind":"shape","id":"sh/c3ixwb21","slide":16,"bbox":[145,297,1010,0]}
+{"kind":"textbox","id":"sh/d4bepgjm","slide":16,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[78,329,50,40]}
+{"kind":"textbox","id":"sh/q10fu1kv","slide":16,"text":"复用","textPreview":"复用","textChars":2,"textLines":1,"bbox":[145,329,110,40]}
+{"kind":"textbox","id":"sh/r29w361g","slide":16,"text":"跨团队复用次数","textPreview":"跨团队复用次数","textChars":7,"textLines":1,"bbox":[285,329,260,40]}
+{"kind":"textbox","id":"sh/0r2x0v2x","slide":16,"text":"同一能力是否产生组织价值","textPreview":"同一能力是否产生组织价值","textChars":12,"textLines":1,"bbox":[585,329,570,40]}
+{"kind":"shape","id":"sh/1sbetgji","slide":16,"bbox":[145,389,1010,0]}
+{"kind":"textbox","id":"sh/9cn6xw7q","slide":16,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[78,421,50,40]}
+{"kind":"textbox","id":"sh/obe5orq5","slide":16,"text":"补缺","textPreview":"补缺","textChars":2,"textLines":1,"bbox":[145,421,110,40]}
+{"kind":"textbox","id":"sh/na5ovmpk","slide":16,"text":"需求闭环率","textPreview":"需求闭环率","textChars":5,"textLines":1,"bbox":[285,421,260,40]}
+{"kind":"textbox","id":"sh/m9wnmh8z","slide":16,"text":"无结果需求是否形成新供给","textPreview":"无结果需求是否形成新供给","textChars":12,"textLines":1,"bbox":[585,421,570,40]}
+{"kind":"shape","id":"sh/x0761w7m","slide":16,"bbox":[145,481,1010,0]}
+{"kind":"textbox","id":"sh/wfy5srq1","slide":16,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[78,513,50,40]}
+{"kind":"textbox","id":"sh/bepozmpg","slide":16,"text":"健康","textPreview":"健康","textChars":2,"textLines":1,"bbox":[145,513,110,40]}
+{"kind":"textbox","id":"sh/adgnq18v","slide":16,"text":"可用与维护率","textPreview":"可用与维护率","textChars":6,"textLines":1,"bbox":[285,513,260,40]}
+{"kind":"textbox","id":"sh/d43mpc7i","slide":16,"text":"能力是否持续可访问、有人负责","textPreview":"能力是否持续可访问、有人负责","textChars":14,"textLines":1,"bbox":[585,513,570,40]}
+{"kind":"textbox","id":"sh/cju5g7qx","slide":16,"text":"上传量和下载量只是过程指标，不能替代任务完成与真实复用","textPreview":"上传量和下载量只是过程指标，不能替代任务完成与真实复用","textChars":27,"textLines":1,"bbox":[210,615,860,34]}
+{"kind":"notes","id":"nt/8vqmcu","slide":16,"text":"建议汇报时主动把评价体系从资源数量拉回业务价值。五个指标覆盖发现、使用、复用、补缺和健康，具体目标值在首轮真实基线测量后确定。\n\n[Sources]\n- /Users/admin/Documents/ai-hub-center/docs/design/汇川智汇技术可行性评估与实施架构.md\n[/Sources]"}
+{"kind":"slide","id":"sl/plo3pl","slide":17,"title":"四个风险决定项目成败，需要在开工前前置解决","textShapes":16}
+{"kind":"textbox","id":"sh/wb2ds361","slide":17,"name":"title-17","text":"四个风险决定项目成败，需要在开工前前置解决","textPreview":"四个风险决定项目成败，需要在开工前前置解决","textChars":21,"textLines":1,"bbox":[64,42,1110,54]}
+{"kind":"shape","id":"sh/batwzypg","slide":17,"bbox":[64,106,64,4]}
+{"kind":"textbox","id":"sh/a9kvqtov","slide":17,"text":"汇川智汇  ·  INOVANCE AI Hub","textPreview":"汇川智汇  ·  INOVANCE AI Hub","textChars":24,"textLines":1,"bbox":[64,680,360,18]}
+{"kind":"textbox","id":"sh/98bexo7a","slide":17,"text":"17","textPreview":"17","textChars":2,"textLines":1,"bbox":[1170,680,42,18]}
+{"kind":"shape","id":"sh/o72d4j65","slide":17,"bbox":[76,148,10,82]}
+{"kind":"textbox","id":"sh/n6tcvepk","slide":17,"text":"inoai 接口","textPreview":"inoai 接口","textChars":8,"textLines":1,"bbox":[110,148,210,34]}
+{"kind":"textbox","id":"sh/m5kv2toz","slide":17,"text":"能否拉取、发布、回写和追踪结果","textPreview":"能否拉取、发布、回写和追踪结果","textChars":15,"textLines":1,"bbox":[340,148,420,34]}
+{"kind":"textbox","id":"sh/14ruto7e","slide":17,"text":"先做接口清单与样例验证","textPreview":"先做接口清单与样例验证","textChars":11,"textLines":1,"bbox":[800,148,360,34]}
+{"kind":"shape","id":"sh/0jid0j6t","slide":17,"bbox":[110,218,1050,0]}
+{"kind":"shape","id":"sh/u54729cr","slide":17,"bbox":[76,260,10,82]}
+{"kind":"textbox","id":"sh/v6xobetc","slide":17,"text":"权限一致性","textPreview":"权限一致性","textChars":5,"textLines":1,"bbox":[110,260,210,34]}
+{"kind":"textbox","id":"sh/g76p4jux","slide":17,"text":"中心可见不代表来源可用","textPreview":"中心可见不代表来源可用","textChars":11,"textLines":1,"bbox":[340,260,420,34]}
+{"kind":"textbox","id":"sh/h8f6dobi","slide":17,"text":"身份映射与双重权限校验","textPreview":"身份映射与双重权限校验","textChars":11,"textLines":1,"bbox":[800,260,360,34]}
+{"kind":"shape","id":"sh/6h47y9cv","slide":17,"bbox":[110,330,1050,0]}
+{"kind":"shape","id":"sh/7ido7ut0","slide":17,"bbox":[76,372,10,82]}
+{"kind":"textbox","id":"sh/83mp0zul","slide":17,"text":"推荐可信度","textPreview":"推荐可信度","textChars":5,"textLines":1,"bbox":[110,372,210,34]}
+{"kind":"textbox","id":"sh/t4v694b6","slide":17,"text":"页面能推荐不等于用户愿意采用","textPreview":"页面能推荐不等于用户愿意采用","textChars":14,"textLines":1,"bbox":[340,372,420,34]}
+{"kind":"textbox","id":"sh/ydknupcj","slide":17,"text":"真实需求评测集与反馈闭环","textPreview":"真实需求评测集与反馈闭环","textChars":12,"textLines":1,"bbox":[800,372,360,34]}
+{"kind":"shape","id":"sh/jeto3ud4","slide":17,"bbox":[110,442,1050,0]}
+{"kind":"shape","id":"sh/n6pcf65k","slide":17,"bbox":[76,484,10,82]}
+{"kind":"textbox","id":"sh/25gvm1oz","slide":17,"text":"治理成本","textPreview":"治理成本","textChars":4,"textLines":1,"bbox":[110,484,210,34]}
+{"kind":"textbox","id":"sh/p87uhwnq","slide":17,"text":"人工审核可能随供给快速增长","textPreview":"人工审核可能随供给快速增长","textChars":13,"textLines":1,"bbox":[340,484,420,34]}
+{"kind":"textbox","id":"sh/o7ydor65","slide":17,"text":"风险分级、来源信任与自动检查","textPreview":"风险分级、来源信任与自动检查","textChars":14,"textLines":1,"bbox":[800,484,360,34]}
+{"kind":"shape","id":"sh/ba9cj65w","slide":17,"bbox":[110,554,1050,0]}
+{"kind":"shape","id":"sh/a9gvq1ob","slide":17,"bbox":[220,600,840,50]}
+{"kind":"textbox","id":"sh/xcrulgnm","slide":17,"text":"最先冻结：Capability 模型、inoai 接口契约、权限口径、三类试点场景","textPreview":"最先冻结：Capability 模型、inoai 接口契约、权限口径、三类试点场景","textChars":41,"textLines":1,"bbox":[250,608,780,32]}
+{"kind":"notes","id":"nt/plo3pl","slide":17,"text":"四个风险中，inoai 接口和权限是项目级阻塞项；推荐质量和治理成本是运营级风险。建议在开发前完成接口样例、权限对表和场景选取。\n\n[Sources]\n- /Users/admin/Documents/ai-hub-center/docs/design/汇川智汇技术可行性评估与实施架构.md\n[/Sources]"}
+{"kind":"slide","id":"sl/0313x6","slide":18,"title":"建议今天确认三件事，明天即可进入产品验证","textShapes":13}
+{"kind":"textbox","id":"sh/vexgzudo","slide":18,"name":"title-18","text":"建议今天确认三件事，明天即可进入产品验证","textPreview":"建议今天确认三件事，明天即可进入产品验证","textChars":20,"textLines":1,"bbox":[64,42,1110,54]}
+{"kind":"shape","id":"sh/wf6hsfe9","slide":18,"bbox":[64,106,64,4]}
+{"kind":"textbox","id":"sh/xgfy1kvu","slide":18,"text":"汇川智汇  ·  INOVANCE AI Hub","textPreview":"汇川智汇  ·  INOVANCE AI Hub","textChars":24,"textLines":1,"bbox":[64,680,360,18]}
+{"kind":"textbox","id":"sh/ihozupwf","slide":18,"text":"18","textPreview":"18","textChars":2,"textLines":1,"bbox":[1170,680,42,18]}
+{"kind":"textbox","id":"sh/jixg3ud0","slide":18,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[90,150,74,48]}
+{"kind":"textbox","id":"sh/kj6hwzel","slide":18,"text":"确认产品定位","textPreview":"确认产品定位","textChars":6,"textLines":1,"bbox":[190,150,320,48]}
+{"kind":"textbox","id":"sh/54zy54v6","slide":18,"text":"汇川智汇是 AI 能力中心，不承担统一运行","textPreview":"汇川智汇是 AI 能力中心，不承担统一运行","textChars":21,"textLines":1,"bbox":[530,150,620,48]}
+{"kind":"shape","id":"sh/658zy9wb","slide":18,"bbox":[190,226,960,0]}
+{"kind":"textbox","id":"sh/76hg7edw","slide":18,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[90,278,74,48]}
+{"kind":"textbox","id":"sh/ripsfitk","slide":18,"text":"确认 MVP 边界","textPreview":"确认 MVP 边界","textChars":9,"textLines":1,"bbox":[190,278,320,48]}
+{"kind":"textbox","id":"sh/qhgrmdcz","slide":18,"text":"先打通 inoai + Skill + 三个真实场景","textPreview":"先打通 inoai + Skill + 三个真实场景","textChars":26,"textLines":1,"bbox":[530,278,620,48]}
+{"kind":"shape","id":"sh/dk7ahsbq","slide":18,"bbox":[190,354,960,0]}
+{"kind":"textbox","id":"sh/cjy9onu5","slide":18,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[90,406,74,48]}
+{"kind":"textbox","id":"sh/3upsrito","slide":18,"text":"确认协同资源","textPreview":"确认协同资源","textChars":6,"textLines":1,"bbox":[190,406,320,48]}
+{"kind":"textbox","id":"sh/2twridc3","slide":18,"text":"安排 inoai 接口、试点用户与治理负责人","textPreview":"安排 inoai 接口、试点用户与治理负责人","textChars":22,"textLines":1,"bbox":[530,406,620,48]}
+{"kind":"shape","id":"sh/pw7atsbe","slide":18,"bbox":[80,555,1120,2]}
+{"kind":"textbox","id":"sh/4vy9knut","slide":18,"text":"保留成熟底座，重构目录核心，分阶段建立智能匹配与共创闭环。","textPreview":"保留成熟底座，重构目录核心，分阶段建立智能匹配与共创闭环。","textChars":29,"textLines":1,"bbox":[120,580,1040,50]}
+{"kind":"notes","id":"nt/0313x6","slide":18,"text":"结尾不要停在技术细节，明确请求三个决策：定位、MVP 边界和协同资源。只要这三项确认，就可以立即开展接口验证、用户访谈和原型测试。\n\n[Sources]\n- /Users/admin/Documents/ai-hub-center/docs/design/汇川智汇技术可行性评估与实施架构.md\n- /Users/admin/Documents/ai-hub-center/docs/design/汇川智汇技术可行性评估与实施架构.md\n[/Sources]"}
