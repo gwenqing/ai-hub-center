@@ -58,6 +58,15 @@ export function useMyNamespaces() {
   })
 }
 
+export function useDepartmentTree(enabled = true) {
+  return useQuery({
+    queryKey: ['departments', 'tree'],
+    queryFn: namespaceApi.getDepartmentTree,
+    enabled,
+    staleTime: 5 * 60 * 1000,
+  })
+}
+
 export function useCreateNamespace() {
   const queryClient = useQueryClient()
 
@@ -193,8 +202,8 @@ export function useUpdateNamespace() {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: ({ slug, displayName, description }: { slug: string; displayName?: string; description?: string }) =>
-      namespaceApi.update(slug, { displayName, description }),
+    mutationFn: ({ slug, displayName, description, bindDeptId }: { slug: string; displayName?: string; description?: string; bindDeptId?: string }) =>
+      namespaceApi.update(slug, { displayName, description, bindDeptId }),
     onSuccess: (namespace) => {
       queryClient.invalidateQueries({ queryKey: ['namespaces', namespace.slug] })
       queryClient.invalidateQueries({ queryKey: ['namespaces', 'my'] })

@@ -7,6 +7,7 @@ import com.iflytek.skillhub.dto.ApiResponse;
 import com.iflytek.skillhub.dto.ApiResponseFactory;
 import com.iflytek.skillhub.dto.BatchMemberRequest;
 import com.iflytek.skillhub.dto.BatchMemberResponse;
+import com.iflytek.skillhub.dto.DepartmentTreeResponse;
 import com.iflytek.skillhub.dto.MemberRequest;
 import com.iflytek.skillhub.dto.MemberResponse;
 import com.iflytek.skillhub.dto.MessageResponse;
@@ -20,6 +21,7 @@ import com.iflytek.skillhub.dto.TransferOwnershipRequest;
 import com.iflytek.skillhub.dto.UpdateMemberRoleRequest;
 import com.iflytek.skillhub.service.AuditRequestContext;
 import com.iflytek.skillhub.service.GovernanceWorkflowAppService;
+import com.iflytek.skillhub.service.DepartmentDirectoryAppService;
 import com.iflytek.skillhub.service.NamespacePortalCommandAppService;
 import com.iflytek.skillhub.service.NamespacePortalQueryAppService;
 import com.iflytek.skillhub.service.NamespaceMemberCandidateService;
@@ -45,17 +47,30 @@ public class NamespaceController extends BaseApiController {
     private final NamespacePortalCommandAppService namespacePortalCommandAppService;
     private final NamespaceMemberCandidateService namespaceMemberCandidateService;
     private final GovernanceWorkflowAppService governanceWorkflowAppService;
+    private final DepartmentDirectoryAppService departmentDirectoryAppService;
 
     public NamespaceController(NamespacePortalQueryAppService namespacePortalQueryAppService,
                                NamespacePortalCommandAppService namespacePortalCommandAppService,
                                NamespaceMemberCandidateService namespaceMemberCandidateService,
                                GovernanceWorkflowAppService governanceWorkflowAppService,
+                               DepartmentDirectoryAppService departmentDirectoryAppService,
                                ApiResponseFactory responseFactory) {
         super(responseFactory);
         this.namespacePortalQueryAppService = namespacePortalQueryAppService;
         this.namespacePortalCommandAppService = namespacePortalCommandAppService;
         this.namespaceMemberCandidateService = namespaceMemberCandidateService;
         this.governanceWorkflowAppService = governanceWorkflowAppService;
+        this.departmentDirectoryAppService = departmentDirectoryAppService;
+    }
+
+    @GetMapping("/departments/tree")
+    public ApiResponse<List<DepartmentTreeResponse>> getDepartmentTree(
+            @AuthenticationPrincipal PlatformPrincipal principal,
+            @RequestAttribute(value = "userNsRoles", required = false) Map<Long, NamespaceRole> userNsRoles) {
+        Set<String> platformRoles = principal != null && principal.platformRoles() != null
+                ? principal.platformRoles()
+                : Set.of();
+        return ok("response.success.read", departmentDirectoryAppService.getTree(platformRoles, userNsRoles));
     }
 
     @GetMapping("/namespaces")

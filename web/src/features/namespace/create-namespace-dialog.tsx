@@ -16,6 +16,7 @@ import {
 import { Input } from '@/shared/ui/input'
 import { Label } from '@/shared/ui/label'
 import { Textarea } from '@/shared/ui/textarea'
+import { DepartmentSelector } from './department-selector'
 
 interface CreateNamespaceDialogProps {
   children: React.ReactNode
@@ -93,12 +94,14 @@ export function CreateNamespaceDialog({ children }: CreateNamespaceDialogProps) 
   const [slug, setSlug] = useState('')
   const [displayName, setDisplayName] = useState('')
   const [description, setDescription] = useState('')
+  const [bindDeptId, setBindDeptId] = useState<string | undefined>()
   const [errors, setErrors] = useState<FieldErrors>({})
 
   const resetDialog = () => {
     setSlug('')
     setDisplayName('')
     setDescription('')
+    setBindDeptId(undefined)
     setErrors({})
     createMutation.reset()
   }
@@ -114,6 +117,7 @@ export function CreateNamespaceDialog({ children }: CreateNamespaceDialogProps) 
     slug: slug.trim().toLowerCase(),
     displayName: displayName.trim(),
     description: description.trim() || undefined,
+    bindDeptId,
   }
 
   const handleSubmit = async () => {
@@ -227,6 +231,12 @@ export function CreateNamespaceDialog({ children }: CreateNamespaceDialogProps) 
               <span className="text-red-600">{errors.description ?? t('myNamespaces.createDescriptionHint')}</span>
               <span className="text-muted-foreground">{descriptionLength}/{MAX_DESCRIPTION_LENGTH}</span>
             </div>
+          </div>
+
+          <div className="space-y-2">
+            <Label>{t('departmentSelector.label')}</Label>
+            <DepartmentSelector value={bindDeptId} onChange={setBindDeptId} enabled={open} />
+            <p className="text-xs text-muted-foreground">{t('departmentSelector.hint')}</p>
           </div>
         </div>
 

@@ -7,6 +7,9 @@ import com.iflytek.skillhub.auth.rbac.PlatformPrincipal;
 import com.iflytek.skillhub.domain.namespace.NamespaceMember;
 import com.iflytek.skillhub.domain.namespace.NamespaceMemberRepository;
 import com.iflytek.skillhub.domain.namespace.NamespaceRole;
+import com.iflytek.skillhub.domain.namespace.Namespace;
+import com.iflytek.skillhub.domain.namespace.NamespaceRepository;
+import com.iflytek.skillhub.domain.namespace.DepartmentNamespaceAccessPolicy;
 import com.iflytek.skillhub.domain.user.UserAccount;
 import com.iflytek.skillhub.domain.user.UserAccountRepository;
 import com.iflytek.skillhub.domain.user.UserStatus;
@@ -41,6 +44,7 @@ class AuthContextFilterTest {
 
     private final NamespaceMemberRepository namespaceMemberRepository = mock(NamespaceMemberRepository.class);
     private final UserAccountRepository userAccountRepository = mock(UserAccountRepository.class);
+    private final NamespaceRepository namespaceRepository = mock(NamespaceRepository.class);
     private final AuthContextFilter filter;
 
     AuthContextFilterTest() {
@@ -54,7 +58,9 @@ class AuthContextFilterTest {
                 apiResponseFactory,
                 new ObjectMapper().registerModule(new JavaTimeModule()),
                 true,
-                new RouteSecurityPolicyRegistry()
+                new RouteSecurityPolicyRegistry(),
+                namespaceRepository,
+                new DepartmentNamespaceAccessPolicy()
         );
     }
 
@@ -116,6 +122,41 @@ class AuthContextFilterTest {
         assertEquals("user-2", request.getAttribute("userId"));
         assertEquals(NamespaceRole.ADMIN, ((java.util.Map<Long, NamespaceRole>) request.getAttribute("userNsRoles")).get(9L));
         verify(filterChain).doFilter(request, response);
+    }
+
+    @Test
+    void departmentMembership_shouldBeAddedWithoutOverridingManualRole() throws Exception {
+        PlatformPrincipal principal = new PlatformPrincipal("user-3", "Chen", "chen@example.com", null, "feishu", Set.of("USER"));
+        UserAccount user = new UserAccount("user-3", "Chen", "chen@example.com", null);
+        user.setDeptId("100101");
+        user.setDeptLvlAllId("100000/100100/100101");
+        user.setDeptName("Platform");
+        Namespace inherited = new Namespace("inherited", "Inherited", "owner");
+        Namespace manual = new Namespace("manual", "Manual", "owner");
+        org.springframework.test.util.ReflectionTestUtils.setField(inherited, "id", 10L);
+        org.springframework.test.util.ReflectionTestUtils.setField(manual, "id", 11L);
+        inherited.setBindDeptPath("100000/100100");
+        manual.setBindDeptPath("100000/100100");
+
+        MockHttpServletRequest request = new MockHttpServletRequest();
+        request.setRequestURI("/api/v1/auth/me");
+        request.getSession(true).setAttribute("platformPrincipal", principal);
+        SecurityContextHolder.getContext().setAuthentication(
+                new UsernamePasswordAuthenticationToken(principal, null, List.of()));
+        when(userAccountRepository.findById("user-3")).thenReturn(java.util.Optional.of(user));
+        when(namespaceMemberRepository.findByUserId("user-3"))
+                .thenReturn(List.of(new NamespaceMember(11L, "user-3", NamespaceRole.ADMIN)));
+        when(namespaceRepository.findByBindDeptPathIsNotNull()).thenReturn(List.of(inherited, manual));
+
+        filter.doFilter(request, new MockHttpServletResponse(), mock(FilterChain.class));
+
+        @SuppressWarnings("unchecked")
+        java.util.Map<Long, NamespaceRole> roles =
+                (java.util.Map<Long, NamespaceRole>) request.getAttribute("userNsRoles");
+        assertEquals(NamespaceRole.MEMBER, roles.get(10L));
+        assertEquals(NamespaceRole.ADMIN, roles.get(11L));
+        assertEquals("100101", request.getAttribute("deptId"));
+        assertEquals("100000/100100/100101", request.getAttribute("deptLvlAllId"));
     }
 
     @Test

@@ -14,11 +14,17 @@ public record NamespaceResponse(
         String description,
         NamespaceType type,
         String avatarUrl,
+        String bindDeptId,
+        String bindDeptName,
         String createdBy,
         Instant createdAt,
         Instant updatedAt
 ) {
     public static NamespaceResponse from(Namespace namespace) {
+        return from(namespace, null);
+    }
+
+    public static NamespaceResponse from(Namespace namespace, String bindDeptName) {
         return new NamespaceResponse(
                 namespace.getId(),
                 namespace.getSlug(),
@@ -27,6 +33,8 @@ public record NamespaceResponse(
                 namespace.getDescription(),
                 namespace.getType(),
                 namespace.getAvatarUrl(),
+                namespace.getBindDeptId(),
+                bindDeptName,
                 namespace.getCreatedBy(),
                 namespace.getCreatedAt(),
                 namespace.getUpdatedAt()

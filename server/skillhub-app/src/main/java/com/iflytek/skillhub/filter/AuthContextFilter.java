@@ -6,6 +6,9 @@ import com.iflytek.skillhub.auth.rbac.PlatformPrincipal;
 import com.iflytek.skillhub.domain.namespace.NamespaceMember;
 import com.iflytek.skillhub.domain.namespace.NamespaceMemberRepository;
 import com.iflytek.skillhub.domain.namespace.NamespaceRole;
+import com.iflytek.skillhub.domain.namespace.NamespaceRepository;
+import com.iflytek.skillhub.domain.namespace.DepartmentNamespaceAccessPolicy;
+import com.iflytek.skillhub.domain.user.UserAccount;
 import com.iflytek.skillhub.domain.user.UserAccountRepository;
 import com.iflytek.skillhub.dto.ApiResponseFactory;
 import jakarta.servlet.FilterChain;
@@ -15,6 +18,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.util.Map;
+import java.util.Optional;
 import java.util.stream.Collectors;
 import org.springframework.boot.autoconfigure.security.SecurityProperties;
 import org.springframework.beans.factory.annotation.Value;
@@ -24,6 +28,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.stereotype.Component;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 /**
@@ -39,19 +44,36 @@ public class AuthContextFilter extends OncePerRequestFilter {
     private final ObjectMapper objectMapper;
     private final boolean enforceActiveUserCheck;
     private final RouteSecurityPolicyRegistry routeSecurityPolicyRegistry;
+    private final NamespaceRepository namespaceRepository;
+    private final DepartmentNamespaceAccessPolicy departmentNamespaceAccessPolicy;
 
+    @Autowired
     public AuthContextFilter(NamespaceMemberRepository namespaceMemberRepository,
                              UserAccountRepository userAccountRepository,
                              ApiResponseFactory apiResponseFactory,
                              ObjectMapper objectMapper,
                              @Value("${skillhub.auth.enforce-active-user-check:true}") boolean enforceActiveUserCheck,
-                             RouteSecurityPolicyRegistry routeSecurityPolicyRegistry) {
+                             RouteSecurityPolicyRegistry routeSecurityPolicyRegistry,
+                             NamespaceRepository namespaceRepository,
+                             DepartmentNamespaceAccessPolicy departmentNamespaceAccessPolicy) {
         this.namespaceMemberRepository = namespaceMemberRepository;
         this.userAccountRepository = userAccountRepository;
         this.apiResponseFactory = apiResponseFactory;
         this.objectMapper = objectMapper;
         this.enforceActiveUserCheck = enforceActiveUserCheck;
         this.routeSecurityPolicyRegistry = routeSecurityPolicyRegistry;
+        this.namespaceRepository = namespaceRepository;
+        this.departmentNamespaceAccessPolicy = departmentNamespaceAccessPolicy;
+    }
+
+    public AuthContextFilter(NamespaceMemberRepository namespaceMemberRepository,
+                             UserAccountRepository userAccountRepository,
+                             ApiResponseFactory apiResponseFactory,
+                             ObjectMapper objectMapper,
+                             boolean enforceActiveUserCheck,
+                             RouteSecurityPolicyRegistry routeSecurityPolicyRegistry) {
+        this(namespaceMemberRepository, userAccountRepository, apiResponseFactory, objectMapper,
+                enforceActiveUserCheck, routeSecurityPolicyRegistry, null, null);
     }
 
     @Override
@@ -65,7 +87,8 @@ public class AuthContextFilter extends OncePerRequestFilter {
         }
         PlatformPrincipal principal = resolvePrincipal(request);
         if (principal != null) {
-            if (isInactiveUser(principal.userId())) {
+            Optional<UserAccount> currentUser = userAccountRepository.findById(principal.userId());
+            if (isInactiveUser(currentUser)) {
                 clearAuthentication(request);
                 response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
                 response.setContentType(MediaType.APPLICATION_JSON_VALUE);
@@ -77,24 +100,38 @@ public class AuthContextFilter extends OncePerRequestFilter {
             }
             request.setAttribute("userId", principal.userId());
             request.setAttribute("platformRoles", principal.platformRoles() != null ? principal.platformRoles() : java.util.Set.of());
+            currentUser.ifPresent(user -> {
+                request.setAttribute("deptId", user.getDeptId());
+                request.setAttribute("deptLvlAllId", user.getDeptLvlAllId());
+                request.setAttribute("deptName", user.getDeptName());
+            });
             Map<Long, NamespaceRole> userNsRoles = namespaceMemberRepository.findByUserId(principal.userId()).stream()
                     .collect(Collectors.toMap(
                             NamespaceMember::getNamespaceId,
                             NamespaceMember::getRole,
                             (left, right) -> left));
+            currentUser.ifPresent(user -> addDepartmentMemberships(user, userNsRoles));
             request.setAttribute("userNsRoles", userNsRoles);
         }
 
         filterChain.doFilter(request, response);
     }
 
-    private boolean isInactiveUser(String userId) {
+    private boolean isInactiveUser(Optional<UserAccount> user) {
         if (!enforceActiveUserCheck) {
             return false;
         }
-        return userAccountRepository.findById(userId)
-                .map(user -> !user.isActive())
-                .orElse(true);
+        return user.map(account -> !account.isActive()).orElse(true);
+    }
+
+    private void addDepartmentMemberships(UserAccount user, Map<Long, NamespaceRole> userNsRoles) {
+        if (user.getDeptLvlAllId() == null || namespaceRepository == null || departmentNamespaceAccessPolicy == null) {
+            return;
+        }
+        namespaceRepository.findByBindDeptPathIsNotNull().stream()
+                .filter(namespace -> departmentNamespaceAccessPolicy.grantsMemberAccess(
+                        namespace.getBindDeptPath(), user.getDeptLvlAllId()))
+                .forEach(namespace -> userNsRoles.putIfAbsent(namespace.getId(), NamespaceRole.MEMBER));
     }
 
     private void clearAuthentication(HttpServletRequest request) {

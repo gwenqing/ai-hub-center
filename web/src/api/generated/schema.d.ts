@@ -2948,6 +2948,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/web/departments/tree": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getDepartmentTree"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/departments/tree": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getDepartmentTree_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/whoami": {
         parameters: {
             query?: never;
@@ -3562,6 +3594,7 @@ export interface components {
             slug: string;
             displayName: string;
             description?: string;
+            bindDeptId?: string;
         };
         ApiResponseNamespaceResponse: {
             /** Format: int32 */
@@ -3583,6 +3616,8 @@ export interface components {
             /** @enum {string} */
             type?: "GLOBAL" | "DEPARTMENT" | "PROJECT" | "PERSONAL";
             avatarUrl?: string;
+            bindDeptId?: string;
+            bindDeptName?: string;
             createdBy?: string;
             /** Format: date-time */
             createdAt?: string;
@@ -3970,6 +4005,9 @@ export interface components {
             oauthProvider?: string;
             canChangePassword?: boolean;
             platformRoles?: string[];
+            deptId?: string;
+            deptLvlAllId?: string;
+            deptName?: string;
         };
         LocalRegisterRequest: {
             username: string;
@@ -4793,6 +4831,22 @@ export interface components {
             contributorCount?: number;
             /** Format: int64 */
             namespaceCount?: number;
+        };
+        ApiResponseListDepartmentTreeResponse: {
+            /** Format: int32 */
+            code?: number;
+            msg?: string;
+            data?: components["schemas"]["DepartmentTreeResponse"][];
+            /** Format: date-time */
+            timestamp?: string;
+            requestId?: string;
+        };
+        DepartmentTreeResponse: {
+            deptId?: string;
+            deptName?: string;
+            parentDeptId?: string;
+            /** @description Child departments */
+            children?: components["schemas"]["DepartmentTreeResponse"][];
         };
         ClawHubWhoamiResponse: {
             user?: components["schemas"]["User"];
@@ -10563,6 +10617,46 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ApiResponsePortalStatsDto"];
+                };
+            };
+        };
+    };
+    getDepartmentTree: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseListDepartmentTreeResponse"];
+                };
+            };
+        };
+    };
+    getDepartmentTree_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseListDepartmentTreeResponse"];
                 };
             };
         };

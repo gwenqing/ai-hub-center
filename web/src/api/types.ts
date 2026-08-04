@@ -7,6 +7,9 @@ export type User = Omit<components['schemas']['AuthMeResponse'], 'userId' | 'dis
   avatarUrl?: string
   oauthProvider?: string
   platformRoles: string[]
+  deptId?: string
+  deptLvlAllId?: string
+  deptName?: string
 }
 
 export type OAuthProvider = Omit<components['schemas']['AuthProviderResponse'], 'id' | 'name' | 'authorizationUrl'> & {
@@ -83,6 +86,7 @@ export type CreateNamespaceRequest = Omit<components['schemas']['NamespaceReques
   slug: string
   displayName: string
   description?: string
+  bindDeptId?: string
 }
 
 export interface MergeInitiateRequest {
@@ -117,6 +121,8 @@ export interface Namespace {
   description?: string
   type: NamespaceType
   avatarUrl?: string
+  bindDeptId?: string
+  bindDeptName?: string
   status: NamespaceStatus
   createdAt: string
   updatedAt?: string
@@ -141,6 +147,13 @@ export interface NamespaceMember {
   email?: string
   role: NamespaceRole
   createdAt: string
+}
+
+export interface DepartmentTreeNode {
+  deptId: string
+  deptName: string
+  parentDeptId?: string
+  children: DepartmentTreeNode[]
 }
 
 export interface NamespaceCandidateUser {

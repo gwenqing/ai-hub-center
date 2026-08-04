@@ -39,6 +39,14 @@ public class Namespace {
     @Column(name = "external_id", length = 128)
     private String externalId;
 
+    /** 绑定的 inoai 部门 ID，对应 hr_depts.dept_id。 */
+    @Column(name = "bind_dept_id", length = 255)
+    private String bindDeptId;
+
+    /** 绑定部门的完整路径，对应 hr_depts.dept_lvl_all_id。 */
+    @Column(name = "bind_dept_path", length = 255)
+    private String bindDeptPath;
+
     @Column(name = "synced_at")
     private Instant syncedAt;
 
@@ -94,6 +102,10 @@ public class Namespace {
     public void setPath(String path) { this.path = path; }
     public String getExternalId() { return externalId; }
     public void setExternalId(String externalId) { this.externalId = externalId; }
+    public String getBindDeptId() { return bindDeptId; }
+    public void setBindDeptId(String bindDeptId) { this.bindDeptId = bindDeptId; }
+    public String getBindDeptPath() { return bindDeptPath; }
+    public void setBindDeptPath(String bindDeptPath) { this.bindDeptPath = bindDeptPath; }
     public Instant getSyncedAt() { return syncedAt; }
     public void setSyncedAt(Instant syncedAt) { this.syncedAt = syncedAt; }
     public String getAvatarUrl() { return avatarUrl; }

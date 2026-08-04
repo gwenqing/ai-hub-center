@@ -85,7 +85,8 @@ public class IdentityBindingService {
 
         return new PlatformPrincipal(
             user.getId(), user.getDisplayName(), user.getEmail(),
-            user.getAvatarUrl(), claims.provider(), roles
+            user.getAvatarUrl(), claims.provider(), roles,
+            user.getDeptId(), user.getDeptLvlAllId(), user.getDeptName()
         );
     }
 

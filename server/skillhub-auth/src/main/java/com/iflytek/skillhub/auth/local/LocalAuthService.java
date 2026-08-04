@@ -170,7 +170,10 @@ public class LocalAuthService {
             user.getEmail(),
             user.getAvatarUrl(),
             "local",
-            roles
+            roles,
+            user.getDeptId(),
+            user.getDeptLvlAllId(),
+            user.getDeptName()
         );
     }
 

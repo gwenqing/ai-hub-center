@@ -11,7 +11,10 @@ public record AuthMeResponse(
         String avatarUrl,
         String oauthProvider,
         boolean canChangePassword,
-        Set<String> platformRoles
+        Set<String> platformRoles,
+        String deptId,
+        String deptLvlAllId,
+        String deptName
 ) {
     public static AuthMeResponse from(PlatformPrincipal principal, boolean canChangePassword) {
         return new AuthMeResponse(
@@ -21,7 +24,10 @@ public record AuthMeResponse(
                 principal.avatarUrl() != null ? principal.avatarUrl() : "",
                 principal.oauthProvider(),
                 canChangePassword,
-                principal.platformRoles()
+                principal.platformRoles(),
+                principal.deptId(),
+                principal.deptLvlAllId(),
+                principal.deptName()
         );
     }
 }

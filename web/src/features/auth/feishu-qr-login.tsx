@@ -6,6 +6,7 @@ const FEISHU_QR_SDK_URL = 'https://lf-package-cn.feishucdn.com/obj/feishu-static
 const FEISHU_MESSAGE_ORIGINS = new Set([
   'https://passport.feishu.cn',
   'https://accounts.feishu.cn',
+  'https://open.feishu.cn',
 ])
 
 type FeishuQrOptions = {
@@ -35,8 +36,9 @@ export function FeishuQrLogin() {
   useEffect(() => {
     if (!config) return
 
-    const authorizationUrl = new URL('https://accounts.feishu.cn/open-apis/authen/v1/index')
-    authorizationUrl.searchParams.set('app_id', config.appId)
+    const authorizationUrl = new URL('https://passport.feishu.cn/suite/passport/oauth/authorize')
+    authorizationUrl.searchParams.set('client_id', config.appId)
+    authorizationUrl.searchParams.set('response_type', 'code')
     authorizationUrl.searchParams.set('redirect_uri', config.redirectUri)
     authorizationUrl.searchParams.set('state', config.state)
 

@@ -1269,6 +1269,16 @@
     "saveSuccess": "命名空间已更新",
     "saveErrorTitle": "更新命名空间失败"
   },
+  "departmentSelector": {
+    "label": "绑定部门",
+    "searchPlaceholder": "搜索部门名称或 ID",
+    "none": "不绑定部门",
+    "loading": "正在加载部门树...",
+    "loadFailed": "部门树加载失败",
+    "empty": "未找到匹配部门",
+    "hint": "绑定后，该部门及其子部门的在职用户将自动获得 MEMBER 权限。",
+    "boundDepartment": "绑定部门：{{name}}"
+  },
   "upload": {
     "dropHint": "放开以上传文件...",
     "dragHint": "拖拽 ZIP 文件到此处，或点击选择",

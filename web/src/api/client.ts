@@ -46,6 +46,7 @@ import type {
   BatchMemberResponse,
   FeishuQrConfig,
   FeishuLoginRequest,
+  DepartmentTreeNode,
 } from './types'
 import { ApiError } from '@/shared/lib/api-error'
 import i18n from '@/i18n/config'
@@ -640,6 +641,10 @@ export const labelApi = {
 }
 
 export const namespaceApi = {
+  async getDepartmentTree(): Promise<DepartmentTreeNode[]> {
+    return fetchJson<DepartmentTreeNode[]>('/api/v1/departments/tree')
+  },
+
   async create(request: CreateNamespaceRequest): Promise<Namespace> {
     const namespace = await fetchJson<Namespace>('/api/v1/namespaces', {
       method: 'POST',
@@ -650,6 +655,7 @@ export const namespaceApi = {
         slug: normalizeNamespaceSlug(request.slug),
         displayName: request.displayName.trim(),
         description: request.description?.trim() || undefined,
+        bindDeptId: request.bindDeptId?.trim() || undefined,
       }),
     })
     return namespace
@@ -762,13 +768,16 @@ export const namespaceApi = {
     })
   },
 
-  async update(slug: string, request: { displayName?: string; description?: string }): Promise<Namespace> {
+  async update(slug: string, request: { displayName?: string; description?: string; bindDeptId?: string }): Promise<Namespace> {
     const body: Record<string, string> = {}
     if (request.displayName !== undefined) {
       body.displayName = request.displayName.trim()
     }
     if (request.description !== undefined) {
       body.description = request.description === '' ? '' : request.description.trim()
+    }
+    if (request.bindDeptId !== undefined) {
+      body.bindDeptId = request.bindDeptId.trim()
     }
     return fetchJson<Namespace>(`/api/v1/namespaces/${normalizeNamespaceSlug(slug)}`, {
       method: 'PUT',

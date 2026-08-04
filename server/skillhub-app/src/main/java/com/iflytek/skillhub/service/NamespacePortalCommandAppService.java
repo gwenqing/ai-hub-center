@@ -1,6 +1,7 @@
 package com.iflytek.skillhub.service;
 
 import com.iflytek.skillhub.auth.rbac.PlatformPrincipal;
+import com.iflytek.skillhub.auth.feishu.FeishuOrganizationDirectory.HrDepartment;
 import com.iflytek.skillhub.domain.namespace.Namespace;
 import com.iflytek.skillhub.domain.namespace.NamespaceGovernanceService;
 import com.iflytek.skillhub.domain.namespace.NamespaceMember;
@@ -22,6 +23,7 @@ import com.iflytek.skillhub.dto.UpdateMemberRoleRequest;
 import com.iflytek.skillhub.exception.ForbiddenException;
 import com.iflytek.skillhub.exception.UnauthorizedException;
 import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
@@ -38,17 +40,30 @@ public class NamespacePortalCommandAppService {
     private final NamespaceGovernanceService namespaceGovernanceService;
     private final NamespaceMemberService namespaceMemberService;
     private final UserAccountRepository userAccountRepository;
+    private final DepartmentDirectoryAppService departmentDirectoryAppService;
+
+    @Autowired
+    public NamespacePortalCommandAppService(NamespaceService namespaceService,
+                                            NamespaceRepository namespaceRepository,
+                                            NamespaceGovernanceService namespaceGovernanceService,
+                                            NamespaceMemberService namespaceMemberService,
+                                            UserAccountRepository userAccountRepository,
+                                            DepartmentDirectoryAppService departmentDirectoryAppService) {
+        this.namespaceService = namespaceService;
+        this.namespaceRepository = namespaceRepository;
+        this.namespaceGovernanceService = namespaceGovernanceService;
+        this.namespaceMemberService = namespaceMemberService;
+        this.userAccountRepository = userAccountRepository;
+        this.departmentDirectoryAppService = departmentDirectoryAppService;
+    }
 
     public NamespacePortalCommandAppService(NamespaceService namespaceService,
                                             NamespaceRepository namespaceRepository,
                                             NamespaceGovernanceService namespaceGovernanceService,
                                             NamespaceMemberService namespaceMemberService,
                                             UserAccountRepository userAccountRepository) {
-        this.namespaceService = namespaceService;
-        this.namespaceRepository = namespaceRepository;
-        this.namespaceGovernanceService = namespaceGovernanceService;
-        this.namespaceMemberService = namespaceMemberService;
-        this.userAccountRepository = userAccountRepository;
+        this(namespaceService, namespaceRepository, namespaceGovernanceService, namespaceMemberService,
+                userAccountRepository, null);
     }
 
     @Transactional
@@ -60,26 +75,31 @@ public class NamespacePortalCommandAppService {
             throw new ForbiddenException("error.namespace.create.platformAdminRequired");
         }
 
-        Namespace namespace = namespaceService.createNamespace(
-                request.slug(),
-                request.displayName(),
-                request.description(),
-                principal.userId()
-        );
-        return NamespaceResponse.from(namespace);
+        HrDepartment department = resolveDepartment(request.bindDeptId());
+        Namespace namespace = department == null
+                ? namespaceService.createNamespace(
+                        request.slug(), request.displayName(), request.description(), principal.userId())
+                : namespaceService.createNamespace(
+                        request.slug(), request.displayName(), request.description(), principal.userId(),
+                        department.deptId(), department.deptPath());
+        return NamespaceResponse.from(namespace, department != null ? department.deptName() : null);
     }
 
     @Transactional
     public NamespaceResponse updateNamespace(String slug, NamespaceRequest request, String userId) {
         Namespace namespace = namespaceService.getNamespaceBySlug(slug);
-        Namespace updated = namespaceService.updateNamespace(
-                namespace.getId(),
-                request.displayName(),
-                request.description(),
-                null,
-                userId
-        );
-        return NamespaceResponse.from(updated);
+        boolean bindingProvided = request.bindDeptId() != null;
+        HrDepartment department = bindingProvided
+                ? resolveDepartment(request.bindDeptId())
+                : findDepartment(namespace.getBindDeptId());
+        Namespace updated = bindingProvided
+                ? namespaceService.updateNamespace(
+                        namespace.getId(), request.displayName(), request.description(), null, userId,
+                        department != null ? department.deptId() : null,
+                        department != null ? department.deptPath() : null)
+                : namespaceService.updateNamespace(
+                        namespace.getId(), request.displayName(), request.description(), null, userId);
+        return NamespaceResponse.from(updated, department != null ? department.deptName() : null);
     }
 
     @Transactional
@@ -225,5 +245,17 @@ public class NamespacePortalCommandAppService {
     private boolean canCreateNamespace(PlatformPrincipal principal) {
         return principal.platformRoles().contains("SKILL_ADMIN")
                 || principal.platformRoles().contains("SUPER_ADMIN");
+    }
+
+    private HrDepartment resolveDepartment(String deptId) {
+        return departmentDirectoryAppService != null
+                ? departmentDirectoryAppService.requireActiveDepartment(deptId)
+                : null;
+    }
+
+    private HrDepartment findDepartment(String deptId) {
+        return departmentDirectoryAppService != null
+                ? departmentDirectoryAppService.findActiveDepartment(deptId).orElse(null)
+                : null;
     }
 }

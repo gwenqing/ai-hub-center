@@ -104,15 +104,21 @@ public class AuthController extends BaseApiController {
         boolean rolesChanged = !freshRoles.equals(principal.platformRoles());
         boolean displayNameChanged = !user.getDisplayName().equals(principal.displayName());
         boolean avatarChanged = !java.util.Objects.equals(user.getAvatarUrl(), principal.avatarUrl());
+        boolean departmentChanged = !java.util.Objects.equals(user.getDeptId(), principal.deptId())
+                || !java.util.Objects.equals(user.getDeptLvlAllId(), principal.deptLvlAllId())
+                || !java.util.Objects.equals(user.getDeptName(), principal.deptName());
 
-        if (rolesChanged || displayNameChanged || avatarChanged) {
+        if (rolesChanged || displayNameChanged || avatarChanged || departmentChanged) {
             principal = new PlatformPrincipal(
                     principal.userId(),
                     user.getDisplayName(),    // use DB value (may have been updated via profile)
                     principal.email(),
                     user.getAvatarUrl(),      // use DB value
                     principal.oauthProvider(),
-                    freshRoles);
+                    freshRoles,
+                    user.getDeptId(),
+                    user.getDeptLvlAllId(),
+                    user.getDeptName());
             platformSessionService.establishSession(principal, request, false);
         }
         return ok("response.success.read", authMeResponseAssembler.from(principal));

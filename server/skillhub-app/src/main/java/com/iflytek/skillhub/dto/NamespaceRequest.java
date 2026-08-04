@@ -13,5 +13,12 @@ public record NamespaceRequest(
         String displayName,
 
         @Size(max = 512, message = "{validation.namespace.description.size}")
-        String description
-) {}
+        String description,
+
+        @Size(max = 255, message = "{validation.namespace.bindDeptId.size}")
+        String bindDeptId
+) {
+    public NamespaceRequest(String slug, String displayName, String description) {
+        this(slug, displayName, description, null);
+    }
+}

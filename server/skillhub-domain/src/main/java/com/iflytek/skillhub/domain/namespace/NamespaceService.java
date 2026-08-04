@@ -43,6 +43,12 @@ public class NamespaceService {
      */
     @Transactional
     public Namespace createNamespace(String slug, String displayName, String description, String creatorUserId) {
+        return createNamespace(slug, displayName, description, creatorUserId, null, null);
+    }
+
+    @Transactional
+    public Namespace createNamespace(String slug, String displayName, String description, String creatorUserId,
+                                     String bindDeptId, String bindDeptPath) {
         SlugValidator.validate(slug);
 
         if (namespaceRepository.findBySlug(slug).isPresent()) {
@@ -52,6 +58,8 @@ public class NamespaceService {
         Namespace namespace = new Namespace(slug, displayName, creatorUserId);
         namespace.setDescription(description);
         namespace.setType(NamespaceType.DEPARTMENT);
+        namespace.setBindDeptId(bindDeptId);
+        namespace.setBindDeptPath(bindDeptPath);
         namespace = namespaceRepository.save(namespace);
 
         NamespaceMember ownerMember = new NamespaceMember(namespace.getId(), creatorUserId, NamespaceRole.OWNER);
@@ -66,6 +74,14 @@ public class NamespaceService {
     @Transactional
     public Namespace updateNamespace(Long namespaceId, String displayName, String description, String avatarUrl,
                                      String operatorUserId) {
+        Namespace namespace = getNamespace(namespaceId);
+        return updateNamespace(namespaceId, displayName, description, avatarUrl, operatorUserId,
+                namespace.getBindDeptId(), namespace.getBindDeptPath());
+    }
+
+    @Transactional
+    public Namespace updateNamespace(Long namespaceId, String displayName, String description, String avatarUrl,
+                                     String operatorUserId, String bindDeptId, String bindDeptPath) {
         Namespace namespace = namespaceRepository.findById(namespaceId)
                 .orElseThrow(() -> new DomainBadRequestException("error.namespace.id.notFound", namespaceId));
         assertNotImmutable(namespace);
@@ -81,6 +97,8 @@ public class NamespaceService {
         if (avatarUrl != null) {
             namespace.setAvatarUrl(avatarUrl);
         }
+        namespace.setBindDeptId(bindDeptId);
+        namespace.setBindDeptPath(bindDeptPath);
 
         return namespaceRepository.save(namespace);
     }

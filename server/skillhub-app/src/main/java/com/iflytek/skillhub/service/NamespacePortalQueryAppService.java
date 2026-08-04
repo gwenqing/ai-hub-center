@@ -12,6 +12,7 @@ import com.iflytek.skillhub.domain.namespace.NamespaceType;
 import com.iflytek.skillhub.domain.shared.exception.DomainForbiddenException;
 import com.iflytek.skillhub.domain.user.UserAccount;
 import com.iflytek.skillhub.domain.user.UserAccountRepository;
+import com.iflytek.skillhub.auth.feishu.FeishuOrganizationDirectory.HrDepartment;
 import com.iflytek.skillhub.dto.MemberResponse;
 import com.iflytek.skillhub.dto.MyNamespaceResponse;
 import com.iflytek.skillhub.dto.NamespaceResponse;
@@ -27,6 +28,7 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
@@ -41,17 +43,30 @@ public class NamespacePortalQueryAppService {
     private final NamespaceMemberService namespaceMemberService;
     private final NamespaceAccessPolicy namespaceAccessPolicy;
     private final UserAccountRepository userAccountRepository;
+    private final DepartmentDirectoryAppService departmentDirectoryAppService;
+
+    @Autowired
+    public NamespacePortalQueryAppService(NamespaceRepository namespaceRepository,
+                                          NamespaceService namespaceService,
+                                          NamespaceMemberService namespaceMemberService,
+                                          NamespaceAccessPolicy namespaceAccessPolicy,
+                                          UserAccountRepository userAccountRepository,
+                                          DepartmentDirectoryAppService departmentDirectoryAppService) {
+        this.namespaceRepository = namespaceRepository;
+        this.namespaceService = namespaceService;
+        this.namespaceMemberService = namespaceMemberService;
+        this.namespaceAccessPolicy = namespaceAccessPolicy;
+        this.userAccountRepository = userAccountRepository;
+        this.departmentDirectoryAppService = departmentDirectoryAppService;
+    }
 
     public NamespacePortalQueryAppService(NamespaceRepository namespaceRepository,
                                           NamespaceService namespaceService,
                                           NamespaceMemberService namespaceMemberService,
                                           NamespaceAccessPolicy namespaceAccessPolicy,
                                           UserAccountRepository userAccountRepository) {
-        this.namespaceRepository = namespaceRepository;
-        this.namespaceService = namespaceService;
-        this.namespaceMemberService = namespaceMemberService;
-        this.namespaceAccessPolicy = namespaceAccessPolicy;
-        this.userAccountRepository = userAccountRepository;
+        this(namespaceRepository, namespaceService, namespaceMemberService, namespaceAccessPolicy,
+                userAccountRepository, null);
     }
 
     @Transactional(readOnly = true)
@@ -109,7 +124,10 @@ public class NamespacePortalQueryAppService {
         if (!namespaceRoles.containsKey(namespace.getId())) {
             throw new DomainForbiddenException("error.namespace.membership.required");
         }
-        return NamespaceResponse.from(namespace);
+        HrDepartment department = departmentDirectoryAppService != null
+                ? departmentDirectoryAppService.findActiveDepartment(namespace.getBindDeptId()).orElse(null)
+                : null;
+        return NamespaceResponse.from(namespace, department != null ? department.deptName() : null);
     }
 
     @Transactional(readOnly = true)

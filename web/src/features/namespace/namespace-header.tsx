@@ -64,6 +64,11 @@ export function NamespaceHeader({ namespace, canEdit = false }: NamespaceHeaderP
         <div className="text-sm text-muted-foreground">
           @{namespace.slug}
         </div>
+        {namespace.bindDeptName ? (
+          <div className="text-sm text-muted-foreground">
+            {t('departmentSelector.boundDepartment', { name: namespace.bindDeptName })}
+          </div>
+        ) : null}
         {hint ? (
           <div className="rounded-lg border border-border/50 bg-secondary/40 px-3 py-2 text-sm text-muted-foreground">
             {hint}

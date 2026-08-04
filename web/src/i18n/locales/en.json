@@ -1271,6 +1271,16 @@
     "saveSuccess": "Namespace updated successfully",
     "saveErrorTitle": "Failed to update namespace"
   },
+  "departmentSelector": {
+    "label": "Bound department",
+    "searchPlaceholder": "Search department name or ID",
+    "none": "No department binding",
+    "loading": "Loading department tree...",
+    "loadFailed": "Failed to load departments",
+    "empty": "No matching departments",
+    "hint": "Active users in this department and its descendants automatically receive MEMBER access.",
+    "boundDepartment": "Bound department: {{name}}"
+  },
   "upload": {
     "dropHint": "Drop to upload...",
     "dragHint": "Drag a ZIP file here, or click to select",

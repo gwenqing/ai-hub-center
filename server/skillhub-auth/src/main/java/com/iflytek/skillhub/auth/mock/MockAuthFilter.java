@@ -57,7 +57,8 @@ public class MockAuthFilter extends OncePerRequestFilter {
                     roles = PlatformRoleDefaults.withDefaultUserRole(roles);
                     var principal = new PlatformPrincipal(
                         user.getId(), user.getDisplayName(), user.getEmail(),
-                        user.getAvatarUrl(), "mock", roles
+                        user.getAvatarUrl(), "mock", roles,
+                        user.getDeptId(), user.getDeptLvlAllId(), user.getDeptName()
                     );
                     platformSessionService.establishSession(principal, request, false);
                 });

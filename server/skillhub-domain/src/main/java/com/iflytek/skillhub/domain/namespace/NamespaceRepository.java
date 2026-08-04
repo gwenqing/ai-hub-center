@@ -14,6 +14,7 @@ public interface NamespaceRepository {
     List<Namespace> findByIdIn(List<Long> ids);
     Optional<Namespace> findBySlug(String slug);
     Page<Namespace> findByStatus(NamespaceStatus status, Pageable pageable);
+    List<Namespace> findByBindDeptPathIsNotNull();
     Namespace save(Namespace namespace);
     void delete(Namespace namespace);
 }

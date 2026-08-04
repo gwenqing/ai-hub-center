@@ -16,6 +16,7 @@ import {
 import { Input } from '@/shared/ui/input'
 import { Label } from '@/shared/ui/label'
 import { Textarea } from '@/shared/ui/textarea'
+import { DepartmentSelector } from './department-selector'
 
 interface EditNamespaceDialogProps {
   namespace: Namespace
@@ -28,11 +29,13 @@ export function EditNamespaceDialog({ namespace, children }: EditNamespaceDialog
   const [open, setOpen] = useState(false)
   const [displayName, setDisplayName] = useState(namespace.displayName)
   const [description, setDescription] = useState(namespace.description ?? '')
+  const [bindDeptId, setBindDeptId] = useState<string | undefined>(namespace.bindDeptId)
   const [displayNameError, setDisplayNameError] = useState<string | null>(null)
 
   const resetDialog = () => {
     setDisplayName(namespace.displayName)
     setDescription(namespace.description ?? '')
+    setBindDeptId(namespace.bindDeptId)
     setDisplayNameError(null)
     updateMutation.reset()
   }
@@ -56,6 +59,7 @@ export function EditNamespaceDialog({ namespace, children }: EditNamespaceDialog
         slug: namespace.slug,
         displayName: trimmedDisplayName,
         description: description.trim(),
+        bindDeptId: bindDeptId ?? '',
       })
       toast.success(t('namespaceEdit.saveSuccess'))
       setOpen(false)
@@ -96,6 +100,12 @@ export function EditNamespaceDialog({ namespace, children }: EditNamespaceDialog
               onChange={(event) => setDescription(event.target.value)}
               rows={3}
             />
+          </div>
+
+          <div className="space-y-2">
+            <Label>{t('departmentSelector.label')}</Label>
+            <DepartmentSelector value={bindDeptId} onChange={setBindDeptId} enabled={open} />
+            <p className="text-xs text-muted-foreground">{t('departmentSelector.hint')}</p>
           </div>
         </div>
 

@@ -96,7 +96,8 @@ public class ApiTokenAuthenticationFilter extends OncePerRequestFilter {
             Set<String> scopes = apiTokenScopeService.parseScopes(apiToken.getScopeJson());
             PlatformPrincipal principal = new PlatformPrincipal(
                 userAccount.getId(), userAccount.getDisplayName(), userAccount.getEmail(),
-                userAccount.getAvatarUrl(), "api_token", roles
+                userAccount.getAvatarUrl(), "api_token", roles,
+                userAccount.getDeptId(), userAccount.getDeptLvlAllId(), userAccount.getDeptName()
             );
             List<SimpleGrantedAuthority> authorities = new ArrayList<>();
             authorities.addAll(roles.stream()

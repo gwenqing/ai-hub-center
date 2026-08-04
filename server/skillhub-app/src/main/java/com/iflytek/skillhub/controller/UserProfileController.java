@@ -194,7 +194,10 @@ public class UserProfileController extends BaseApiController {
                 principal.email(),
                 newAvatarUrl,
                 principal.oauthProvider(),
-                principal.platformRoles()
+                principal.platformRoles(),
+                principal.deptId(),
+                principal.deptLvlAllId(),
+                principal.deptName()
         );
         platformSessionService.attachToAuthenticatedSession(
                 updatedPrincipal, authentication, request, false);
