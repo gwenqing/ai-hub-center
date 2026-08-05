@@ -21,12 +21,22 @@ export interface SearchResponse {
 }
 
 export interface ResolveResponse {
+  skillId: number
   namespace: string
   slug: string
   version: string
   versionId: number
   fingerprint: string
   downloadUrl: string
+}
+
+export interface TelemetryEvent {
+  eventId: string
+  eventType: 'INSTALL' | 'UPGRADE' | 'UNINSTALL' | 'CALL'
+  versionId?: number | undefined
+  client?: string | undefined
+  scope?: 'USER' | 'PROJECT' | undefined
+  cliVersion?: string | undefined
 }
 
 export interface DeleteResponse {
@@ -99,6 +109,10 @@ export class SkillHubClient {
       throw await this.createResponseError(response, 'download')
     }
     return response
+  }
+
+  async reportTelemetry(skillId: number, event: TelemetryEvent): Promise<boolean> {
+    return this.postJson(`/skills/${skillId}/telemetry`, event)
   }
 
   async deleteRemote(namespace: string, slug: string): Promise<DeleteResponse> {
@@ -223,6 +237,23 @@ export class SkillHubClient {
       response = await this.fetchImpl(`${this.registry}/api/cli/v1${path}`, {
         method: 'DELETE',
         headers: this.headers()
+      })
+    } catch {
+      throw new CliError('registry unreachable', EXIT.network, { registry: this.registry, next: 'check network or pass --registry' })
+    }
+    return this.handleJsonResponse<T>(response)
+  }
+
+  private async postJson<T>(path: string, body: unknown): Promise<T> {
+    let response: Response
+    try {
+      response = await this.fetchImpl(`${this.registry}/api/cli/v1${path}`, {
+        method: 'POST',
+        headers: {
+          ...this.headers(),
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(body)
       })
     } catch {
       throw new CliError('registry unreachable', EXIT.network, { registry: this.registry, next: 'check network or pass --registry' })

@@ -90,8 +90,8 @@ When a new read use case arrives:
 
 Never run `./mvnw -pl skillhub-app clean test` directly under `server/`. Use:
 ```bash
-make test-backend-app   # skillhub-app + dependencies (includes -am)
-make test-backend       # all backend modules
+pnpm test:server   # skillhub-app + dependencies (includes -am)
+pnpm test:server       # all backend modules
 ```
 
 Running clean test on skillhub-app alone can fall back to stale artifacts from the local Maven

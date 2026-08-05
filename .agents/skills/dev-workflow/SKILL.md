@@ -28,13 +28,14 @@ Use this skill when:
 
 ### Stage 1: Local Development (fast iteration)
 
-**One-command start:**
+**Local start:**
 
 ```bash
-make dev-all          # Start full stack: Postgres, Redis, MinIO, scanner, backend, frontend
-make dev-all-down     # Stop everything
-make dev-all-reset    # Full reset (clears data volumes)
-make dev-status       # Check service status
+pnpm mw:up
+pnpm dev          # Start backend and frontend in the foreground
+pnpm mw:down     # Stop PostgreSQL and Redis after dev exits
+pnpm db:reset    # Reset and migrate the database (destructive)
+pnpm mw:status       # Check service status
 ```
 
 **Access points:**
@@ -45,49 +46,48 @@ make dev-status       # Check service status
 **Individual components:**
 
 ```bash
-make dev              # Start dependency services only (Postgres, Redis, MinIO, scanner)
-make dev-server       # Start backend in foreground (blocking)
-make dev-web          # Start Vite dev server (HMR enabled)
-make dev-server-restart # Restart backend process
-make dev-down         # Stop dependency services
-make dev-logs         # View backend logs (use SERVICE=frontend for frontend logs)
+pnpm mw:up          # Start PostgreSQL and Redis
+pnpm dev:server       # Start backend in foreground (blocking)
+pnpm dev:web          # Start Vite dev server (HMR enabled)
+pnpm dev:server       # Start or restart backend in the foreground
+pnpm mw:down         # Stop dependency services
 ```
 
-**Backend development**: After editing Java code, run `make dev-server-restart`.
+**Backend development**: After editing Java code, run `pnpm dev:server`.
 
 **Frontend development**: Vite HMR enabled — save a file for instant browser updates.
 
-**Scanner**: The security scanner is enabled by default in dev. Health checked at `http://localhost:8000/health`.
+**Scanner**: Disabled by default. Start it separately with `pnpm dev:scanner` when scan integration is needed.
 
 ### Stage 2: Testing
 
 | Command | Scope | Notes |
 |---------|-------|-------|
-| `make test-backend-app` | Backend unit tests | skillhub-app + dependencies (`-am`) |
-| `make test-backend` | All backend modules | All modules via `./mvnw test` |
-| `make test-frontend` | Frontend unit tests | Vitest (pnpm run test) |
-| `make test-e2e-frontend` | Frontend E2E tests | Playwright |
-| `make test-e2e-smoke-frontend` | Frontend E2E smoke | Playwright subset |
-| `make typecheck-web` | TypeScript type check | `tsc --noEmit` |
-| `make lint-web` | ESLint check | Frontend linting |
+| `pnpm test:server` | Backend unit tests | skillhub-app + dependencies (`-am`) |
+| `pnpm test:server` | All backend modules | All modules via `./mvnw test` |
+| `pnpm test:web` | Frontend unit tests | Vitest (pnpm run test) |
+| `pnpm test:e2e` | Frontend E2E tests | Playwright |
+| `pnpm test:e2e:smoke` | Frontend E2E smoke | Playwright subset |
+| `pnpm typecheck` | TypeScript type check | `tsc --noEmit` |
+| `pnpm lint` | ESLint check | Frontend linting |
 
 **Important**: Never run `./mvnw -pl skillhub-app clean test` directly under `server/`.
-Use `-am` or Makefile targets to include dependent modules.
+Use `-am` or root pnpm scripts to include dependent modules.
 
 ### Stage 3: Staging Regression (pre-PR validation)
 
 ```bash
-make staging          # Build backend Docker image + frontend static + smoke test
-make staging-down     # Tear down
-make staging-logs     # View backend logs
-SERVICE=web make staging-logs  # View Nginx logs
+pnpm staging          # Build backend image + frontend static and start staging
+pnpm staging:down     # Tear down
+pnpm staging:logs     # View backend logs
+SERVICE=web pnpm staging:logs  # View Nginx logs
 ```
 
 Staging validates the containerized deployment path:
 - Backend: built as Docker image from local source (`Dockerfile.dev`)
 - Frontend: built as static files (`pnpm build`), served by Nginx
 - Dependencies: same Postgres/Redis/MinIO as local dev
-- Smoke test runs against staging via `scripts/smoke-test.sh`
+- Run `./scripts/smoke-test.sh` explicitly after staging is healthy
 
 **Staging URLs:**
 - Web UI: `http://localhost`
@@ -100,7 +100,7 @@ Staging validates the containerized deployment path:
 ### Stage 4: Pull Request
 
 ```bash
-make pr               # Push branch + create PR (requires gh CLI)
+gh pr create               # Create PR after committing and pushing the branch
 ```
 
 Requirements:
@@ -112,14 +112,14 @@ Requirements:
 
 | Command | Description |
 |---------|-------------|
-| `make generate-api` | Regenerate OpenAPI types from running backend |
-| `make namespace-smoke` | Namespace workflow smoke test |
-| `make db-reset` | Reset database only (Flyway migrate) |
-| `make validate-release-config` | Validate release env vars (.env.release) |
+| `pnpm generate-api` | Regenerate OpenAPI types from running backend |
+| `./scripts/namespace-smoke-test.sh` | Namespace workflow smoke test |
+| `pnpm db:reset` | Reset database only (Flyway migrate) |
+| `./scripts/validate-release-config.sh` | Validate release env vars (.env.release) |
 | `./scripts/smoke-test.sh` | Basic API smoke test (health, auth, labels) |
 | `./scripts/namespace-smoke-test.sh` | Namespace CRUD + membership smoke test |
 | `./scripts/check-openapi-generated.sh` | Verify OpenAPI types are not stale |
-| `make parallel-init TASK=name` | Create parallel worktree for agent |
+| `pnpm parallel:init -- name` | Create parallel worktree for agent |
 
 ### Mock Auth Users
 
@@ -156,10 +156,10 @@ Additional smoke tests:
 For parallel agent development with isolated worktrees:
 
 ```bash
-make parallel-init TASK=feature-name           # Create worktree
-make parallel-sync SOURCES="feat1 feat2"       # Merge feature branches
-make parallel-up SOURCES="feat1 feat2"         # Merge + start dev environment
-make parallel-down                             # Stop parallel environment
+pnpm parallel:init -- feature-name           # Create worktree
+SOURCES="feat1 feat2" pnpm parallel:sync       # Merge feature branches
+SOURCES="feat1 feat2" pnpm parallel:up         # Merge + start dev environment
+pnpm parallel:down                             # Stop parallel environment
 ```
 
 See `docs/13-parallel-workflow.md` for full details.
@@ -189,6 +189,6 @@ chore(ci): add parallel workflow scripts
 | Backend won't start | Check Java version (`java -version`), must be 21+ |
 | Port 8080 in use | `lsof -i :8080` to find and kill the process |
 | Maven download timeout | Configure mirror in `~/.m2/settings.xml` |
-| Frontend won't start | Run `make web-deps` to ensure node_modules exist |
+| Frontend won't start | Run `pnpm install` to ensure node_modules exist |
 | Staging build fails | Check `Dockerfile.dev` and ensure Maven build succeeds first |
 | CSRF errors in tests | Ensure cookie jar is shared and CSRF token refreshed after login |

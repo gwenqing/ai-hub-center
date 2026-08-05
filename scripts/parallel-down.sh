@@ -24,4 +24,9 @@ TASK_SLUG="$(require_integration_task)"
 REPO_ROOT="$(repo_root)"
 
 info "Stopping integration stack for task $TASK_SLUG in $REPO_ROOT"
-make -C "$REPO_ROOT" dev-all-down
+(
+  cd "$REPO_ROOT"
+  bash scripts/dev-process.sh stop --pid-file .tmp/parallel-server.pid
+  bash scripts/dev-process.sh stop --pid-file .tmp/parallel-web.pid
+  pnpm mw:down
+)

@@ -4,6 +4,22 @@
 discovering, and managing reusable skill packages across an organization. It provides a **REST API
 backend**, a **React web UI**, a **security scanner**, and a **ClawHub CLI compatibility layer**.
 
+## Current Product Baseline
+
+This repository is evolving into **汇川智汇 AI 能力中心**. The authoritative product and
+technical boundary is `docs/design/汇川智汇技术可行性评估与实施架构.md`:
+
+- preserve the working Skill Registry foundation; do not rewrite it wholesale;
+- organize Skill, MCP, Agent, Workflow, and Solution as capability forms over time;
+- start from employee work needs, including natural-language matching and demand co-creation;
+- aggregate, govern, discover, match, and distribute capabilities;
+- do not make this platform the unified runtime for MCP, Agent, or Workflow.
+
+Do not describe schema placeholders as completed features. Resource ACL and external-platform
+sync currently have persistence scaffolding but no complete authorization or Adapter workflow.
+MCP/Plugin markets, Skill-to-MCP installation, inoai sync, natural-language matching, demand
+co-creation, and Solution workflows are not implemented yet.
+
 ## Quick Reference
 
 | Item       | Value                                                      |
@@ -14,7 +30,7 @@ backend**, a **React web UI**, a **security scanner**, and a **ClawHub CLI compa
 | Database   | PostgreSQL 16 (Flyway migrations)                          |
 | Cache      | Redis 7 (sessions, distributed locks, idempotency)         |
 | Storage    | LocalFile (dev) / S3/MinIO (prod)                          |
-| Build      | `make dev-all` (dev), `make staging` (pre-PR)              |
+| Build      | `pnpm mw:up` + `pnpm dev` (dev), `pnpm staging` (pre-PR) |
 | Docs       | `docs/` (design), `document/` (VitePress user guide)       |
 | CI         | GitHub Actions (`.github/workflows/`)                      |
 
@@ -178,7 +194,7 @@ skillhub/
 │
 ├── AGENTS.md                        # AI agent rules (this file)
 ├── .agents/skills/                  # Focused AI skill definitions
-├── Makefile                         # Top-level build/test/dev orchestration
+├── package.json                     # Top-level pnpm build/test/dev orchestration
 ├── docker-compose.yml               # Local dev dependency services
 ├── compose.release.yml              # Production release compose file
 ├── CONTRIBUTING.md                  # Contribution guidelines
@@ -200,7 +216,7 @@ skillhub/
 | Add frontend page | `web/src/pages/` |
 | Add frontend feature | `web/src/features/` |
 | Add shared component | `web/src/shared/components/` |
-| Change API contract | Backend controller → run `make generate-api` → commit generated file |
+| Change API contract | Backend controller → run `pnpm generate-api` → commit generated file |
 | Add smoke test | `scripts/` (new `.sh` file) |
 | Add E2E test | `web/e2e/` (Playwright) |
 | Add backend test | `server/skillhub-*/src/test/java/` (alongside source module) |
@@ -209,27 +225,27 @@ skillhub/
 
 ### Do Not Manually Edit Generated Files
 
-- `web/src/api/generated/schema.d.ts` — regenerated via `make generate-api`
+- `web/src/api/generated/schema.d.ts` — regenerated via `pnpm generate-api`
 - `document/docs/` — auto-generated user documentation (VitePress)
 - `server/skillhub-app/src/main/java/com/iflytek/skillhub/dto/` — some DTOs may be generated
 
 ### After Making Changes
 
 **Backend changes:**
-- Edit Java code → `make dev-server-restart` (local dev)
-- Add/modify controller → `make generate-api` to regenerate frontend types
-- Add/modify domain service → `make test-backend-app` to verify tests
+- Edit Java code → `pnpm dev:server` (local dev)
+- Add/modify controller → `pnpm generate-api` to regenerate frontend types
+- Add/modify domain service → `pnpm test:server` to verify tests
 
 **Frontend changes:**
 - Edit TypeScript/React → Vite HMR handles reload automatically
-- After `make generate-api` → commit updated `web/src/api/generated/schema.d.ts`
+- After `pnpm generate-api` → commit updated `web/src/api/generated/schema.d.ts`
 
 **Always run before PR:**
 ```bash
-make test-backend-app   # Backend tests (with dependent modules)
-make typecheck-web      # Frontend type check
-make lint-web           # Frontend lint
-make staging            # Full staging regression + smoke test
+pnpm test:server   # Backend tests (with dependent modules)
+pnpm typecheck      # Frontend type check
+pnpm lint           # Frontend lint
+pnpm staging            # Containerized staging environment
 ```
 
 ### File-Specific Requirements
@@ -251,11 +267,12 @@ make staging            # Full staging regression + smoke test
 ### Build & Start
 
 ```bash
-make dev-all          # Start full stack: Postgres, Redis, MinIO, backend, frontend
-make dev-all-down     # Stop everything
-make dev-all-reset    # Full reset (clears data volumes)
-make dev-status       # Check service status
-make dev-server-restart  # Restart backend after Java changes
+pnpm mw:up          # Start PostgreSQL and Redis
+pnpm dev            # Start backend and frontend
+pnpm mw:down        # Stop middleware after foreground services exit
+pnpm db:reset       # Reset and migrate the database (destructive)
+pnpm mw:status      # Check middleware status
+pnpm dev:server     # Start/restart backend in foreground
 ```
 
 **Access points:**
@@ -279,28 +296,28 @@ make dev-server-restart  # Restart backend after Java changes
 ```bash
 # Backend: enforced by Maven build (no separate lint target)
 # Frontend:
-make lint-web           # ESLint check
-make typecheck-web      # TypeScript check
+pnpm lint           # ESLint check
+pnpm typecheck      # TypeScript check
 ```
 
 ### Testing
 
 ```bash
-make test-backend-app         # Backend unit tests (skillhub-app + dependencies)
-make test-backend             # All backend module tests
-make test-frontend            # Frontend unit tests (Vitest)
-make test-e2e-frontend        # Frontend E2E tests (Playwright)
-make test-e2e-smoke-frontend  # Frontend E2E smoke tests
+pnpm test:server         # Backend unit tests (skillhub-app + dependencies)
+pnpm test:server             # All backend module tests
+pnpm test:web            # Frontend unit tests (Vitest)
+pnpm test:e2e        # Frontend E2E tests (Playwright)
+pnpm test:e2e:smoke  # Frontend E2E smoke tests
 ./scripts/smoke-test.sh       # API smoke test
-make namespace-smoke          # Namespace workflow smoke test
+./scripts/namespace-smoke-test.sh          # Namespace workflow smoke test
 ```
 
 ### Staging (Pre-PR Regression)
 
 ```bash
-make staging          # Build backend Docker image + frontend static + smoke test
-make staging-down     # Tear down
-SERVICE=web make staging-logs  # View Nginx logs
+pnpm staging          # Build backend image + frontend static and start staging
+pnpm staging:down     # Tear down
+SERVICE=web pnpm staging:logs  # View Nginx logs
 ```
 
 Staging validates the containerized deployment path:
@@ -313,7 +330,7 @@ Staging validates the containerized deployment path:
 For parallel development with isolated worktrees:
 
 ```bash
-make parallel-init TASK=feature-name
+pnpm parallel:init -- feature-name
 ```
 
 Creates dedicated Claude, Codex, and integration worktrees as sibling directories.
@@ -351,10 +368,10 @@ chore(ci): add parallel workflow scripts
 
 ### Pre-PR Checklist
 
-- [ ] Backend tests pass: `make test-backend-app`
-- [ ] Frontend typecheck passes: `make typecheck-web`
-- [ ] If API changed: `make generate-api` was run and `web/src/api/generated/schema.d.ts` is committed
-- [ ] Smoke test passes: `make staging`
+- [ ] Backend tests pass: `pnpm test:server`
+- [ ] Frontend typecheck passes: `pnpm typecheck`
+- [ ] If API changed: `pnpm generate-api` was run and `web/src/api/generated/schema.d.ts` is committed
+- [ ] Container path passes: `pnpm staging`, followed by relevant smoke tests
 - [ ] Follow existing module boundaries and dependency direction
 - [ ] Add/update tests for new behavior
 - [ ] Update docs when APIs, auth flows, deployment, or operator workflows change
@@ -482,7 +499,7 @@ Namespace roles: `OWNER`, `ADMIN`, `MEMBER`
 
 - Backend: JUnit 5 + Mockito + AssertJ
 - Frontend: Vitest for unit tests, Playwright for E2E
-- **Use `make test-backend-app`** (includes `-am` for dependent modules) — never run
+- **Use `pnpm test:server`** (includes `-am` for dependent modules) — never run
   `./mvnw -pl skillhub-app clean test` directly, as it can use stale Maven cache artifacts
 - Test behaviors, not implementations
 - Use Spring Boot test slices where possible (`@WebMvcTest`, `@DataJpaTest`)
@@ -490,9 +507,9 @@ Namespace roles: `OWNER`, `ADMIN`, `MEMBER`
 ### Frontend Testing
 
 ```bash
-make test-frontend            # Vitest unit tests
-make test-e2e-frontend        # Playwright E2E
-make test-e2e-smoke-frontend  # Playwright smoke (subset of E2E)
+pnpm test:web            # Vitest unit tests
+pnpm test:e2e        # Playwright E2E
+pnpm test:e2e:smoke  # Playwright smoke (subset of E2E)
 ```
 
 ### Logging Conventions
@@ -550,7 +567,7 @@ rg "@EventListener" server/
 ## References
 
 ### Essential Files
-- **`Makefile`** — All build/test/dev automation targets
+- **`package.json`** — All build/test/dev automation targets
 - **`CONTRIBUTING.md`** — Contribution guidelines and commit style
 - **`CODE_OF_CONDUCT.md`** — Community standards
 - **`server/pom.xml`** — Maven parent POM, module definitions, dependency versions

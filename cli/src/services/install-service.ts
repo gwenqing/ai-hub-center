@@ -1,4 +1,5 @@
 import { mkdir, mkdtemp, rename, rm, writeFile } from 'node:fs/promises'
+import { randomUUID } from 'node:crypto'
 import { join } from 'node:path'
 import { SkillHubClient } from '../clients/skillhub-client'
 import { InventoryStore } from '../stores/inventory-store'
@@ -8,6 +9,7 @@ import { extractZip } from '../platform/archive'
 import { readBoundedResponseBody } from '../platform/download'
 import { canonicalizeExistingPath, pathExists } from '../platform/paths'
 import type { AgentCandidate } from '../agents/types'
+import { CLI_VERSION } from '../shared/constants'
 
 export interface InstallOptions {
   registry: string
@@ -24,9 +26,9 @@ async function preflightInstallTargets(
   targets: AgentCandidate[],
   slug: string,
   force: boolean
-): Promise<Array<{ target: AgentCandidate; skillDir: string }>> {
+): Promise<Array<{ target: AgentCandidate; skillDir: string; replacing: boolean }>> {
   const seenSkillDirs = new Set<string>()
-  const preparedTargets: Array<{ target: AgentCandidate; skillDir: string }> = []
+  const preparedTargets: Array<{ target: AgentCandidate; skillDir: string; replacing: boolean }> = []
 
   for (const target of targets) {
     const canonicalRootDir = await canonicalizeExistingPath(target.rootDir)
@@ -40,19 +42,25 @@ async function preflightInstallTargets(
     seenSkillDirs.add(canonicalSkillDir)
 
     const skillDir = join(target.rootDir, slug)
-    if (await pathExists(skillDir) && !force) {
+    const replacing = await pathExists(skillDir)
+    if (replacing && !force) {
       throw new CliError(`skill already installed at ${skillDir}`, EXIT.filesystem, {
         path: skillDir,
         next: 'pass --force to overwrite'
       })
     }
-    preparedTargets.push({ target, skillDir })
+    preparedTargets.push({ target, skillDir, replacing })
   }
 
   return preparedTargets
 }
 
-export async function installSkill(options: InstallOptions): Promise<{ installed: Array<{ agent: string; dir: string }> }> {
+export interface InstallResult {
+  installed: Array<{ agent: string; dir: string }>
+  telemetryWarnings: string[]
+}
+
+export async function installSkill(options: InstallOptions): Promise<InstallResult> {
   const preparedTargets = await preflightInstallTargets(options.targets, options.slug, options.force)
   const client = new SkillHubClient(options.registry, options.token)
   const resolved = await client.resolve(options.namespace, options.slug, options.version)
@@ -60,9 +68,10 @@ export async function installSkill(options: InstallOptions): Promise<{ installed
   const buffer = await readBoundedResponseBody(response)
 
   const installed: Array<{ agent: string; dir: string }> = []
+  const telemetryWarnings: string[] = []
   const store = new InventoryStore(options.home)
 
-  for (const { target, skillDir } of preparedTargets) {
+  for (const { target, skillDir, replacing } of preparedTargets) {
     await mkdir(target.rootDir, { recursive: true })
     const tempDir = await mkdtemp(join(target.rootDir, `.${options.slug}.install-`))
     let movedIntoPlace = false
@@ -120,7 +129,21 @@ export async function installSkill(options: InstallOptions): Promise<{ installed
     }
 
     installed.push({ agent: target.agent, dir: skillDir })
+
+    try {
+      await client.reportTelemetry(resolved.skillId, {
+        eventId: randomUUID(),
+        eventType: replacing ? 'UPGRADE' : 'INSTALL',
+        versionId: resolved.versionId,
+        client: target.agent,
+        scope: target.scope.toUpperCase() as 'USER' | 'PROJECT',
+        cliVersion: CLI_VERSION
+      })
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error)
+      telemetryWarnings.push(`installed to ${skillDir}, but telemetry reporting failed: ${message}`)
+    }
   }
 
-  return { installed }
+  return { installed, telemetryWarnings }
 }

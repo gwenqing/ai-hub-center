@@ -73,6 +73,7 @@ public class CliSkillAppService {
         );
 
         return new CliResolveResponse(
+                resolved.skillId(),
                 resolved.namespace(),
                 resolved.slug(),
                 resolved.version(),

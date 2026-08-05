@@ -27,16 +27,17 @@ Prerequisites:
 Start the local stack:
 
 ```bash
-make dev-all
+pnpm mw:up
+pnpm dev
 ```
 
 Useful commands:
 
 ```bash
-make test
-make typecheck-web
-make build-web
-make generate-api
+pnpm test
+pnpm typecheck
+pnpm build:web
+pnpm generate-api
 ./scripts/check-openapi-generated.sh
 ./scripts/smoke-test.sh
 ```
@@ -44,7 +45,7 @@ make generate-api
 Stop the stack:
 
 ```bash
-make dev-all-down
+pnpm mw:down
 ```
 
 ## Change Guidelines
@@ -64,7 +65,7 @@ Before opening a pull request, make sure:
 - The branch is rebased or merged cleanly from the target branch.
 - Relevant backend tests pass.
 - Frontend typecheck/build passes when frontend files changed.
-- `make generate-api` or `./scripts/check-openapi-generated.sh` has been run when
+- `pnpm generate-api` or `./scripts/check-openapi-generated.sh` has been run when
   backend API contracts changed.
 - Smoke coverage is updated when operator-facing workflows change.
 - The pull request description explains motivation, scope, and rollout impact.

@@ -188,6 +188,40 @@ describe('SkillHubClient', () => {
     expect(capturedUrl).toContain('?version=2.0.0')
   })
 
+  test('reportTelemetry() posts an authenticated install receipt', async () => {
+    let capturedUrl = ''
+    let capturedInit: RequestInit | undefined
+    const fetchImpl = (async (input: URL | RequestInfo, init?: RequestInit) => {
+      capturedUrl = String(input)
+      capturedInit = init
+      return Response.json({ data: true })
+    }) as unknown as typeof fetch
+    const client = new SkillHubClient('http://registry.test', 'token', fetchImpl)
+
+    await expect(client.reportTelemetry(7, {
+      eventId: 'event-1',
+      eventType: 'INSTALL',
+      versionId: 11,
+      client: 'openclaw',
+      scope: 'PROJECT',
+      cliVersion: '0.1.0'
+    })).resolves.toBe(true)
+
+    expect(capturedUrl).toBe('http://registry.test/api/cli/v1/skills/7/telemetry')
+    expect(capturedInit?.method).toBe('POST')
+    expect(capturedInit?.headers).toEqual({
+      Authorization: 'Bearer token',
+      'Content-Type': 'application/json'
+    })
+    expect(JSON.parse(String(capturedInit?.body))).toMatchObject({
+      eventId: 'event-1',
+      eventType: 'INSTALL',
+      versionId: 11,
+      client: 'openclaw',
+      scope: 'PROJECT'
+    })
+  })
+
   // --- handleJsonResponse() non-2xx classification ---
 
   test('whoami() preserves public fields and ignores unknown fields on a structured 401', async () => {

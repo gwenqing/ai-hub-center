@@ -128,6 +128,23 @@ describe('resolveInstallTargets', () => {
     expect(targets).toEqual([{ agent: 'codex', rootDir: '/repo/.codex/skills', scope: 'project', source: 'explicit' }])
   })
 
+  test('scope=project + agent openclaw targets the active workspace skills root', async () => {
+    const targets = await resolveInstallTargets({
+      cwd: '/home/u/.openclaw/workspace',
+      home: '/home/u',
+      agents: ['openclaw'],
+      scope: 'project',
+      json: false,
+      interactive: false
+    })
+    expect(targets).toEqual([{
+      agent: 'openclaw',
+      rootDir: '/home/u/.openclaw/workspace/skills',
+      scope: 'project',
+      source: 'explicit'
+    }])
+  })
+
   test('scope=user + agent codex returns user root with user scope', async () => {
     const targets = await resolveInstallTargets({
       cwd: '/repo',

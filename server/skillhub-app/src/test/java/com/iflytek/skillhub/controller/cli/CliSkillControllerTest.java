@@ -136,13 +136,14 @@ class CliSkillControllerTest {
     void resolveReturnsCliResolveResponse() throws Exception {
         given(cliSkillAppService.resolve("global", "demo", null, null, null)).willReturn(
                 new com.iflytek.skillhub.dto.cli.CliResolveResponse(
-                        "global", "demo", "2.0.0", 42L, "abc123",
+                        7L, "global", "demo", "2.0.0", 42L, "abc123",
                         "/api/v1/skills/global/demo/versions/2.0.0/download"
                 )
         );
 
         mockMvc.perform(get("/api/cli/v1/skills/global/demo/resolve"))
                 .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.skillId").value(7))
                 .andExpect(jsonPath("$.data.namespace").value("global"))
                 .andExpect(jsonPath("$.data.slug").value("demo"))
                 .andExpect(jsonPath("$.data.version").value("2.0.0"))
@@ -155,7 +156,7 @@ class CliSkillControllerTest {
         givenInvalidBearerToken();
         given(cliSkillAppService.resolve("global", "demo", null, null, null)).willReturn(
                 new com.iflytek.skillhub.dto.cli.CliResolveResponse(
-                        "global", "demo", "2.0.0", 42L, "abc123",
+                        7L, "global", "demo", "2.0.0", 42L, "abc123",
                         "/api/v1/skills/global/demo/versions/2.0.0/download"
                 )
         );

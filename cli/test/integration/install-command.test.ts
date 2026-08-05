@@ -239,6 +239,7 @@ describe('install command — P1', () => {
           return Response.json({
             code: 0,
             data: {
+              skillId: 1,
               namespace: resolveMatch[1],
               slug: resolveMatch[2],
               version: '1.0.0',
@@ -830,6 +831,7 @@ describe('install command — multi-agent & auto-detect', () => {
           return Response.json({
             code: 0,
             data: {
+              skillId: 1,
               namespace: resolveMatch[1],
               slug: resolveMatch[2],
               version: '1.0.0',

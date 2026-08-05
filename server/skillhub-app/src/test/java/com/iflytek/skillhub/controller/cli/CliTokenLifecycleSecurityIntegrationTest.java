@@ -107,7 +107,7 @@ class CliTokenLifecycleSecurityIntegrationTest {
                 .willReturn(new CliSkillAppService.CliSearchResult(List.of(), 0, 20));
         given(cliSkillAppService.resolve(anyString(), anyString(), any(), any(), any()))
                 .willReturn(new CliResolveResponse(
-                        "global", "demo", "1.0.0", 1L, "sha256:empty",
+                        1L, "global", "demo", "1.0.0", 1L, "sha256:empty",
                         "/api/v1/skills/global/demo/versions/1.0.0/download"));
         given(cliSkillAppService.downloadLatest(anyString(), anyString(), any()))
                 .willAnswer(ignored -> downloadResponse());

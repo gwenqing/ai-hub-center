@@ -26,6 +26,9 @@ import java.util.List;
 @RequestMapping("/api/v1/tokens")
 public class TokenController extends BaseApiController {
 
+    private static final String DEFAULT_CLI_SCOPES =
+            "[\"skill:read\",\"skill:publish\",\"skill:install\"]";
+
     private final ApiTokenService apiTokenService;
     private final ObjectMapper objectMapper;
 
@@ -41,12 +44,12 @@ public class TokenController extends BaseApiController {
             @Valid @RequestBody TokenCreateRequest request) {
         String scopeJson;
         if (request.scopes() == null || request.scopes().isEmpty()) {
-            scopeJson = "[\"skill:read\",\"skill:publish\"]";
+            scopeJson = DEFAULT_CLI_SCOPES;
         } else {
             try {
                 scopeJson = objectMapper.writeValueAsString(request.scopes());
             } catch (JsonProcessingException e) {
-                scopeJson = "[\"skill:read\",\"skill:publish\"]";
+                scopeJson = DEFAULT_CLI_SCOPES;
             }
         }
 

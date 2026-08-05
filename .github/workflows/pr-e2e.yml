@@ -13,7 +13,8 @@ on:
       - 'scripts/**'
       - 'docker-compose.yml'
       - 'docker-compose.staging.yml'
-      - 'Makefile'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
       - '.github/workflows/pr-e2e.yml'
   workflow_dispatch:
 
@@ -42,15 +43,13 @@ jobs:
 
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: 9
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: pnpm
-          cache-dependency-path: web/pnpm-lock.yaml
+          cache-dependency-path: pnpm-lock.yaml
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -62,14 +61,31 @@ jobs:
       - name: Ensure Maven wrapper is executable
         run: chmod +x server/mvnw
 
-      - name: Start full dev stack
-        run: make dev-all
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Start middleware
+        run: pnpm mw:up
+
+      - name: Start backend
+        run: bash scripts/dev-process.sh start --pid-file .tmp/ci-server.pid --log-file .tmp/ci-server.log --cwd . -- pnpm dev:server
+
+      - name: Wait for backend
+        run: |
+          for attempt in $(seq 1 90); do
+            if curl --fail --silent http://127.0.0.1:8080/actuator/health >/dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          cat .tmp/ci-server.log
+          exit 1
 
       - name: Install Playwright browsers
         run: cd web && pnpm exec playwright install --with-deps chromium
 
       - name: Run frontend E2E tests
-        run: make test-e2e-frontend
+        run: pnpm test:e2e
 
       - name: Upload Playwright HTML report
         if: ${{ !cancelled() }}
@@ -89,6 +105,10 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
-      - name: Stop full dev stack
+      - name: Stop backend
         if: ${{ always() }}
-        run: make dev-all-down
+        run: bash scripts/dev-process.sh stop --pid-file .tmp/ci-server.pid
+
+      - name: Stop middleware
+        if: ${{ always() }}
+        run: pnpm mw:down

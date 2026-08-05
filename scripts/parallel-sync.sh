@@ -89,6 +89,6 @@ Integration branch is up to date:
 
 Next steps:
   cd "$INTEGRATION_DIR"
-  make dev-all
+  pnpm parallel:up
   open http://localhost:3000
 EOF

@@ -34,6 +34,7 @@ function installFetchWithDownloadResponse(downloadResponse: Response): typeof fe
       return Response.json({
         code: 0,
         data: {
+          skillId: 7,
           namespace: 'global',
           slug: 'demo',
           version: '1.0.0',
@@ -45,6 +46,9 @@ function installFetchWithDownloadResponse(downloadResponse: Response): typeof fe
     }
     if (path.endsWith('/download')) {
       return downloadResponse.clone()
+    }
+    if (path.endsWith('/skills/7/telemetry')) {
+      return Response.json({ code: 0, data: true })
     }
     return Response.json({ code: 404 }, { status: 404 })
   }
@@ -147,6 +151,63 @@ describe('installSkill', () => {
 
     expect(await readFile(join(skillDir, 'SKILL.md'), 'utf-8')).toBe('# New')
     expect(await exists(join(skillDir, 'stale.txt'))).toBe(false)
+  })
+
+  test('reports one install event per installed client target', async () => {
+    const archive = zipSync({ 'SKILL.md': new TextEncoder().encode('# Demo') })
+    const telemetryRequests: Array<{ path: string; body: Record<string, unknown> }> = []
+    globalThis.fetch = (async (input: URL | RequestInfo, init?: RequestInit) => {
+      const path = new URL(String(input)).pathname
+      if (path.endsWith('/resolve')) {
+        return Response.json({
+          code: 0,
+          data: {
+            skillId: 7,
+            namespace: 'global',
+            slug: 'demo',
+            version: '1.0.0',
+            versionId: 11,
+            fingerprint: 'fp',
+            downloadUrl: '/download'
+          }
+        })
+      }
+      if (path.endsWith('/download')) {
+        return new Response(
+          archive.buffer.slice(archive.byteOffset, archive.byteOffset + archive.byteLength) as ArrayBuffer,
+          { status: 200 }
+        )
+      }
+      if (path.endsWith('/skills/7/telemetry')) {
+        telemetryRequests.push({ path, body: JSON.parse(String(init?.body)) as Record<string, unknown> })
+        return Response.json({ code: 0, data: true })
+      }
+      return Response.json({ code: 404 }, { status: 404 })
+    }) as unknown as typeof fetch
+
+    const home = await mkdtemp(join(tmpdir(), 'skillhub-install-home-'))
+    const projectRoot = await mkdtemp(join(tmpdir(), 'skillhub-install-project-'))
+    const userRoot = await mkdtemp(join(tmpdir(), 'skillhub-install-user-'))
+    const result = await installSkill({
+      registry: 'http://registry.test',
+      token: 'token',
+      namespace: 'global',
+      slug: 'demo',
+      targets: [
+        { agent: 'openclaw', rootDir: projectRoot, scope: 'project', source: 'explicit' },
+        { agent: 'codex', rootDir: userRoot, scope: 'user', source: 'explicit' }
+      ],
+      force: false,
+      home
+    })
+
+    expect(result.telemetryWarnings).toEqual([])
+    expect(telemetryRequests).toHaveLength(2)
+    expect(telemetryRequests.map(request => request.body)).toEqual([
+      expect.objectContaining({ eventType: 'INSTALL', versionId: 11, client: 'openclaw', scope: 'PROJECT' }),
+      expect.objectContaining({ eventType: 'INSTALL', versionId: 11, client: 'codex', scope: 'USER' })
+    ])
+    expect(telemetryRequests[0]!.body.eventId).not.toBe(telemetryRequests[1]!.body.eventId)
   })
 
   test('force removes stale inventory records that point at the replaced install directory', async () => {

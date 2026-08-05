@@ -4,7 +4,8 @@ on:
   pull_request:
     paths:
       - 'cli/**'
-      - 'Makefile'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
       - '.github/workflows/pr-cli.yml'
 
 permissions:

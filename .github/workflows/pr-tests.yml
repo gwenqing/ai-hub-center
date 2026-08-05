@@ -30,21 +30,22 @@ jobs:
 
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
-        with:
-          version: 9
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: pnpm
-          cache-dependency-path: web/pnpm-lock.yaml
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
 
       - name: Build frontend
-        run: make build-frontend
+        run: pnpm build:web
 
       - name: Run frontend unit tests
-        run: make test-frontend
+        run: pnpm test:web
 
   server-tests:
     name: Server Unit Tests
@@ -64,14 +65,22 @@ jobs:
           java-version: 21
           cache: maven
 
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
       - name: Ensure Maven wrapper is executable
         run: chmod +x server/mvnw
 
       - name: Validate built-in Skill packages
-        run: make test-builtin-skills
+        run: pnpm test:builtins
 
       - name: Run backend unit tests
-        run: make test-backend
+        run: pnpm test:server
 
   docs-build:
     name: Docs Build

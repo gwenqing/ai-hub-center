@@ -287,6 +287,7 @@ export async function startFakeRegistry(options: FakeRegistryOptions = {}) {
         return Response.json({
           code: 0,
           data: {
+            skillId: skill.versionId ?? 1,
             namespace,
             slug,
             version,
@@ -295,6 +296,12 @@ export async function startFakeRegistry(options: FakeRegistryOptions = {}) {
             downloadUrl: buildDownloadUrl(baseUrl, namespace, slug, version)
           }
         })
+      }
+
+      // Install receipt: POST /api/cli/v1/skills/:skillId/telemetry
+      const telemetryMatch = path.match(/^\/api\/cli\/v1\/skills\/(\d+)\/telemetry$/)
+      if (telemetryMatch && req.method === 'POST') {
+        return Response.json({ code: 0, data: true })
       }
 
       // Download (latest): GET /api/cli/v1/skills/:namespace/:slug/download

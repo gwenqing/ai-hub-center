@@ -91,7 +91,7 @@ contain `--`.
 When backend API contracts change:
 
 ```bash
-make generate-api
+pnpm generate-api
 ```
 
 This runs `openapi-typescript http://localhost:8080/v3/api-docs -o src/api/generated/schema.d.ts`.

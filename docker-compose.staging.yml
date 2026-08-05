@@ -3,8 +3,8 @@
 # - Frontend: locally built static files mounted into Nginx
 # - Dependencies: reuses docker-compose.yml (postgres, redis, minio)
 #
-# Usage: make staging
-# Do NOT use directly — use the make target which handles build + deps + cleanup.
+# Usage: pnpm staging
+# Do NOT use directly — use the root pnpm script which handles build and dependencies.
 # NOTE: postgres, redis, minio services are defined in docker-compose.yml.
 # When invoked via "docker compose -f docker-compose.yml -f docker-compose.staging.yml",
 # Docker Compose merges both files so these services are available by hostname.

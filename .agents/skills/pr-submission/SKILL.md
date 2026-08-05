@@ -68,10 +68,10 @@ refactor(storage): simplify LocalFile path normalization
 
 ## Pre-PR Checklist
 
-- [ ] Backend tests pass: `make test-backend-app`
-- [ ] Frontend typecheck passes: `make typecheck-web`
-- [ ] If API changed: `make generate-api` was run and `web/src/api/generated/schema.d.ts` is committed
-- [ ] Smoke test passes: `make staging`
+- [ ] Backend tests pass: `pnpm test:server`
+- [ ] Frontend typecheck passes: `pnpm typecheck`
+- [ ] If API changed: `pnpm generate-api` was run and `web/src/api/generated/schema.d.ts` is committed
+- [ ] Smoke test passes: `pnpm staging`
 - [ ] Follow existing module boundaries and dependency direction
 - [ ] Add/update tests for new behavior
 - [ ] Update design docs when APIs, auth flows, deployment, or operator workflows change

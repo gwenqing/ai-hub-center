@@ -67,7 +67,7 @@ Current features:
 When backend OpenAPI contracts change:
 
 ```bash
-make generate-api
+pnpm generate-api
 ```
 
 This runs `openapi-typescript http://localhost:8080/v3/api-docs -o src/api/generated/schema.d.ts`.
@@ -95,13 +95,13 @@ To verify the generated file is not stale:
 ### Build & Development
 
 ```bash
-make dev-web                # Start Vite dev server (HMR enabled)
-make build-frontend         # Production build
-make typecheck-web          # TypeScript type check (tsc --noEmit)
-make lint-web               # ESLint check
-make test-frontend          # Vitest unit tests
-make test-e2e-frontend      # Playwright E2E tests
-make test-e2e-smoke-frontend # Playwright smoke tests
+pnpm dev:web                # Start Vite dev server (HMR enabled)
+pnpm build:web         # Production build
+pnpm typecheck          # TypeScript type check (tsc --noEmit)
+pnpm lint               # ESLint check
+pnpm test:web          # Vitest unit tests
+pnpm test:e2e      # Playwright E2E tests
+pnpm test:e2e:smoke # Playwright smoke tests
 ```
 
 Vite HMR is enabled by default — save a file and the browser updates instantly.

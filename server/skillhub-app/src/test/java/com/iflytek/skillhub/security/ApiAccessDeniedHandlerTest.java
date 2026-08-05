@@ -39,6 +39,7 @@ class ApiAccessDeniedHandlerTest {
         ResourceBundleMessageSource messageSource = new ResourceBundleMessageSource();
         messageSource.setBasename("messages");
         messageSource.setDefaultEncoding("UTF-8");
+        messageSource.setFallbackToSystemLocale(false);
         ApiResponseFactory responseFactory = new ApiResponseFactory(
                 messageSource,
                 Clock.fixed(Instant.parse("2026-07-28T00:00:00Z"), ZoneOffset.UTC)
@@ -62,6 +63,7 @@ class ApiAccessDeniedHandlerTest {
     @Test
     void shouldExposeLocalizedApiTokenScopeReasonAndRequestId() throws Exception {
         MockHttpServletRequest request = new MockHttpServletRequest("POST", "/api/v1/publish");
+        request.addPreferredLocale(Locale.ENGLISH);
         MockHttpServletResponse response = new MockHttpServletResponse();
         ApiTokenScopeService scopeService =
                 new ApiTokenScopeService(objectMapper, new RouteSecurityPolicyRegistry());
@@ -126,6 +128,7 @@ class ApiAccessDeniedHandlerTest {
     @Test
     void shouldHideGenericAccessDeniedExceptionMessage() throws Exception {
         MockHttpServletRequest request = new MockHttpServletRequest("POST", "/api/v1/admin");
+        request.addPreferredLocale(Locale.ENGLISH);
         MockHttpServletResponse response = new MockHttpServletResponse();
 
         handler.handle(request, response, new AccessDeniedException("internal authorization detail"));

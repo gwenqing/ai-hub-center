@@ -5213,6 +5213,8 @@ export interface components {
             requestId?: string;
         };
         CliResolveResponse: {
+            /** Format: int64 */
+            skillId?: number;
             namespace?: string;
             slug?: string;
             version?: string;

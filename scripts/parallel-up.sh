@@ -9,7 +9,7 @@ usage() {
   cat <<'EOF'
 Usage: parallel-up.sh [task-slug] [source-branch...]
 
-Syncs Claude and Codex into the integration worktree, then starts `make dev-all`.
+Syncs Claude and Codex into the integration worktree, then starts the pnpm dev stack.
 
 Arguments:
   task-slug      Optional task identifier. When omitted, infer it from the
@@ -44,7 +44,20 @@ fi
 
 PARALLEL_WORKTREE_ROOT="$(worktree_root "$REPO_ROOT")" "$REPO_ROOT/scripts/parallel-sync.sh" "$TASK_SLUG" "$@"
 info "Starting integration stack in $INTEGRATION_DIR"
-make -C "$INTEGRATION_DIR" dev-all
+(
+  cd "$INTEGRATION_DIR"
+  pnpm mw:up
+  bash scripts/dev-process.sh start \
+    --pid-file .tmp/parallel-server.pid \
+    --log-file .tmp/parallel-server.log \
+    --cwd . \
+    -- pnpm dev:server
+  bash scripts/dev-process.sh start \
+    --pid-file .tmp/parallel-web.pid \
+    --log-file .tmp/parallel-web.log \
+    --cwd . \
+    -- pnpm dev:web
+)
 
 cat <<EOF
 
@@ -57,5 +70,5 @@ Next steps:
   1. Open http://localhost:3000
   2. Verify the merged behavior
   3. Stop when done:
-       make -C "$INTEGRATION_DIR" parallel-down
+       cd "$INTEGRATION_DIR" && pnpm parallel:down
 EOF

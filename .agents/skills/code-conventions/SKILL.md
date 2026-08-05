@@ -117,7 +117,7 @@ Place code at the lowest appropriate layer. Do not put page-level logic in share
 - JUnit 5 + Mockito + AssertJ
 - Use Spring Boot test slices where possible (`@WebMvcTest`, `@DataJpaTest`)
 - Test behaviors, not implementations
-- Use `make test-backend-app` (includes `-am` for dependent modules)
+- Use `pnpm test:server` (includes `-am` for dependent modules)
 - Never run `./mvnw -pl skillhub-app clean test` directly — stale Maven cache causes misleading errors
 
 ### Frontend
@@ -128,7 +128,7 @@ Place code at the lowest appropriate layer. Do not put page-level logic in share
 
 ## Common Pitfalls
 
-- **Maven multi-module**: Always use `-am` flag or Makefile targets to include dependent modules
+- **Maven multi-module**: Always use `-am` flag or root pnpm scripts to include dependent modules
 - **OpenAPI types**: Must regenerate and commit after API contract changes
 - **String identity**: Never use numeric types for user identifiers
 - **Controller business logic**: Move to domain service or app service

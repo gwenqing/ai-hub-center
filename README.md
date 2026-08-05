@@ -1,11 +1,29 @@
-# AI 资源中心
+# 汇川智汇 AI 能力中心
 
-> 企业级 Skill / MCP / Plugin 统一能力市场  
+> 面向员工工作需求的 AI 能力发现、治理、匹配、分发与共创中心
 > 基于[科大讯飞 SkillHub](https://github.com/iflytek/skillhub) 二次开发，Apache-2.0 许可证
 
-**AI 资源中心**是公司内部的能力枢纽：Skill、MCP、Plugin 在这里汇聚，Codex、Claude Code、Cursor、OpenClaw 等 Agent 与 IDE 从这里取用。
+当前代码是一套可用的 **Skill Registry 底座**，正在渐进演进为“汇川智汇 AI 能力中心”。现阶段已经具备 Skill 发布、审核、版本、安全扫描、搜索、门户与 CLI 安装；MCP、Agent、Workflow、Solution 的统一目录，自然语言需求匹配、需求共创和 inoai 同步尚未实现。
 
-面向 Codex、Claude Code、Cursor、OpenClaw 等 Agent 和 IDE，提供 AI 资源的发现、安装、审核、版本管理和使用统计服务。平台分三期建设：第一期 Skill 市场、第二期 MCP 市场、第三期 Plugin 市场。
+产品边界以 [`docs/design/汇川智汇技术可行性评估与实施架构.md`](docs/design/汇川智汇技术可行性评估与实施架构.md) 为准：平台负责能力汇聚、治理、发现、匹配、分发与共创，**不负责 MCP、Agent 或 Workflow 的统一运行**。能力实际运行在 inoai、IDE、Agent 或其他外部平台。
+
+## 当前完成度
+
+| 能力 | 实际状态 |
+|---|---|
+| Skill 上传、版本、审核、下载 | 基本完成 |
+| React 门户、Spring Boot 后端 | 基本完整 |
+| 飞书登录、部门信息读取 | 已实现 |
+| Cisco AI Skill Scanner | 已接入 |
+| CLI 安装 Skill、多客户端目录 | 已实现 |
+| CLI 安装事件上报 | 已接入；需要认证 token，失败不回滚本地安装 |
+| 四级可见性 | 有字段与部分 Namespace 过滤，ACL 尚未闭环 |
+| 资源 ACL | 仅有数据库结构，尚未进入统一鉴权链路 |
+| 外部平台同步 | 仅有表和实体，尚无可用 Adapter |
+| MCP / Plugin 市场、Skill 自动安装 MCP | 未实现 |
+| inoai 同步、自然语言匹配、需求共创、Solution | 未实现 |
+
+目标产品业务完成度约为 **30%**。已有底座继续复用，不做整体重写。
 
 ## 目录
 
@@ -16,49 +34,46 @@
 - [数据库迁移](#数据库迁移)
 - [企业扩展](#企业扩展)
 - [CLI 使用](#cli-使用)
-- [三期路线图](#三期路线图)
+- [演进路线](#演进路线)
 - [上游同步](#上游同步)
 
 ---
 
 ## 总体架构
 
-### 第一期（当前）：Skill 市场
+### 当前可运行底座
 
 ```mermaid
 flowchart TD
-    USER["用户 / Agent / IDE"]
+    USER["员工 / 开发者 / Agent / IDE"]
     WEB["Skill 门户\nReact + Vite\n:3000"]
     CLI["企业 SkillHub CLI\nNode / TypeScript"]
     API["Skill 平台后端\nSpring Boot\n:8080"]
     DB["PostgreSQL\n:5432"]
     STORE["文件存储\n本地 / S3"]
     SCAN["安全 Scanner\n:8000"]
-    EXT["外部 Skill 平台"]
-    RAM["公司 SSO / RAM"]
+    EXT["外部能力平台（待接 Adapter）"]
+    HR["飞书 / HR 部门目录"]
 
     USER --> WEB & CLI
     WEB & CLI --> API
     API --> DB & STORE & SCAN
-    EXT -->|适配器同步| API
-    RAM -->|组织关系同步| API
+    EXT -.->|规划中的 Adapter 同步| API
+    HR -->|登录与部门信息| API
 ```
 
-### 第二期（规划）：MCP 市场
-
-AI 资源中心增加 MCP 类型，引入 ToolHive 作为 MCP 安装与运行引擎：
+### 目标能力中心
 
 ```mermaid
-flowchart LR
-    HUB["AI 资源中心"] --> CLI["企业 CLI"]
-    CLI --> SKILL["Skill 安装"]
-    CLI --> ENGINE["ToolHive 引擎"]
-    ENGINE --> MCP["MCP 安装与运行"]
+flowchart TD
+    NEED["员工自然语言需求"] --> MATCH["需求理解 / 混合检索 / 约束过滤"]
+    MATCH --> CATALOG["Capability 统一目录"]
+    CATALOG --> TYPES["Skill / MCP / Agent / Workflow / Solution"]
+    TYPES --> TARGETS["inoai / IDE / Agent / 外部平台"]
+    MATCH -->|无合适能力| DEMAND["需求共创"]
 ```
 
-### 第三期（规划）：Plugin 市场
-
-AI 资源中心增加 Plugin 类型，复用 ToolHive Plugin Adapter，Claude Code / Codex Plugin 优先支持。
+能力中心保存目录、治理、权限、配置要求与使用入口，不内置统一运行引擎。CLI 后续可以挂载客户端所需的本地 MCP，但这属于分发适配，不代表平台托管 MCP 运行。
 
 ---
 
@@ -68,7 +83,7 @@ AI 资源中心增加 Plugin 类型，复用 ToolHive Plugin Adapter，Claude Co
 
 | 工具 | 最低版本 | 说明 |
 |---|---|---|
-| Java | 17+ | 推荐 21 LTS |
+| Java | 21+ | 后端构建与运行 |
 | Node.js | 20+ | 后端构建脚本 + 前端开发 |
 | pnpm | 10+ | 工作区包管理 |
 | Docker | 20+ | PostgreSQL + Redis 中间件 |
@@ -185,7 +200,7 @@ pnpm build:web    # 仅前端
 pnpm build:cli    # CLI（需要 bun）
 
 # 测试
-pnpm test         # 后端 + 前端测试
+pnpm test         # 后端 + 前端 + CLI 测试（CLI 需要 Bun）
 pnpm test:server  # 仅后端（mvnw test）
 pnpm test:web     # 仅前端（vitest）
 pnpm test:cli     # CLI（需要 bun）
@@ -219,7 +234,7 @@ pnpm dev
 | Profile | 用途 |
 |---|---|
 | `local` | 本地开发默认，启用 mock 鉴权、本地文件存储 |
-| `enterprise` | 企业扩展功能（四级权限、外部平台同步） |
+| `enterprise` | 企业扩展字段与脚手架（权限、外部平台、统计） |
 | `local,enterprise` | 本地开发 + 企业扩展（推荐开发时使用） |
 
 ---
@@ -267,15 +282,15 @@ pnpm db:migrate
 | `DEPARTMENT` | 指定部门成员可见（含子部门） |
 | `PUBLIC` | 公司内所有人可见 |
 
-鉴权由 `EnterpriseVisibilityResolver` 处理，叠加在原有 `VisibilityChecker` 之上，不改动上游代码。
+当前 `visibility_scope` 已落库，但主要读取链路仍复用 `VisibilityChecker` 和 Namespace 成员关系。PROJECT / DEPARTMENT 的完整层级继承、ACL 合并与过期判断尚未闭环，因此这些字段不能视为已经完成的资源级权限能力。
 
 ### 外部平台接入
 
-实现 `ExternalPlatformAdapter` 接口并注册为 Spring Bean，支持三种同步模式：`INDEX_ONLY`（只读索引）、`MIRROR`（本地镜像）、`PUSH`（向外推送）。
+数据库已预留 `external_platform`、`external_skill_mapping` 和 `platform_sync_job`，同步模式包含 `INDEX_ONLY`、`MIRROR`、`PUSH`。当前尚无可用 Adapter、调度、增量游标、重试/死信和管理 API。
 
 ### 资源 ACL
 
-`resource_acl` 表对资源（Skill / MCP / Plugin）进行主体级授权，支持按用户、项目、部门授予 VIEW / INSTALL / MAINTAIN / REVIEW 权限。
+`resource_acl` 表预留了 USER / NAMESPACE 主体及 VIEW / INSTALL / MAINTAIN / REVIEW 权限，但目前尚未进入详情、搜索、下载、维护和审核的统一鉴权链路。
 
 ---
 
@@ -290,48 +305,32 @@ npx @company/skillhub install team/code-review
 
 # 常用命令
 skillhub search <关键词>                          # 搜索 Skill
-skillhub info <namespace/skill>                  # 查看详情
 skillhub install <namespace/skill> [选项]        # 安装
-skillhub upgrade <namespace/skill>               # 升级
-skillhub uninstall <namespace/skill>             # 卸载
+skillhub list                                    # 查看本地安装
+skillhub remove <namespace/skill>                # 移除本地安装
+skillhub publish <path>                          # 发布 Skill
 skillhub doctor                                  # 检查客户端环境
 
 # 指定客户端和作用域
-skillhub install team/code-review --client codex --scope project
+skillhub install team/code-review --agent codex --scope project
 ```
 
 支持的 Agent / IDE：Claude Code、Codex、Cursor、OpenClaw（其他见 `cli/src/agents/profiles/`）
 
+OpenClaw 的项目级安装目标是当前 Workspace 的 `skills/`；通常先进入 `~/.openclaw/workspace` 再执行 `--agent openclaw --scope project`。用户级安装目标是共享 managed 路径 `~/.openclaw/skills`。
+
 ---
 
-## 三期路线图
+## 演进路线
 
-### 第一期：Skill 市场（当前）
+1. 统一能力中心的产品边界、术语与 Capability 模型；
+2. 保持 pnpm、CI、AGENTS.md 和贡献文档的命令一致；
+3. 完成 PERSONAL / PROJECT / DEPARTMENT / PUBLIC 与资源 ACL 的真实鉴权闭环；
+4. 实现首个 inoai / 公司内部能力平台 Adapter，包含游标、幂等、重试和审计；
+5. 建设自然语言需求匹配、无结果转需求单、共创与 Solution；
+6. 最后设计 Skill → MCP 依赖协议、CredentialRef 和各客户端挂载适配。
 
-- [x] Skill 门户（搜索、分类、详情、版本、评分、排行榜）
-- [x] 四级权限（PERSONAL / PROJECT / DEPARTMENT / PUBLIC）
-- [x] 资源级 ACL
-- [x] 上传、审核、版本管理、安全扫描
-- [x] ZIP 下载与 CLI 安装
-- [x] Claude Code / Codex / Cursor / OpenClaw 适配
-- [x] 安装事件统计与排行榜
-- [ ] 外部平台适配器实现（接入公司内部 Skill 平台）
-- [ ] 公司 SSO / RAM 对接
-- [ ] 管理后台（平台注册、审核界面）
-
-### 第二期：MCP 市场
-
-- [ ] MCP 类型扩展（远程 HTTP / npm / Python / 容器）
-- [ ] Skill → MCP 依赖声明（`requires.mcpServers`）
-- [ ] ToolHive 引擎集成（MCP 安装与运行）
-- [ ] MCP 调用量、成功率、耗时统计
-
-### 第三期：Plugin 市场
-
-- [ ] Plugin Manifest 与组件清单
-- [ ] Claude Code / Codex Plugin 安装
-- [ ] Hook 安全审核（默认禁用，审核通过后启用）
-- [ ] Plugin 激活与运行统计
+MCP、Agent、Workflow、Plugin 是能力目录中的不同形态，不再按“Skill → MCP → Plugin 三期市场”建设，也不引入平台级统一运行职责。
 
 ---
 
@@ -358,7 +357,7 @@ git merge upstream-sync-<日期> --no-commit
 
 - **新表**：以 `V44+` 迁移文件独立添加，不改写 `V1–V43`。
 - **新字段**：向 `Skill` 等上游实体追加字段，不修改原有字段名和类型。
-- **新逻辑**：`EnterpriseVisibilityResolver` 叠加在 `VisibilityChecker` 之上，不替换它。
+- **新逻辑**：新能力优先通过独立领域服务和 Adapter 扩展，避免继续扩大 `Skill` 单体模型。
 - **新模块**：`skillhub-domain/.../enterprise/` 包与上游包平行，不侵入上游包。
 
 ---

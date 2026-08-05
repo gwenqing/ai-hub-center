@@ -35,4 +35,12 @@ describe('agent profiles', () => {
     const profile = profileMap.get('cursor')!
     expect(profile.projectRoots('/repo')).toEqual(['/repo/.cursor/skills'])
   })
+
+  test('openclaw separates workspace and shared managed roots', () => {
+    const profile = profileMap.get('openclaw')!
+    expect(profile.projectRoots('/home/user/.openclaw/workspace')).toEqual([
+      '/home/user/.openclaw/workspace/skills'
+    ])
+    expect(profile.userRoots('/home/user')).toEqual(['/home/user/.openclaw/skills'])
+  })
 })

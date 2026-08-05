@@ -27,14 +27,14 @@ Tests live alongside source in each module's `src/test/java/`:
 
 **Build commands:**
 ```bash
-make test-backend-app   # skillhub-app + dependencies (includes -am)
-make test-backend       # all backend modules
+pnpm test:server   # skillhub-app + dependencies (includes -am)
+pnpm test:server       # all backend modules
 ```
 
 **Never** run `./mvnw -pl skillhub-app clean test` directly under `server/`.
 `skillhub-app` depends on sibling modules, and a standalone clean build can fall back to stale
 artifacts from the local Maven repository, surfacing misleading `cannot find symbol` and
-signature-mismatch errors. Use `-am`, or the Makefile targets above.
+signature-mismatch errors. Use `-am`, or the root pnpm scripts above.
 
 **Test naming conventions:**
 - Controller tests: `{ControllerName}Test.java` (e.g., `SkillControllerTest.java`)
@@ -47,9 +47,9 @@ signature-mismatch errors. Use `-am`, or the Makefile targets above.
 **Tools**: Vitest (unit), Playwright (E2E)
 
 ```bash
-make test-frontend            # Vitest unit tests (pnpm run test)
-make test-e2e-frontend        # Playwright E2E tests
-make test-e2e-smoke-frontend  # Playwright smoke tests (subset)
+pnpm test:web            # Vitest unit tests (pnpm run test)
+pnpm test:e2e        # Playwright E2E tests
+pnpm test:e2e:smoke  # Playwright smoke tests (subset)
 ```
 
 E2E tests live in `web/e2e/`.
@@ -93,9 +93,9 @@ live in `.github/scripts/`.
 Before opening a PR, validate with staging:
 
 ```bash
-make staging          # Build backend Docker image + frontend static + smoke test
-make staging-down     # Tear down
-SERVICE=web make staging-logs  # View Nginx logs
+pnpm staging          # Build backend image + frontend static and start staging
+pnpm staging:down     # Tear down
+SERVICE=web pnpm staging:logs  # View Nginx logs
 ```
 
 Staging validates the containerized deployment path:
@@ -109,9 +109,10 @@ If staging passes, the environment stays running at:
 
 ### Pre-PR Testing Checklist
 
-- [ ] `make test-backend-app` passes
-- [ ] `make typecheck-web` passes
-- [ ] `make lint-web` passes (if frontend changed)
-- [ ] `make staging` passes (full regression)
-- [ ] If API changed: `make generate-api` run and generated file committed
+- [ ] `pnpm test:server` passes
+- [ ] `pnpm typecheck` passes
+- [ ] `pnpm lint` passes (if frontend changed)
+- [ ] `pnpm staging` starts successfully
+- [ ] Relevant smoke scripts pass
+- [ ] If API changed: `pnpm generate-api` run and generated file committed
 - [ ] New behavior has corresponding tests
