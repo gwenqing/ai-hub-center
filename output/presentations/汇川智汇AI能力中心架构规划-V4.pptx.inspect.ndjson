@@ -1,0 +1,199 @@
+{"kind":"deck","id":"pr/1gv1uz","name":"Deck"}
+{"kind":"layout","layoutId":"/ppt/slideMasters/slideMaster1.xml","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout1.xml","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/y90nupkv","slide":1,"title":"汇川智汇","textShapes":6}
+{"kind":"shape","id":"sh/utg3698n","slide":1,"bbox":[0,0,16,720]}
+{"kind":"textbox","id":"sh/547294r6","slide":1,"text":"汇川智汇","textPreview":"汇川智汇","textChars":4,"textLines":1,"bbox":[76,126,680,90]}
+{"kind":"textbox","id":"sh/k3yl0zql","slide":1,"text":"INOVANCE AI Hub","textPreview":"INOVANCE AI Hub","textChars":15,"textLines":1,"bbox":[80,220,560,38]}
+{"kind":"textbox","id":"sh/7qp4be9c","slide":1,"text":"AI 能力中心架构规划","textPreview":"AI 能力中心架构规划","textChars":11,"textLines":1,"bbox":[80,314,560,58]}
+{"kind":"textbox","id":"sh/65g3298r","slide":1,"text":"产品构思、产品架构、技术架构与部署架构","textPreview":"产品构思、产品架构、技术架构与部署架构","textChars":19,"textLines":1,"bbox":[80,390,650,44]}
+{"kind":"shape","id":"sh/ts7md4r2","slide":1,"bbox":[80,470,1080,0]}
+{"kind":"textbox","id":"sh/sryl4zqx","slide":1,"text":"汇报日期  2026.08.05","textPreview":"汇报日期  2026.08.05","textChars":16,"textLines":1,"bbox":[80,500,340,30]}
+{"kind":"textbox","id":"sh/fu94fe98","slide":1,"text":"让每一个需求，找到可信、可用的 AI 能力","textPreview":"让每一个需求，找到可信、可用的 AI 能力","textChars":21,"textLines":1,"bbox":[720,540,470,56]}
+{"kind":"notes","id":"nt/y90nupkv","slide":1,"text":"本次先讲清产品构思和产品内容，再展开技术、治理与部署架构。 \n\n[Sources]\n- docs/design/汇川智汇技术可行性评估与实施架构.md\n[/Sources]"}
+{"kind":"slide","id":"sl/hwbqtkby","slide":2,"title":"产品定位：企业 AI 能力的目录、匹配、治理与共创网络","textShapes":14}
+{"kind":"textbox","id":"sh/fadgzu58","slide":2,"name":"title-4","text":"产品定位：企业 AI 能力的目录、匹配、治理与共创网络","textPreview":"产品定位：企业 AI 能力的目录、匹配、治理与共创网络","textChars":27,"textLines":1,"bbox":[64,42,1110,54]}
+{"kind":"shape","id":"sh/9072xkry","slide":2,"bbox":[64,106,64,4]}
+{"kind":"textbox","id":"sh/ozy1ofad","slide":2,"text":"汇川智汇  ·  INOVANCE AI Hub","textPreview":"汇川智汇  ·  INOVANCE AI Hub","textChars":24,"textLines":1,"bbox":[64,680,360,18]}
+{"kind":"textbox","id":"sh/b29kza94","slide":2,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[1170,680,42,18]}
+{"kind":"shape","id":"sh/a10jqpsj","slide":2,"name":"hub-center","bbox":[510,245,260,150]}
+{"kind":"textbox","id":"sh/x4r21kru","slide":2,"text":"汇川智汇","textPreview":"汇川智汇","textChars":4,"textLines":1,"bbox":[540,273,200,46]}
+{"kind":"textbox","id":"sh/w3i1sfa9","slide":2,"text":"AI 能力中心","textPreview":"AI 能力中心","textChars":7,"textLines":1,"bbox":[540,327,200,30]}
+{"kind":"shape","id":"sh/r65knqtk","slide":2,"bbox":[90,170,260,116]}
+{"kind":"textbox","id":"sh/q5wjelsz","slide":2,"text":"能力目录","textPreview":"能力目录","textChars":4,"textLines":1,"bbox":[114,188,212,36]}
+{"kind":"textbox","id":"sh/ove9o7yd","slide":2,"text":"统一收录与描述","textPreview":"统一收录与描述","textChars":7,"textLines":1,"bbox":[114,232,212,28]}
+{"kind":"shape","id":"sh/9wnqhczy","slide":2,"bbox":[90,390,260,116]}
+{"kind":"textbox","id":"sh/mtwrmxg7","slide":2,"text":"需求匹配","textPreview":"需求匹配","textChars":4,"textLines":1,"bbox":[114,408,212,36]}
+{"kind":"textbox","id":"sh/nu58f2hs","slide":2,"text":"从工作目标找方案","textPreview":"从工作目标找方案","textChars":8,"textLines":1,"bbox":[114,452,212,28]}
+{"kind":"shape","id":"sh/wjy9sry9","slide":2,"bbox":[930,170,260,116]}
+{"kind":"textbox","id":"sh/xk7qlczu","slide":2,"text":"可信治理","textPreview":"可信治理","textChars":4,"textLines":1,"bbox":[954,188,212,36]}
+{"kind":"textbox","id":"sh/ahwrqhgj","slide":2,"text":"权限、版本、安全","textPreview":"权限、版本、安全","textChars":8,"textLines":1,"bbox":[954,232,212,28]}
+{"kind":"shape","id":"sh/bip8jmho","slide":2,"bbox":[930,390,260,116]}
+{"kind":"textbox","id":"sh/cnupgny5","slide":2,"text":"需求共创","textPreview":"需求共创","textChars":4,"textLines":1,"bbox":[954,408,212,36]}
+{"kind":"textbox","id":"sh/do3q9szq","slide":2,"text":"无结果转为新供给","textPreview":"无结果转为新供给","textChars":8,"textLines":1,"bbox":[954,452,212,28]}
+{"kind":"shape","id":"sh/9svih8zm","slide":2,"bbox":[350,228,160,92]}
+{"kind":"shape","id":"sh/8rmh83y1","slide":2,"bbox":[350,320,160,128]}
+{"kind":"shape","id":"sh/yxkfi9wz","slide":2,"bbox":[770,228,160,92]}
+{"kind":"shape","id":"sh/zytgbexk","slide":2,"bbox":[770,320,160,128]}
+{"kind":"shape","id":"sh/hcvy14ne","slide":2,"bbox":[300,545,680,54]}
+{"kind":"textbox","id":"sh/gbmxszmt","slide":2,"text":"不负责模型推理、Agent 执行、Workflow 调度和 MCP 运行","textPreview":"不负责模型推理、Agent 执行、Workflow 调度和 MCP 运行","textChars":36,"textLines":1,"bbox":[330,554,620,34]}
+{"kind":"notes","id":"nt/hwbqtkby","slide":2,"text":"这页要把边界讲死：我们建设的是连接与治理网络，不是新的运行底座。这样既避免重复建设，也能保持对 inoai 和其他平台的中立。\n\n[Sources]\n- /Users/admin/Documents/ai-hub-center/docs/design/汇川智汇技术可行性评估与实施架构.md\n[/Sources]"}
+{"kind":"slide","id":"sl/ofy9wn61","slide":3,"title":"产品架构围绕四个工作面展开","textShapes":16}
+{"kind":"textbox","id":"sh/sfix03y9","slide":3,"name":"title-7","text":"产品架构围绕四个工作面展开","textPreview":"产品架构围绕四个工作面展开","textChars":13,"textLines":1,"bbox":[64,42,1110,54]}
+{"kind":"shape","id":"sh/cza94vmx","slide":3,"bbox":[64,106,64,4]}
+{"kind":"textbox","id":"sh/d0jax03i","slide":3,"text":"汇川智汇  ·  INOVANCE AI Hub","textPreview":"汇川智汇  ·  INOVANCE AI Hub","textChars":24,"textLines":1,"bbox":[64,680,360,18]}
+{"kind":"textbox","id":"sh/298ryl4v","slide":3,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[1170,680,42,18]}
+{"kind":"shape","id":"sh/3ah8rqlg","slide":3,"bbox":[92,150,14,74]}
+{"kind":"shape","id":"sh/obq90bml","slide":3,"bbox":[106,150,1060,74]}
+{"kind":"textbox","id":"sh/pcjqtg36","slide":3,"text":"发现面","textPreview":"发现面","textChars":3,"textLines":1,"bbox":[142,164,190,42]}
+{"kind":"textbox","id":"sh/m5cra54z","slide":3,"text":"需求对话 · 能力广场 · 解决方案","textPreview":"需求对话 · 能力广场 · 解决方案","textChars":18,"textLines":1,"bbox":[360,164,730,42]}
+{"kind":"textbox","id":"sh/n6ls3alk","slide":3,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[1100,167,40,36]}
+{"kind":"shape","id":"sh/n2l4fq98","slide":3,"bbox":[92,255,14,74]}
+{"kind":"shape","id":"sh/m1c3mlsn","slide":3,"bbox":[106,255,1060,74]}
+{"kind":"textbox","id":"sh/943mhgre","slide":3,"text":"资产面","textPreview":"资产面","textChars":3,"textLines":1,"bbox":[142,269,190,42]}
+{"kind":"textbox","id":"sh/83ulovat","slide":3,"text":"能力目录 · 来源 · 版本 · 案例","textPreview":"能力目录 · 来源 · 版本 · 案例","textChars":19,"textLines":1,"bbox":[360,269,730,42]}
+{"kind":"textbox","id":"sh/v6l4jq94","slide":3,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[1100,272,40,36]}
+{"kind":"shape","id":"sh/a5c3ql8z","slide":3,"bbox":[92,360,14,74]}
+{"kind":"shape","id":"sh/x8nml0ra","slide":3,"bbox":[106,360,1060,74]}
+{"kind":"textbox","id":"sh/w7ulsvqp","slide":3,"text":"共创面","textPreview":"共创面","textChars":3,"textLines":1,"bbox":[142,374,190,42]}
+{"kind":"textbox","id":"sh/ja54na9g","slide":3,"text":"需求广场 · 专家响应 · 验收沉淀","textPreview":"需求广场 · 专家响应 · 验收沉淀","textChars":18,"textLines":1,"bbox":[360,374,730,42]}
+{"kind":"textbox","id":"sh/i9w3u58v","slide":3,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[1100,377,40,36]}
+{"kind":"shape","id":"sh/e10f2twf","slide":3,"bbox":[92,465,14,74]}
+{"kind":"shape","id":"sh/f29gbyx0","slide":3,"bbox":[106,465,1060,74]}
+{"kind":"textbox","id":"sh/03ix43e5","slide":3,"text":"治理面","textPreview":"治理面","textChars":3,"textLines":1,"bbox":[142,479,190,42]}
+{"kind":"textbox","id":"sh/14ryd8fq","slide":3,"text":"审核 · 权限 · 安全 · 运营洞察","textPreview":"审核 · 权限 · 安全 · 运营洞察","textChars":19,"textLines":1,"bbox":[360,479,730,42]}
+{"kind":"textbox","id":"sh/6d0fytg3","slide":3,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[1100,482,40,36]}
+{"kind":"textbox","id":"sh/re9g7yxo","slide":3,"text":"一个入口、四个工作面、同一套身份与治理规则","textPreview":"一个入口、四个工作面、同一套身份与治理规则","textChars":21,"textLines":1,"bbox":[270,578,740,34]}
+{"kind":"notes","id":"nt/ofy9wn61","slide":3,"text":"四个工作面不是四套系统，而是同一个能力网络的四种任务视角。普通员工主要进入发现面，贡献者进入资产和共创面，管理员进入治理面。\n\n[Sources]\n- /Users/admin/Documents/ai-hub-center/docs/design/汇川智汇技术可行性评估与实施架构.md\n[/Sources]"}
+{"kind":"slide","id":"sl/jyx0ra1s","slide":4,"title":"统一的是目录身份，不是强迫所有能力拥有同一种生命周期","textShapes":16}
+{"kind":"textbox","id":"sh/fu9sn2p0","slide":4,"name":"title-8","text":"统一的是目录身份，不是强迫所有能力拥有同一种生命周期","textPreview":"统一的是目录身份，不是强迫所有能力拥有同一种生命周期","textChars":26,"textLines":1,"bbox":[64,42,1110,54]}
+{"kind":"shape","id":"sh/1cj2d8b6","slide":4,"bbox":[64,106,64,4]}
+{"kind":"textbox","id":"sh/0ba143al","slide":4,"text":"汇川智汇  ·  INOVANCE AI Hub","textPreview":"汇川智汇  ·  INOVANCE AI Hub","textChars":24,"textLines":1,"bbox":[64,680,360,18]}
+{"kind":"textbox","id":"sh/rm1k7yt4","slide":4,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[1170,680,42,18]}
+{"kind":"shape","id":"sh/ql8jytsj","slide":4,"name":"capability","bbox":[84,174,330,360]}
+{"kind":"textbox","id":"sh/doj29oba","slide":4,"text":"Capability","textPreview":"Capability","textChars":10,"textLines":1,"bbox":[122,205,254,46]}
+{"kind":"textbox","id":"sh/sna103ap","slide":4,"text":"统一目录身份","textPreview":"统一目录身份","textChars":6,"textLines":1,"bbox":[122,257,254,30]}
+{"kind":"textbox","id":"sh/3ihk3et8","slide":4,"text":"名称 · 场景 · 负责人\n来源 · 权限 · 健康度\n版本 · 可信状态 · 使用动作","textPreview":"名称 · 场景 · 负责人 | 来源 · 权限 · 健康度 | 版本 · 可信状态 · 使用动作","textChars":44,"textLines":3,"bbox":[124,320,250,112]}
+{"kind":"textbox","id":"sh/ih8ju9sn","slide":4,"text":"只管理发现与治理共性","textPreview":"只管理发现与治理共性","textChars":10,"textLines":1,"bbox":[124,470,250,28]}
+{"kind":"shape","id":"sh/kbm987y5","slide":4,"bbox":[520,180,210,72]}
+{"kind":"textbox","id":"sh/5cva1cfq","slide":4,"text":"Skill","textPreview":"Skill","textChars":5,"textLines":1,"bbox":[538,198,174,34]}
+{"kind":"shape","id":"sh/i94r6xgz","slide":4,"bbox":[765,180,210,72]}
+{"kind":"textbox","id":"sh/jadsz2xk","slide":4,"text":"MCP","textPreview":"MCP","textChars":3,"textLines":1,"bbox":[783,198,174,34]}
+{"kind":"shape","id":"sh/w72947yt","slide":4,"bbox":[520,284,210,72]}
+{"kind":"textbox","id":"sh/x8vaxsfe","slide":4,"text":"Agent","textPreview":"Agent","textChars":5,"textLines":1,"bbox":[538,302,174,34]}
+{"kind":"shape","id":"sh/a5kr2xg3","slide":4,"bbox":[765,284,210,72]}
+{"kind":"textbox","id":"sh/v6tsv2xo","slide":4,"text":"Workflow","textPreview":"Workflow","textChars":8,"textLines":1,"bbox":[783,302,174,34]}
+{"kind":"shape","id":"sh/g36tgryd","slide":4,"bbox":[520,388,210,72]}
+{"kind":"textbox","id":"sh/h4fa9wfy","slide":4,"text":"Tool","textPreview":"Tool","textChars":4,"textLines":1,"bbox":[538,406,174,34]}
+{"kind":"shape","id":"sh/p0batw72","slide":4,"bbox":[765,388,210,72]}
+{"kind":"textbox","id":"sh/oz29krqh","slide":4,"text":"Plugin","textPreview":"Plugin","textChars":6,"textLines":1,"bbox":[783,406,174,34]}
+{"kind":"textbox","id":"sh/3ytsrmpw","slide":4,"text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[435,310,70,60]}
+{"kind":"shape","id":"sh/2xkrih8b","slide":4,"bbox":[520,512,455,72]}
+{"kind":"textbox","id":"sh/1wbapc7q","slide":4,"text":"Solution：经过验证的能力组合与业务路径","textPreview":"Solution：经过验证的能力组合与业务路径","textChars":23,"textLines":1,"bbox":[545,530,405,32]}
+{"kind":"textbox","id":"sh/gv29g7q5","slide":4,"text":"Solution 独立建模，不当作“大 Skill”","textPreview":"Solution 独立建模，不当作“大 Skill”","textChars":26,"textLines":1,"bbox":[985,525,190,46]}
+{"kind":"notes","id":"nt/jyx0ra1s","slide":4,"text":"技术上最关键的决策是建立 Capability。Skill、MCP、Agent 等共享目录字段，但保留各自的版本载体、运行入口和安全规则。Solution 是组合关系，必须独立建模。\n\n[Sources]\n- /Users/admin/Documents/ai-hub-center/docs/design/汇川智汇技术可行性评估与实施架构.md\n[/Sources]"}
+{"kind":"slide","id":"sl/i107q5of","slide":5,"title":"技术架构以能力目录为中心，治理、发现和分发共用一套内核","textShapes":30}
+{"kind":"textbox","id":"sh/fe94nm1w","slide":5,"name":"title-14","text":"技术架构以能力目录为中心，治理、发现和分发共用一套内核","textPreview":"技术架构以能力目录为中心，治理、发现和分发共用一套内核","textChars":27,"textLines":1,"bbox":[64,42,1110,54]}
+{"kind":"shape","id":"sh/dgbulwnm","slide":5,"bbox":[64,106,64,4]}
+{"kind":"textbox","id":"sh/cf2tcr61","slide":5,"text":"汇川智汇  ·  INOVANCE AI Hub","textPreview":"汇川智汇  ·  INOVANCE AI Hub","textChars":24,"textLines":1,"bbox":[64,680,360,18]}
+{"kind":"textbox","id":"sh/z2tcnm5s","slide":5,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[1170,680,42,18]}
+{"kind":"shape","id":"sh/ud0ne10b","slide":5,"bbox":[625,176,0,42]}
+{"kind":"shape","id":"sh/pkr6tgjy","slide":5,"bbox":[625,252,0,36]}
+{"kind":"shape","id":"sh/4ji5kbid","slide":5,"bbox":[1000,400,40,0]}
+{"kind":"textbox","id":"sh/3i94r61s","slide":5,"text":"员工门户 · 贡献者工作台 · 治理工作台 · CLI / IDE · 第三方系统","textPreview":"员工门户 · 贡献者工作台 · 治理工作台 · CLI / IDE · 第三方系统","textChars":41,"textLines":1,"bbox":[265,132,720,42]}
+{"kind":"textbox","id":"sh/2h0ni107","slide":5,"text":"统一接入层：Nginx · REST API · 兼容协议 · OAuth/OIDC · API Token","textPreview":"统一接入层：Nginx · REST API · 兼容协议 · OAuth/OIDC · API Token","textChars":54,"textLines":1,"bbox":[205,204,840,44]}
+{"kind":"textbox","id":"sh/5o7mhcju","slide":5,"text":"AI 能力管理基座","textPreview":"AI 能力管理基座","textChars":9,"textLines":1,"bbox":[70,278,910,272]}
+{"kind":"textbox","id":"sh/kny587i9","slide":5,"text":"能力资产域\n统一能力目录\n版本与来源\n案例与标签","textPreview":"能力资产域 | 统一能力目录 | 版本与来源 | 案例与标签","textChars":24,"textLines":4,"bbox":[92,320,194,112]}
+{"kind":"textbox","id":"sh/atcjidg7","slide":5,"text":"治理与权限域\n组织与空间\n角色与权限\n审核 / 安全 / 审计","textPreview":"治理与权限域 | 组织与空间 | 角色与权限 | 审核 / 安全 / 审计","textChars":31,"textLines":4,"bbox":[310,320,194,112]}
+{"kind":"textbox","id":"sh/vu5kbihc","slide":5,"text":"发现与匹配域\n关键词与标签检索\n权限过滤与排序\n语义匹配（演进）","textPreview":"发现与匹配域 | 关键词与标签检索 | 权限过滤与排序 | 语义匹配（演进）","textChars":32,"textLines":4,"bbox":[528,320,194,112]}
+{"kind":"textbox","id":"sh/wve1knyx","slide":5,"text":"分发与协同域\n上传 / 下载 / 安装\n通知与订阅\n反馈与需求共创","textPreview":"分发与协同域 | 上传 / 下载 / 安装 | 通知与订阅 | 反馈与需求共创","textChars":33,"textLines":4,"bbox":[746,320,194,112]}
+{"kind":"textbox","id":"sh/xwn2dszi","slide":5,"text":"应用编排","textPreview":"应用编排","textChars":4,"textLines":1,"bbox":[92,454,134,52]}
+{"kind":"textbox","id":"sh/ihw3mxg3","slide":5,"text":"身份认证","textPreview":"身份认证","textChars":4,"textLines":1,"bbox":[244,454,103,52]}
+{"kind":"textbox","id":"sh/ji5kf2ho","slide":5,"text":"领域服务","textPreview":"领域服务","textChars":4,"textLines":1,"bbox":[361,454,103,52]}
+{"kind":"textbox","id":"sh/kjelony9","slide":5,"text":"搜索服务","textPreview":"搜索服务","textChars":4,"textLines":1,"bbox":[478,454,103,52]}
+{"kind":"textbox","id":"sh/5kn2hszu","slide":5,"text":"存储服务","textPreview":"存储服务","textChars":4,"textLines":1,"bbox":[595,454,103,52]}
+{"kind":"textbox","id":"sh/e1sjatgz","slide":5,"text":"消息通知","textPreview":"消息通知","textChars":4,"textLines":1,"bbox":[712,454,103,52]}
+{"kind":"textbox","id":"sh/zmlk3yhk","slide":5,"text":"安全扫描","textPreview":"安全扫描","textChars":4,"textLines":1,"bbox":[829,454,103,52]}
+{"kind":"textbox","id":"sh/fid07u98","slide":5,"text":"企业集成","textPreview":"企业集成","textChars":4,"textLines":1,"bbox":[1010,278,200,272]}
+{"kind":"textbox","id":"sh/ehkzepsn","slide":5,"text":"飞书组织与统一登录","textPreview":"飞书组织与统一登录","textChars":9,"textLines":1,"bbox":[1028,320,164,38]}
+{"kind":"textbox","id":"sh/1kvi94re","slide":5,"text":"飞书 / Jira 审批","textPreview":"飞书 / Jira 审批","textChars":12,"textLines":1,"bbox":[1028,374,164,38]}
+{"kind":"textbox","id":"sh/gjmhgzqt","slide":5,"text":"inoai / 其他 AI 平台","textPreview":"inoai / 其他 AI 平台","textChars":16,"textLines":1,"bbox":[1028,428,164,38]}
+{"kind":"textbox","id":"sh/3md0bu94","slide":5,"text":"Agent 与 IDE 客户端","textPreview":"Agent 与 IDE 客户端","textChars":15,"textLines":1,"bbox":[1028,482,164,38]}
+{"kind":"textbox","id":"sh/2l4zip8j","slide":5,"text":"数据与运行支撑","textPreview":"数据与运行支撑","textChars":7,"textLines":1,"bbox":[70,570,1140,58]}
+{"kind":"textbox","id":"sh/povid4ra","slide":5,"text":"PostgreSQL","textPreview":"PostgreSQL","textChars":10,"textLines":1,"bbox":[90,594,164,25]}
+{"kind":"textbox","id":"sh/onmhkzqp","slide":5,"text":"Redis","textPreview":"Redis","textChars":5,"textLines":1,"bbox":[274,594,164,25]}
+{"kind":"textbox","id":"sh/bqx0fe9g","slide":5,"text":"S3 / MinIO","textPreview":"S3 / MinIO","textChars":10,"textLines":1,"bbox":[458,594,164,25]}
+{"kind":"textbox","id":"sh/qp4jm98v","slide":5,"text":"Session / 幂等","textPreview":"Session / 幂等","textChars":12,"textLines":1,"bbox":[642,594,164,25]}
+{"kind":"textbox","id":"sh/8f6hcj6t","slide":5,"text":"日志 / 指标 / 链路","textPreview":"日志 / 指标 / 链路","textChars":12,"textLines":1,"bbox":[826,594,164,25]}
+{"kind":"textbox","id":"sh/9gfy5o7e","slide":5,"text":"Secret / KMS","textPreview":"Secret / KMS","textChars":12,"textLines":1,"bbox":[1010,594,164,25]}
+{"kind":"textbox","id":"sh/mdoza9o3","slide":5,"text":"能力实际运行在对应平台或客户端，能力中心负责汇聚、治理、发现、匹配与分发。","textPreview":"能力实际运行在对应平台或客户端，能力中心负责汇聚、治理、发现、匹配与分发。","textChars":37,"textLines":1,"bbox":[245,637,790,18]}
+{"kind":"notes","id":"nt/i107q5of","slide":5,"text":"技术架构按业务域表达，不暴露源码模块名称。现有发布、权限、搜索、存储、通知和安全能力继续复用，多能力目录与智能匹配按阶段演进。 \n\n[Sources]\n- docs/design/汇川智汇技术可行性评估与实施架构.md，第4章\n- docs/upstream/01-system-architecture.md\n- AGENTS.md\n[/Sources]"}
+{"kind":"slide","id":"sl/x8f69ofe","slide":6,"title":"发布治理在能力中心闭环，外部工单只承担审批协同","textShapes":23}
+{"kind":"textbox","id":"sh/qpwnet0b","slide":6,"name":"title-14","text":"发布治理在能力中心闭环，外部工单只承担审批协同","textPreview":"发布治理在能力中心闭环，外部工单只承担审批协同","textChars":23,"textLines":1,"bbox":[64,42,1110,54]}
+{"kind":"shape","id":"sh/yhg7epsj","slide":6,"bbox":[64,106,64,4]}
+{"kind":"textbox","id":"sh/zi98nu94","slide":6,"text":"汇川智汇  ·  INOVANCE AI Hub","textPreview":"汇川智汇  ·  INOVANCE AI Hub","textChars":24,"textLines":1,"bbox":[64,680,360,18]}
+{"kind":"textbox","id":"sh/87ipkzal","slide":6,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[1170,680,42,18]}
+{"kind":"shape","id":"sh/bq547yhw","slide":6,"bbox":[208,246,26,0]}
+{"kind":"shape","id":"sh/0fy5k3id","slide":6,"bbox":[366,246,26,0]}
+{"kind":"shape","id":"sh/lg76d8zy","slide":6,"bbox":[524,246,26,0]}
+{"kind":"shape","id":"sh/ydgnit07","slide":6,"bbox":[682,246,26,0]}
+{"kind":"shape","id":"sh/zep4byhs","slide":6,"bbox":[840,246,26,0]}
+{"kind":"shape","id":"sh/gju58ji9","slide":6,"bbox":[998,246,26,0]}
+{"kind":"shape","id":"sh/1k3mhozu","slide":6,"bbox":[932,316,0,62]}
+{"kind":"textbox","id":"sh/jet8nm1c","slide":6,"text":"主发布链路","textPreview":"主发布链路","textChars":5,"textLines":1,"bbox":[76,140,180,26]}
+{"kind":"textbox","id":"sh/idk7ehkr","slide":6,"text":"版本状态、审核证据和最终发布结果统一留存在能力中心","textPreview":"版本状态、审核证据和最终发布结果统一留存在能力中心","textChars":25,"textLines":1,"bbox":[760,140,430,26]}
+{"kind":"textbox","id":"sh/50bqpcj2","slide":6,"text":"上传\nWeb / CLI\n能力包","textPreview":"上传 | Web / CLI | 能力包","textChars":16,"textLines":3,"bbox":[76,190,132,112]}
+{"kind":"textbox","id":"sh/4f2pgr2h","slide":6,"text":"协议校验\n元数据\n文件与版本","textPreview":"协议校验 | 元数据 | 文件与版本","textChars":14,"textLines":3,"bbox":[234,190,132,112]}
+{"kind":"textbox","id":"sh/va98j210","slide":6,"text":"权限校验\n组织空间\n角色权限","textPreview":"权限校验 | 组织空间 | 角色权限","textChars":14,"textLines":3,"bbox":[392,190,132,112]}
+{"kind":"textbox","id":"sh/u907axkf","slide":6,"text":"团队审批\n负责人审核\n业务场景","textPreview":"团队审批 | 负责人审核 | 业务场景","textChars":15,"textLines":3,"bbox":[550,190,132,112]}
+{"kind":"textbox","id":"sh/hcrqlcj6","slide":6,"text":"安全扫描\n独立扫描服务\n输出证据","textPreview":"安全扫描 | 独立扫描服务 | 输出证据","textChars":16,"textLines":3,"bbox":[708,190,132,112]}
+{"kind":"textbox","id":"sh/wbipc72l","slide":6,"text":"安全审批\n平台内审批\n或外部工单","textPreview":"安全审批 | 平台内审批 | 或外部工单","textChars":16,"textLines":3,"bbox":[866,190,132,112]}
+{"kind":"textbox","id":"sh/7698f214","slide":6,"text":"发布上线\n版本可见\n允许分发","textPreview":"发布上线 | 版本可见 | 允许分发","textChars":14,"textLines":3,"bbox":[1024,190,132,112]}
+{"kind":"textbox","id":"sh/m5076xkj","slide":6,"text":"能力中心承担的治理能力","textPreview":"能力中心承担的治理能力","textChars":11,"textLines":1,"bbox":[76,340,620,176]}
+{"kind":"textbox","id":"sh/2dkbalg3","slide":6,"text":"统一服务协议\nWeb、CLI 和三方系统共用 API","textPreview":"统一服务协议 | Web、CLI 和三方系统共用 API","textChars":26,"textLines":2,"bbox":[98,382,260,48]}
+{"kind":"textbox","id":"sh/netcjqxo","slide":6,"text":"版本生命周期\n提交、审核、发布、下架可追踪","textPreview":"版本生命周期 | 提交、审核、发布、下架可追踪","textChars":21,"textLines":2,"bbox":[384,382,260,48]}
+{"kind":"textbox","id":"sh/of2tcvy9","slide":6,"text":"扫描证据\n风险项、报告与审批结论关联","textPreview":"扫描证据 | 风险项、报告与审批结论关联","textChars":18,"textLines":2,"bbox":[98,444,260,48]}
+{"kind":"textbox","id":"sh/pgbul0fu","slide":6,"text":"审计与通知\n发布、审批、回调全程留痕","textPreview":"审计与通知 | 发布、审批、回调全程留痕","textChars":18,"textLines":2,"bbox":[384,444,260,48]}
+{"kind":"textbox","id":"sh/ep0b6lg7","slide":6,"text":"飞书 / Jira 审批工单\n创建工单 · 状态回调 · 超时重试","textPreview":"飞书 / Jira 审批工单 | 创建工单 · 状态回调 · 超时重试","textChars":33,"textLines":2,"bbox":[832,378,180,68]}
+{"kind":"textbox","id":"sh/fq9cfqxc","slide":6,"text":"接口边界","textPreview":"接口边界","textChars":4,"textLines":1,"bbox":[1030,340,180,176]}
+{"kind":"textbox","id":"sh/0r2t8vyx","slide":6,"text":"REST / Webhook","textPreview":"REST / Webhook","textChars":14,"textLines":1,"bbox":[1048,380,144,36]}
+{"kind":"textbox","id":"sh/1sbuh0fi","slide":6,"text":"回调幂等\n失败重试\n全程审计","textPreview":"回调幂等 | 失败重试 | 全程审计","textChars":14,"textLines":3,"bbox":[1048,428,144,66]}
+{"kind":"textbox","id":"sh/ql0b21gv","slide":6,"text":"待确认：平台审批与飞书/Jira 是串联、替代，还是按风险等级启用；确认前保留平台内完整审核。","textPreview":"待确认：平台审批与飞书/Jira 是串联、替代，还是按风险等级启用；确认前保留平台内完整审核。","textChars":47,"textLines":1,"bbox":[76,546,1134,48]}
+{"kind":"textbox","id":"sh/rm9sb6xg","slide":6,"text":"高密区不使用跨域在线回调，审批单、元数据和已批准包体通过受控交换通道流转。","textPreview":"高密区不使用跨域在线回调，审批单、元数据和已批准包体通过受控交换通道流转。","textChars":37,"textLines":1,"bbox":[76,604,1134,34]}
+{"kind":"notes","id":"nt/x8f69ofe","slide":6,"text":"外部工单用于协同，不绕过能力中心的状态、权限和审计。安全部门最终确认平台内审批与外部工单的关系。 \n\n[Sources]\n- docs/design/汇川智汇技术可行性评估与实施架构.md，第3章与第9章\n- docs/14-skill-lifecycle.md\n[/Sources]"}
+{"kind":"slide","id":"sl/gnmp4jqx","slide":7,"title":"生产环境按安全域独立部署，共用代码与镜像，不共享运行数据","textShapes":30}
+{"kind":"textbox","id":"sh/4fm1wb6p","slide":7,"name":"title-14","text":"生产环境按安全域独立部署，共用代码与镜像，不共享运行数据","textPreview":"生产环境按安全域独立部署，共用代码与镜像，不共享运行数据","textChars":28,"textLines":1,"bbox":[64,42,1110,54]}
+{"kind":"shape","id":"sh/cb2tkvap","slide":7,"bbox":[64,106,64,4]}
+{"kind":"textbox","id":"sh/dcbud0ra","slide":7,"text":"汇川智汇  ·  INOVANCE AI Hub","textPreview":"汇川智汇  ·  INOVANCE AI Hub","textChars":24,"textLines":1,"bbox":[64,680,360,18]}
+{"kind":"textbox","id":"sh/ydkbm5sv","slide":7,"text":"06","textPreview":"06","textChars":2,"textLines":1,"bbox":[1170,680,42,18]}
+{"kind":"shape","id":"sh/50v2pgna","slide":7,"bbox":[310,182,0,44]}
+{"kind":"shape","id":"sh/q143ylov","slide":7,"bbox":[970,182,0,44]}
+{"kind":"shape","id":"sh/r2dkrq5g","slide":7,"bbox":[550,404,180,0]}
+{"kind":"textbox","id":"sh/s3ml0v61","slide":7,"text":"CI/CD：代码仓库 → 编译测试 → 安全扫描 → 企业镜像仓库","textPreview":"CI/CD：代码仓库 → 编译测试 → 安全扫描 → 企业镜像仓库","textChars":33,"textLines":1,"bbox":[280,132,720,42]}
+{"kind":"textbox","id":"sh/d4f2t0nm","slide":7,"text":"非高密区 Kubernetes 集群","textPreview":"非高密区 Kubernetes 集群","textChars":18,"textLines":1,"bbox":[70,214,480,334]}
+{"kind":"textbox","id":"sh/e5o32lor","slide":7,"text":"高密区 Kubernetes 集群","textPreview":"高密区 Kubernetes 集群","textChars":17,"textLines":1,"bbox":[730,214,480,334]}
+{"kind":"textbox","id":"sh/f6xkvq5c","slide":7,"text":"Ingress / WAF / TLS","textPreview":"Ingress / WAF / TLS","textChars":19,"textLines":1,"bbox":[96,252,428,36]}
+{"kind":"textbox","id":"sh/p0zmlk7u","slide":7,"text":"Web / Nginx\n多副本","textPreview":"Web / Nginx | 多副本","textChars":15,"textLines":2,"bbox":[96,306,126,64]}
+{"kind":"textbox","id":"sh/ozq5szq9","slide":7,"text":"能力中心服务\n模块化单体 · 多副本","textPreview":"能力中心服务 | 模块化单体 · 多副本","textChars":18,"textLines":2,"bbox":[240,306,168,64]}
+{"kind":"textbox","id":"sh/nyh4jupo","slide":7,"text":"安全扫描服务\n独立部署","textPreview":"安全扫描服务 | 独立部署","textChars":11,"textLines":2,"bbox":[426,306,98,64]}
+{"kind":"textbox","id":"sh/2x8nqp83","slide":7,"text":"PostgreSQL\n主从 / 备份","textPreview":"PostgreSQL | 主从 / 备份","textChars":18,"textLines":2,"bbox":[96,396,126,58]}
+{"kind":"textbox","id":"sh/x4j6p47q","slide":7,"text":"Redis\nSentinel / Cluster","textPreview":"Redis | Sentinel / Cluster","textChars":24,"textLines":2,"bbox":[240,396,126,58]}
+{"kind":"textbox","id":"sh/c3a5wzq5","slide":7,"text":"S3 / MinIO\n包体与附件","textPreview":"S3 / MinIO | 包体与附件","textChars":16,"textLines":2,"bbox":[384,396,140,58]}
+{"kind":"textbox","id":"sh/b2h4nupk","slide":7,"text":"企业 SSO / 飞书\n普通审批与通知","textPreview":"企业 SSO / 飞书 | 普通审批与通知","textChars":19,"textLines":2,"bbox":[96,474,428,50]}
+{"kind":"textbox","id":"sh/a18nup8z","slide":7,"text":"Ingress / WAF / TLS","textPreview":"Ingress / WAF / TLS","textChars":19,"textLines":1,"bbox":[756,252,428,36]}
+{"kind":"textbox","id":"sh/lsj6t47m","slide":7,"text":"Web / Nginx\n多副本","textPreview":"Web / Nginx | 多副本","textChars":15,"textLines":2,"bbox":[756,306,126,64]}
+{"kind":"textbox","id":"sh/kra50jqh","slide":7,"text":"能力中心服务\n模块化单体 · 多副本","textPreview":"能力中心服务 | 模块化单体 · 多副本","textChars":18,"textLines":2,"bbox":[900,306,168,64]}
+{"kind":"textbox","id":"sh/wneps3ap","slide":7,"text":"安全扫描服务\n独立部署","textPreview":"安全扫描服务 | 独立部署","textChars":11,"textLines":2,"bbox":[1086,306,98,64]}
+{"kind":"textbox","id":"sh/honq18ru","slide":7,"text":"PostgreSQL\n主从 / 备份","textPreview":"PostgreSQL | 主从 / 备份","textChars":18,"textLines":2,"bbox":[756,396,126,58]}
+{"kind":"textbox","id":"sh/ulc7qdsj","slide":7,"text":"Redis\nSentinel / Cluster","textPreview":"Redis | Sentinel / Cluster","textChars":24,"textLines":2,"bbox":[900,396,126,58]}
+{"kind":"textbox","id":"sh/vm58zi94","slide":7,"text":"S3 / MinIO\n包体与附件","textPreview":"S3 / MinIO | 包体与附件","textChars":16,"textLines":2,"bbox":[1044,396,140,58]}
+{"kind":"textbox","id":"sh/8jupo3ad","slide":7,"text":"高密区本地身份与审批\n独立审计记录","textPreview":"高密区本地身份与审批 | 独立审计记录","textChars":17,"textLines":2,"bbox":[756,474,428,50]}
+{"kind":"textbox","id":"sh/9k3qx8ry","slide":7,"text":"受控交换通道\n审批单 · 元数据\n已批准包体\n脱敏 / 扫描 / 签名 / 审计","textPreview":"受控交换通道 | 审批单 · 元数据 | 已批准包体 | 脱敏 / 扫描 / 签名 / 审计","textChars":40,"textLines":4,"bbox":[570,316,140,176]}
+{"kind":"textbox","id":"sh/mxc7mts7","slide":7,"text":"运维与安全支撑","textPreview":"运维与安全支撑","textChars":7,"textLines":1,"bbox":[70,565,1140,70]}
+{"kind":"textbox","id":"sh/7yl8vy9s","slide":7,"text":"Secret / KMS","textPreview":"Secret / KMS","textChars":12,"textLines":1,"bbox":[90,592,200,30]}
+{"kind":"textbox","id":"sh/sfy907ah","slide":7,"text":"日志 / 指标 / 链路","textPreview":"日志 / 指标 / 链路","textChars":12,"textLines":1,"bbox":[312,592,200,30]}
+{"kind":"textbox","id":"sh/tg7q9sr2","slide":7,"text":"备份 / 恢复演练","textPreview":"备份 / 恢复演练","textChars":9,"textLines":1,"bbox":[534,592,200,30]}
+{"kind":"textbox","id":"sh/na9sz6tk","slide":7,"text":"HPA / PDB","textPreview":"HPA / PDB","textChars":9,"textLines":1,"bbox":[756,592,200,30]}
+{"kind":"textbox","id":"sh/290bq1cz","slide":7,"text":"镜像与依赖扫描","textPreview":"镜像与依赖扫描","textChars":7,"textLines":1,"bbox":[978,592,200,30]}
+{"kind":"textbox","id":"sh/pcra1wba","slide":7,"text":"禁止跨区直连数据库、缓存和对象存储；两区实例、数据和审批记录独立。","textPreview":"禁止跨区直连数据库、缓存和对象存储；两区实例、数据和审批记录独立。","textChars":33,"textLines":1,"bbox":[300,638,680,18]}
+{"kind":"notes","id":"nt/gnmp4jqx","slide":7,"text":"两个安全域共用构建产物，但独立部署、独立存储和本地审批。跨域只允许受控交换。 \n\n[Sources]\n- /Users/admin/Downloads/OneService整体架构规划报告(2).pdf，第8-9页\n- docs/upstream/09-deployment.md\n- docs/design/汇川智汇技术可行性评估与实施架构.md，第10章\n- deploy/k8s/\n[/Sources]"}

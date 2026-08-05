@@ -1,0 +1,151 @@
+{"kind":"deck","id":"pr/4i8f2s","name":"Deck"}
+{"kind":"layout","layoutId":"/ppt/slideMasters/slideMaster1.xml","name":"Master","type":"master"}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout1.xml","name":"Title Slide","type":"title"}
+{"kind":"slide","id":"sl/y90nupkv","slide":1,"title":"汇川智汇","textShapes":6}
+{"kind":"shape","id":"sh/utg3698n","slide":1,"bbox":[0,0,16,720]}
+{"kind":"textbox","id":"sh/547294r6","slide":1,"text":"汇川智汇","textPreview":"汇川智汇","textChars":4,"textLines":1,"bbox":[76,126,680,90]}
+{"kind":"textbox","id":"sh/k3yl0zql","slide":1,"text":"INOVANCE AI Hub","textPreview":"INOVANCE AI Hub","textChars":15,"textLines":1,"bbox":[80,220,560,38]}
+{"kind":"textbox","id":"sh/7qp4be9c","slide":1,"text":"AI 能力中心架构规划","textPreview":"AI 能力中心架构规划","textChars":11,"textLines":1,"bbox":[80,314,560,58]}
+{"kind":"textbox","id":"sh/65g3298r","slide":1,"text":"面向公司级复用与可信分发的统一能力中心","textPreview":"面向公司级复用与可信分发的统一能力中心","textChars":19,"textLines":1,"bbox":[80,390,650,44]}
+{"kind":"shape","id":"sh/ts7md4r2","slide":1,"bbox":[80,470,1080,0]}
+{"kind":"textbox","id":"sh/sryl4zqx","slide":1,"text":"汇报日期  2026.08.05","textPreview":"汇报日期  2026.08.05","textChars":16,"textLines":1,"bbox":[80,500,340,30]}
+{"kind":"textbox","id":"sh/fu94fe98","slide":1,"text":"一次建设，多入口复用；分域管理，全程可控","textPreview":"一次建设，多入口复用；分域管理，全程可控","textChars":20,"textLines":1,"bbox":[720,540,470,56]}
+{"kind":"notes","id":"nt/y90nupkv","slide":1,"text":"领导汇报版，先给结论，再用架构支撑。\n\n[Sources]\n- docs/design/汇川智汇技术可行性评估与实施架构.md\n[/Sources]"}
+{"kind":"slide","id":"sl/hwbqtkby","slide":2,"title":"不是再建一个平台，而是统一公司 AI 能力的入口与规则","textShapes":17}
+{"kind":"textbox","id":"sh/76twva5c","slide":2,"name":"title-14","text":"不是再建一个平台，而是统一公司 AI 能力的入口与规则","textPreview":"不是再建一个平台，而是统一公司 AI 能力的入口与规则","textChars":27,"textLines":1,"bbox":[64,42,1110,54]}
+{"kind":"shape","id":"sh/9072xkry","slide":2,"bbox":[64,106,64,4]}
+{"kind":"textbox","id":"sh/ozy1ofad","slide":2,"text":"汇川智汇  ·  INOVANCE AI Hub","textPreview":"汇川智汇  ·  INOVANCE AI Hub","textChars":24,"textLines":1,"bbox":[64,680,360,18]}
+{"kind":"textbox","id":"sh/b29kza94","slide":2,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[1170,680,42,18]}
+{"kind":"textbox","id":"sh/65kfmpor","slide":2,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[85,150,80,48]}
+{"kind":"textbox","id":"sh/hcvy14ne","slide":2,"text":"一次建设","textPreview":"一次建设","textChars":4,"textLines":1,"bbox":[165,150,270,48]}
+{"kind":"textbox","id":"sh/gbmxszmt","slide":2,"text":"同一能力可被员工和多个业务平台复用","textPreview":"同一能力可被员工和多个业务平台复用","textChars":17,"textLines":1,"bbox":[165,205,310,62]}
+{"kind":"textbox","id":"sh/fadgzu58","slide":2,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[475,150,80,48]}
+{"kind":"textbox","id":"sh/u94fqp4n","slide":2,"text":"统一治理","textPreview":"统一治理","textChars":4,"textLines":1,"bbox":[555,150,270,48]}
+{"kind":"textbox","id":"sh/p0vy54na","slide":2,"text":"共享一个可信目录、一套发布和权限规则","textPreview":"共享一个可信目录、一套发布和权限规则","textChars":18,"textLines":1,"bbox":[555,205,310,62]}
+{"kind":"textbox","id":"sh/4zmxwzmp","slide":2,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[865,150,80,48]}
+{"kind":"textbox","id":"sh/mlgvq147","slide":2,"text":"分域保护","textPreview":"分域保护","textChars":4,"textLines":1,"bbox":[945,150,270,48]}
+{"kind":"textbox","id":"sh/nmpcj6ls","slide":2,"text":"普通区与高密区独立运行，规则一致","textPreview":"普通区与高密区独立运行，规则一致","textChars":16,"textLines":1,"bbox":[945,205,270,62]}
+{"kind":"textbox","id":"sh/onydsbmd","slide":2,"text":"一个目录　·　一套规则　·　两类对象　·　两个安全域","textPreview":"一个目录　·　一套规则　·　两类对象　·　两个安全域","textChars":26,"textLines":1,"bbox":[280,330,720,82]}
+{"kind":"shape","id":"sh/9o7ulg3y","slide":2,"bbox":[640,285,0,45]}
+{"kind":"shape","id":"sh/a9gvulkj","slide":2,"bbox":[640,412,0,45]}
+{"kind":"textbox","id":"sh/ba9cn6l4","slide":2,"text":"定位","textPreview":"定位","textChars":2,"textLines":1,"bbox":[90,470,220,96]}
+{"kind":"textbox","id":"sh/wbidwb29","slide":2,"text":"企业 AI 能力的目录、治理与分发中心","textPreview":"企业 AI 能力的目录、治理与分发中心","textChars":19,"textLines":1,"bbox":[330,470,810,96]}
+{"kind":"textbox","id":"sh/xcrupg3u","slide":2,"text":"边界","textPreview":"边界","textChars":2,"textLines":1,"bbox":[90,580,220,54]}
+{"kind":"textbox","id":"sh/id0vylkf","slide":2,"text":"管目录与治理，不接管能力运行；连平台，不直连数据库","textPreview":"管目录与治理，不接管能力运行；连平台，不直连数据库","textChars":25,"textLines":1,"bbox":[330,580,810,54]}
+{"kind":"notes","id":"nt/hwbqtkby","slide":2,"text":"三句话形成领导对方案的整体认知。\n\n[Sources]\n- docs/design/汇川智汇技术可行性评估与实施架构.md\n[/Sources]"}
+{"kind":"slide","id":"sl/ofy9wn61","slide":3,"title":"产品形成闭环：需求找到能力，能力沉淀为资产，再回到业务","textShapes":17}
+{"kind":"textbox","id":"sh/03ix43e5","slide":3,"name":"title-14","text":"产品形成闭环：需求找到能力，能力沉淀为资产，再回到业务","textPreview":"产品形成闭环：需求找到能力，能力沉淀为资产，再回到业务","textChars":27,"textLines":1,"bbox":[64,42,1110,54]}
+{"kind":"shape","id":"sh/cza94vmx","slide":3,"bbox":[64,106,64,4]}
+{"kind":"textbox","id":"sh/d0jax03i","slide":3,"text":"汇川智汇  ·  INOVANCE AI Hub","textPreview":"汇川智汇  ·  INOVANCE AI Hub","textChars":24,"textLines":1,"bbox":[64,680,360,18]}
+{"kind":"textbox","id":"sh/298ryl4v","slide":3,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[1170,680,42,18]}
+{"kind":"shape","id":"sh/14ryd8fq","slide":3,"bbox":[300,250,170,0]}
+{"kind":"shape","id":"sh/6d0fytg3","slide":3,"bbox":[810,250,170,0]}
+{"kind":"shape","id":"sh/re9g7yxo","slide":3,"bbox":[640,352,0,80]}
+{"kind":"textbox","id":"sh/sfix03y9","slide":3,"text":"公司全体员工","textPreview":"公司全体员工","textChars":6,"textLines":1,"bbox":[80,185,220,58]}
+{"kind":"textbox","id":"sh/tgry9ofu","slide":3,"text":"找能力 · 用能力\n提需求 · 做贡献","textPreview":"找能力 · 用能力 | 提需求 · 做贡献","textChars":19,"textLines":2,"bbox":[80,250,220,55]}
+{"kind":"textbox","id":"sh/a9kfadwn","slide":3,"text":"企业平台生态","textPreview":"企业平台生态","textChars":6,"textLines":1,"bbox":[980,185,220,58]}
+{"kind":"textbox","id":"sh/batgjixs","slide":3,"text":"inoai · IT效能 · 研发效能\n联合动力 · 更多平台…","textPreview":"inoai · IT效能 · 研发效能 | 联合动力 · 更多平台…","textChars":32,"textLines":2,"bbox":[970,250,240,55]}
+{"kind":"textbox","id":"sh/l4fi9cza","slide":3,"text":"汇川智汇 AI 能力中心","textPreview":"汇川智汇 AI 能力中心","textChars":12,"textLines":1,"bbox":[470,205,340,105]}
+{"kind":"textbox","id":"sh/k3m1g7yp","slide":3,"text":"发现","textPreview":"发现","textChars":2,"textLines":1,"bbox":[80,435,240,60]}
+{"kind":"textbox","id":"sh/z2d07mh4","slide":3,"text":"从工作目标快速找到能力","textPreview":"从工作目标快速找到能力","textChars":11,"textLines":1,"bbox":[80,505,240,42]}
+{"kind":"textbox","id":"sh/y14jehgj","slide":3,"text":"治理","textPreview":"治理","textChars":2,"textLines":1,"bbox":[365,435,240,60]}
+{"kind":"textbox","id":"sh/x0vi5czy","slide":3,"text":"把零散能力沉淀为可信资产","textPreview":"把零散能力沉淀为可信资产","textChars":12,"textLines":1,"bbox":[365,505,240,42]}
+{"kind":"textbox","id":"sh/czmhc7id","slide":3,"text":"共创","textPreview":"共创","textChars":2,"textLines":1,"bbox":[650,435,240,60]}
+{"kind":"textbox","id":"sh/byd032h8","slide":3,"text":"把未满足需求转成新供给","textPreview":"把未满足需求转成新供给","textChars":11,"textLines":1,"bbox":[650,505,240,42]}
+{"kind":"textbox","id":"sh/ax4zax0n","slide":3,"text":"分发","textPreview":"分发","textChars":2,"textLines":1,"bbox":[935,435,240,60]}
+{"kind":"textbox","id":"sh/hwzihwzi","slide":3,"text":"让能力进入员工与业务平台","textPreview":"让能力进入员工与业务平台","textChars":12,"textLines":1,"bbox":[935,505,240,42]}
+{"kind":"textbox","id":"sh/wv61obyx","slide":3,"text":"统一管理 Skill、MCP、Agent、Workflow、Tool、Plugin 与 Solution 的目录身份和治理规则","textPreview":"统一管理 Skill、MCP、Agent、Workflow、Tool、Plugin 与 Solution 的目录身份和治理规则","textChars":63,"textLines":1,"bbox":[120,585,1040,48]}
+{"kind":"notes","id":"nt/ofy9wn61","slide":3,"text":"产品架构只保留服务对象、中心定位和四项价值。\n\n[Sources]\n- docs/design/汇川智汇技术可行性评估与实施架构.md\n[/Sources]"}
+{"kind":"slide","id":"sl/jyx0ra1s","slide":4,"title":"企业平台按统一接口持续接入，保持“目录统一、运行自治”","textShapes":15}
+{"kind":"textbox","id":"sh/3ytsrmpw","slide":4,"name":"title-14","text":"企业平台按统一接口持续接入，保持“目录统一、运行自治”","textPreview":"企业平台按统一接口持续接入，保持“目录统一、运行自治”","textChars":27,"textLines":1,"bbox":[64,42,1110,54]}
+{"kind":"shape","id":"sh/1cj2d8b6","slide":4,"bbox":[64,106,64,4]}
+{"kind":"textbox","id":"sh/0ba143al","slide":4,"text":"汇川智汇  ·  INOVANCE AI Hub","textPreview":"汇川智汇  ·  INOVANCE AI Hub","textChars":24,"textLines":1,"bbox":[64,680,360,18]}
+{"kind":"textbox","id":"sh/rm1k7yt4","slide":4,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[1170,680,42,18]}
+{"kind":"textbox","id":"sh/2xkrih8b","slide":4,"text":"首批示例：inoai　·　IT 效能　·　研发效能　·　联合动力　·　…","textPreview":"首批示例：inoai　·　IT 效能　·　研发效能　·　联合动力　·　…","textChars":36,"textLines":1,"bbox":[250,135,780,54]}
+{"kind":"shape","id":"sh/1wbapc7q","slide":4,"bbox":[460,260,0,85]}
+{"kind":"shape","id":"sh/gv29g7q5","slide":4,"bbox":[820,260,0,85]}
+{"kind":"textbox","id":"sh/fu9sn2p0","slide":4,"text":"① 主动拉取\n查询授权目录 → 选择版本 → 导入本平台","textPreview":"① 主动拉取 | 查询授权目录 → 选择版本 → 导入本平台","textChars":28,"textLines":2,"bbox":[130,220,330,130]}
+{"kind":"textbox","id":"sh/et0reh8f","slide":4,"text":"② 主动上传\n上传能力 → 扫描审批 → 进入统一目录","textPreview":"② 主动上传 | 上传能力 → 扫描审批 → 进入统一目录","textChars":27,"textLines":2,"bbox":[820,220,330,130]}
+{"kind":"textbox","id":"sh/tsrqlc7u","slide":4,"text":"开放 API","textPreview":"开放 API","textChars":6,"textLines":1,"bbox":[500,220,280,130]}
+{"kind":"textbox","id":"sh/sri9s7q9","slide":4,"text":"能力中心统一目录、接口和治理，新平台接入无需改造核心架构","textPreview":"能力中心统一目录、接口和治理，新平台接入无需改造核心架构","textChars":28,"textLines":1,"bbox":[185,390,910,44]}
+{"kind":"textbox","id":"sh/ilwf69kv","slide":4,"text":"身份隔离","textPreview":"身份隔离","textChars":4,"textLines":1,"bbox":[100,485,320,52]}
+{"kind":"textbox","id":"sh/jm5gze1g","slide":4,"text":"每个平台使用独立服务账号","textPreview":"每个平台使用独立服务账号","textChars":12,"textLines":1,"bbox":[100,548,320,48]}
+{"kind":"textbox","id":"sh/knex8j21","slide":4,"text":"权限隔离","textPreview":"权限隔离","textChars":4,"textLines":1,"bbox":[480,485,320,52]}
+{"kind":"textbox","id":"sh/5ony1oj6","slide":4,"text":"只能访问被授权的数据范围","textPreview":"只能访问被授权的数据范围","textChars":12,"textLines":1,"bbox":[480,548,320,48]}
+{"kind":"textbox","id":"sh/axcf29kj","slide":4,"text":"过程可追溯","textPreview":"过程可追溯","textChars":5,"textLines":1,"bbox":[860,485,320,52]}
+{"kind":"textbox","id":"sh/vy5gbe14","slide":4,"text":"上传、下载、审批全部留痕","textPreview":"上传、下载、审批全部留痕","textChars":12,"textLines":1,"bbox":[860,548,320,48]}
+{"kind":"textbox","id":"sh/wzex4z2p","slide":4,"text":"高密场景不开放跨区在线接口，只允许经过审批的受控交换","textPreview":"高密场景不开放跨区在线接口，只允许经过审批的受控交换","textChars":26,"textLines":1,"bbox":[170,605,940,36]}
+{"kind":"notes","id":"nt/jyx0ra1s","slide":4,"text":"第三方平台采取主动拉取和主动上传，不做系统间数据库直连。\n\n[Sources]\n- docs/design/汇川智汇技术可行性评估与实施架构.md\n- docs/upstream/01-system-architecture.md\n[/Sources]"}
+{"kind":"slide","id":"sl/i107q5of","slide":5,"title":"技术上只做一个关键动作：数据返回前完成授权判定","textShapes":14}
+{"kind":"textbox","id":"sh/fe94nm1w","slide":5,"name":"title-14","text":"技术上只做一个关键动作：数据返回前完成授权判定","textPreview":"技术上只做一个关键动作：数据返回前完成授权判定","textChars":23,"textLines":1,"bbox":[64,42,1110,54]}
+{"kind":"shape","id":"sh/dgbulwnm","slide":5,"bbox":[64,106,64,4]}
+{"kind":"textbox","id":"sh/cf2tcr61","slide":5,"text":"汇川智汇  ·  INOVANCE AI Hub","textPreview":"汇川智汇  ·  INOVANCE AI Hub","textChars":24,"textLines":1,"bbox":[64,680,360,18]}
+{"kind":"textbox","id":"sh/z2tcnm5s","slide":5,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[1170,680,42,18]}
+{"kind":"textbox","id":"sh/ud0ne10b","slide":5,"text":"入口层","textPreview":"入口层","textChars":3,"textLines":1,"bbox":[90,145,210,72]}
+{"kind":"textbox","id":"sh/pkr6tgjy","slide":5,"text":"员工门户　开放 API　CLI / IDE","textPreview":"员工门户　开放 API　CLI / IDE","textChars":21,"textLines":1,"bbox":[320,145,730,72]}
+{"kind":"textbox","id":"sh/4ji5kbid","slide":5,"text":"服务层","textPreview":"服务层","textChars":3,"textLines":1,"bbox":[90,250,210,72]}
+{"kind":"textbox","id":"sh/3i94r61s","slide":5,"text":"查询与匹配　上传与导入　审核与治理","textPreview":"查询与匹配　上传与导入　审核与治理","textChars":17,"textLines":1,"bbox":[320,250,730,72]}
+{"kind":"textbox","id":"sh/2h0ni107","slide":5,"text":"能力内核","textPreview":"能力内核","textChars":4,"textLines":1,"bbox":[90,355,210,72]}
+{"kind":"textbox","id":"sh/5o7mhcju","slide":5,"text":"统一目录　版本生命周期　组织与数据范围","textPreview":"统一目录　版本生命周期　组织与数据范围","textChars":19,"textLines":1,"bbox":[320,355,730,72]}
+{"kind":"textbox","id":"sh/kny587i9","slide":5,"text":"基础设施","textPreview":"基础设施","textChars":4,"textLines":1,"bbox":[90,460,210,72]}
+{"kind":"textbox","id":"sh/atcjidg7","slide":5,"text":"数据库　缓存　对象存储　扫描　审计","textPreview":"数据库　缓存　对象存储　扫描　审计","textChars":17,"textLines":1,"bbox":[320,460,730,72]}
+{"kind":"textbox","id":"sh/vu5kbihc","slide":5,"text":"安全主线","textPreview":"安全主线","textChars":4,"textLines":1,"bbox":[1080,145,120,60]}
+{"kind":"textbox","id":"sh/wve1knyx","slide":5,"text":"认证\n\n授权\n\n密级\n\n审计","textPreview":"认证 |  | 授权 |  | 密级 |  | 审计","textChars":14,"textLines":7,"bbox":[1080,215,120,317]}
+{"kind":"textbox","id":"sh/xwn2dszi","slide":5,"text":"任何查询、预览和下载，都先判断“谁能对什么数据做什么”","textPreview":"任何查询、预览和下载，都先判断“谁能对什么数据做什么”","textChars":27,"textLines":1,"bbox":[170,585,940,48]}
+{"kind":"notes","id":"nt/i107q5of","slide":5,"text":"技术架构面向领导仅表达四层和安全主线。\n\n[Sources]\n- docs/upstream/01-system-architecture.md\n- docs/design/汇川智汇技术可行性评估与实施架构.md\n[/Sources]"}
+{"kind":"slide","id":"sl/x8f69ofe","slide":6,"title":"超管可以管理规则，但不能查看、下载或导出业务数据","textShapes":13}
+{"kind":"textbox","id":"sh/qpwnet0b","slide":6,"name":"title-14","text":"超管可以管理规则，但不能查看、下载或导出业务数据","textPreview":"超管可以管理规则，但不能查看、下载或导出业务数据","textChars":24,"textLines":1,"bbox":[64,42,1110,54]}
+{"kind":"shape","id":"sh/yhg7epsj","slide":6,"bbox":[64,106,64,4]}
+{"kind":"textbox","id":"sh/zi98nu94","slide":6,"text":"汇川智汇  ·  INOVANCE AI Hub","textPreview":"汇川智汇  ·  INOVANCE AI Hub","textChars":24,"textLines":1,"bbox":[64,680,360,18]}
+{"kind":"textbox","id":"sh/87ipkzal","slide":6,"text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[1170,680,42,18]}
+{"kind":"textbox","id":"sh/bq547yhw","slide":6,"text":"控制面","textPreview":"控制面","textChars":3,"textLines":1,"bbox":[90,155,500,78]}
+{"kind":"textbox","id":"sh/0fy5k3id","slide":6,"text":"数据面","textPreview":"数据面","textChars":3,"textLines":1,"bbox":[690,155,500,78]}
+{"kind":"textbox","id":"sh/lg76d8zy","slide":6,"text":"平台超管可以","textPreview":"平台超管可以","textChars":6,"textLines":1,"bbox":[105,260,220,40]}
+{"kind":"textbox","id":"sh/ydgnit07","slide":6,"text":"系统配置\n组织与角色\n集成客户端\n运行健康","textPreview":"系统配置 | 组织与角色 | 集成客户端 | 运行健康","textChars":21,"textLines":4,"bbox":[105,315,220,180]}
+{"kind":"textbox","id":"sh/zep4byhs","slide":6,"text":"平台超管不可以","textPreview":"平台超管不可以","textChars":7,"textLines":1,"bbox":[350,260,220,40]}
+{"kind":"textbox","id":"sh/gju58ji9","slide":6,"text":"搜索业务数据\n预览能力内容\n下载或导出\n绕过数据权限","textPreview":"搜索业务数据 | 预览能力内容 | 下载或导出 | 绕过数据权限","textChars":26,"textLines":4,"bbox":[350,315,220,180]}
+{"kind":"textbox","id":"sh/1k3mhozu","slide":6,"text":"真正的数据权限属于","textPreview":"真正的数据权限属于","textChars":9,"textLines":1,"bbox":[720,260,420,40]}
+{"kind":"textbox","id":"sh/jet8nm1c","slide":6,"text":"数据 / 空间负责人","textPreview":"数据 / 空间负责人","textChars":10,"textLines":1,"bbox":[720,320,420,52]}
+{"kind":"textbox","id":"sh/idk7ehkr","slide":6,"text":"按部门、项目、空间、密级和操作授权\n普通用户与第三方账号只能看到授权范围","textPreview":"按部门、项目、空间、密级和操作授权 | 普通用户与第三方账号只能看到授权范围","textChars":36,"textLines":2,"bbox":[720,395,420,90]}
+{"kind":"shape","id":"sh/50bqpcj2","slide":6,"bbox":[640,245,0,245]}
+{"kind":"textbox","id":"sh/4f2pgr2h","slide":6,"text":"默认拒绝　·　超管不能自我授权　·　查询前过滤　·　对象级校验　·　全程审计","textPreview":"默认拒绝　·　超管不能自我授权　·　查询前过滤　·　对象级校验　·　全程审计","textChars":38,"textLines":1,"bbox":[150,560,980,58]}
+{"kind":"notes","id":"nt/x8f69ofe","slide":6,"text":"控制面与数据面分离，超管无业务数据查看权限。\n\n[Sources]\n- docs/design/汇川智汇技术可行性评估与实施架构.md\n[/Sources]"}
+{"kind":"slide","id":"sl/gnmp4jqx","slide":7,"title":"高密区不是逻辑标签，而是一套独立建设、独立运维的系统","textShapes":16}
+{"kind":"textbox","id":"sh/4fm1wb6p","slide":7,"name":"title-14","text":"高密区不是逻辑标签，而是一套独立建设、独立运维的系统","textPreview":"高密区不是逻辑标签，而是一套独立建设、独立运维的系统","textChars":26,"textLines":1,"bbox":[64,42,1110,54]}
+{"kind":"shape","id":"sh/cb2tkvap","slide":7,"bbox":[64,106,64,4]}
+{"kind":"textbox","id":"sh/dcbud0ra","slide":7,"text":"汇川智汇  ·  INOVANCE AI Hub","textPreview":"汇川智汇  ·  INOVANCE AI Hub","textChars":24,"textLines":1,"bbox":[64,680,360,18]}
+{"kind":"textbox","id":"sh/ydkbm5sv","slide":7,"text":"06","textPreview":"06","textChars":2,"textLines":1,"bbox":[1170,680,42,18]}
+{"kind":"textbox","id":"sh/50v2pgna","slide":7,"text":"普通安全区","textPreview":"普通安全区","textChars":5,"textLines":1,"bbox":[80,150,450,72]}
+{"kind":"textbox","id":"sh/q143ylov","slide":7,"text":"高密安全区","textPreview":"高密安全区","textChars":5,"textLines":1,"bbox":[750,150,450,72]}
+{"kind":"textbox","id":"sh/r2dkrq5g","slide":7,"text":"全体员工与普通区平台客户端","textPreview":"全体员工与普通区平台客户端","textChars":13,"textLines":1,"bbox":[80,245,450,48]}
+{"kind":"textbox","id":"sh/s3ml0v61","slide":7,"text":"Web + API 服务","textPreview":"Web + API 服务","textChars":12,"textLines":1,"bbox":[80,315,450,54]}
+{"kind":"textbox","id":"sh/d4f2t0nm","slide":7,"text":"数据库　缓存　对象存储","textPreview":"数据库　缓存　对象存储","textChars":11,"textLines":1,"bbox":[80,390,450,54]}
+{"kind":"textbox","id":"sh/e5o32lor","slide":7,"text":"企业身份　独立密钥　独立审计","textPreview":"企业身份　独立密钥　独立审计","textChars":14,"textLines":1,"bbox":[80,465,450,54]}
+{"kind":"textbox","id":"sh/f6xkvq5c","slide":7,"text":"高密区用户与平台客户端","textPreview":"高密区用户与平台客户端","textChars":11,"textLines":1,"bbox":[750,245,450,48]}
+{"kind":"textbox","id":"sh/p0zmlk7u","slide":7,"text":"Web + API 服务","textPreview":"Web + API 服务","textChars":12,"textLines":1,"bbox":[750,315,450,54]}
+{"kind":"textbox","id":"sh/ozq5szq9","slide":7,"text":"数据库　缓存　对象存储","textPreview":"数据库　缓存　对象存储","textChars":11,"textLines":1,"bbox":[750,390,450,54]}
+{"kind":"textbox","id":"sh/nyh4jupo","slide":7,"text":"独立身份　独立密钥　独立审计","textPreview":"独立身份　独立密钥　独立审计","textChars":14,"textLines":1,"bbox":[750,465,450,54]}
+{"kind":"shape","id":"sh/2x8nqp83","slide":7,"bbox":[530,355,220,0]}
+{"kind":"textbox","id":"sh/x4j6p47q","slide":7,"text":"受控交换","textPreview":"受控交换","textChars":4,"textLines":1,"bbox":[565,310,150,100]}
+{"kind":"textbox","id":"sh/c3a5wzq5","slide":7,"text":"审批后，按最小范围交换元数据或能力包","textPreview":"审批后，按最小范围交换元数据或能力包","textChars":18,"textLines":1,"bbox":[510,425,260,60]}
+{"kind":"textbox","id":"sh/b2h4nupk","slide":7,"text":"同源建设　·　独立运行　·　不共享数据与密钥　·　跨区只走受控交换","textPreview":"同源建设　·　独立运行　·　不共享数据与密钥　·　跨区只走受控交换","textChars":33,"textLines":1,"bbox":[150,570,980,54]}
+{"kind":"notes","id":"nt/gnmp4jqx","slide":7,"text":"两区共用代码基线，但运行数据、身份、密钥、日志和备份完全独立。\n\n[Sources]\n- docs/upstream/09-deployment.md\n- /Users/admin/Downloads/OneService整体架构规划报告(2).pdf\n[/Sources]"}
+{"kind":"slide","id":"sl/fu1gfa1s","slide":8,"title":"建议一次性确认四条原则，避免后续反复推翻总体架构","textShapes":16}
+{"kind":"textbox","id":"sh/7u5w765k","slide":8,"name":"title-14","text":"建议一次性确认四条原则，避免后续反复推翻总体架构","textPreview":"建议一次性确认四条原则，避免后续反复推翻总体架构","textChars":24,"textLines":1,"bbox":[64,42,1110,54]}
+{"kind":"shape","id":"sh/18byd4zy","slide":8,"bbox":[64,106,64,4]}
+{"kind":"textbox","id":"sh/g72x4zyd","slide":8,"text":"汇川智汇  ·  INOVANCE AI Hub","textPreview":"汇川智汇  ·  INOVANCE AI Hub","textChars":24,"textLines":1,"bbox":[64,680,360,18]}
+{"kind":"textbox","id":"sh/ri9g7uhw","slide":8,"text":"07","textPreview":"07","textChars":2,"textLines":1,"bbox":[1170,680,42,18]}
+{"kind":"textbox","id":"sh/6twve1oz","slide":8,"text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[85,145,70,56]}
+{"kind":"textbox","id":"sh/5sne5wne","slide":8,"text":"服务范围","textPreview":"服务范围","textChars":4,"textLines":1,"bbox":[170,145,180,56]}
+{"kind":"textbox","id":"sh/kredcr6t","slide":8,"text":"批准：面向公司全体员工，同时作为企业平台能力供给中枢","textPreview":"批准：面向公司全体员工，同时作为企业平台能力供给中枢","textChars":26,"textLines":1,"bbox":[360,145,830,64]}
+{"kind":"textbox","id":"sh/jq5w365o","slide":8,"text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[85,257,70,56]}
+{"kind":"textbox","id":"sh/i5wva1o3","slide":8,"text":"集成方式","textPreview":"集成方式","textChars":4,"textLines":1,"bbox":[170,257,180,56]}
+{"kind":"textbox","id":"sh/x4ne1wni","slide":8,"text":"批准：第三方平台通过开放 API 主动拉取、主动上传","textPreview":"批准：第三方平台通过开放 API 主动拉取、主动上传","textChars":26,"textLines":1,"bbox":[360,257,830,64]}
+{"kind":"textbox","id":"sh/w3ed8r6x","slide":8,"text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[85,369,70,56]}
+{"kind":"textbox","id":"sh/m9sb2x4v","slide":8,"text":"数据原则","textPreview":"数据原则","textChars":4,"textLines":1,"bbox":[170,369,180,56]}
+{"kind":"textbox","id":"sh/na1sb2lg","slide":8,"text":"批准：超管无数据查看权，数据权限归属数据与空间负责人","textPreview":"批准：超管无数据查看权，数据权限归属数据与空间负责人","textChars":26,"textLines":1,"bbox":[360,369,830,64]}
+{"kind":"textbox","id":"sh/8bat47ml","slide":8,"text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[85,481,70,56]}
+{"kind":"textbox","id":"sh/9w3uds36","slide":8,"text":"高密原则","textPreview":"高密原则","textChars":4,"textLines":1,"bbox":[170,481,180,56]}
+{"kind":"textbox","id":"sh/y5sbed4j","slide":8,"text":"批准：高密区独立建设，跨区只走受控交换","textPreview":"批准：高密区独立建设，跨区只走受控交换","textChars":19,"textLines":1,"bbox":[360,481,830,64]}
+{"kind":"textbox","id":"sh/z61s7il4","slide":8,"text":"原则先定，随后进入接口清单、部署规格与实施计划评审","textPreview":"原则先定，随后进入接口清单、部署规格与实施计划评审","textChars":25,"textLines":1,"bbox":[250,605,780,42]}
+{"kind":"notes","id":"nt/fu1gfa1s","slide":8,"text":"最后一页将讨论引导到四项原则性决策。\n\n[Sources]\n- docs/design/汇川智汇技术可行性评估与实施架构.md\n[/Sources]"}
