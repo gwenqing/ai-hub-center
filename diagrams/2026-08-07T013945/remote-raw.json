@@ -1,0 +1,1297 @@
+{
+  "nodes": [
+    {
+      "angle": 0,
+      "height": 20.27199935913086,
+      "id": "a2:43",
+      "text": {
+        "angle": 0,
+        "font_size": 14,
+        "font_weight": "regular",
+        "horizontal_align": "center",
+        "italic": false,
+        "line_through": false,
+        "text": "全文搜索 · 分类 · 详情 · 订阅",
+        "text_background_color_type": 0,
+        "text_color": "#566781",
+        "text_color_type": 1,
+        "theme_text_background_color_code": -1,
+        "underline": false,
+        "vertical_align": "top"
+      },
+      "type": "text_shape",
+      "width": 184,
+      "x": 400.5,
+      "y": 340.52899169921875,
+      "z_index": 18
+    },
+    {
+      "angle": 0,
+      "height": 28.959999084472656,
+      "id": "a2:48",
+      "text": {
+        "angle": 0,
+        "font_size": 20,
+        "font_weight": "bold",
+        "horizontal_align": "center",
+        "italic": false,
+        "line_through": false,
+        "text": "统一平台支撑",
+        "text_background_color_type": 0,
+        "text_color": "#142a4b",
+        "text_color_type": 1,
+        "theme_text_background_color_code": -1,
+        "underline": false,
+        "vertical_align": "top"
+      },
+      "type": "text_shape",
+      "width": 151,
+      "x": 564.5,
+      "y": 457.4700012207031,
+      "z_index": 30
+    },
+    {
+      "angle": 0,
+      "composite_shape": {
+        "type": "round_rect"
+      },
+      "height": 88,
+      "id": "o2:28",
+      "style": {
+        "border_color": "#3b82f6",
+        "border_color_type": 1,
+        "border_opacity": 100,
+        "border_radius": {
+          "bottom_left": 14,
+          "bottom_right": 14,
+          "top_left": 14,
+          "top_right": 14
+        },
+        "border_style": "solid",
+        "border_width": "narrow",
+        "fill_color": "#eaf3ff",
+        "fill_color_type": 1,
+        "fill_opacity": 100
+      },
+      "text": {
+        "angle": 0,
+        "font_size": 14,
+        "font_weight": "regular",
+        "horizontal_align": "center",
+        "italic": false,
+        "line_through": false,
+        "text": "",
+        "text_background_color_type": 0,
+        "text_color": "#1f2329",
+        "text_color_type": 0,
+        "theme_text_background_color_code": -1,
+        "theme_text_color_code": -1,
+        "underline": false,
+        "vertical_align": "mid"
+      },
+      "type": "composite_shape",
+      "width": 1184,
+      "x": 48,
+      "y": 104,
+      "z_index": 3
+    },
+    {
+      "angle": 0,
+      "composite_shape": {
+        "type": "round_rect"
+      },
+      "height": 176,
+      "id": "o2:30",
+      "style": {
+        "border_color": "#8ea2bd",
+        "border_color_type": 1,
+        "border_opacity": 100,
+        "border_radius": {
+          "bottom_left": 14,
+          "bottom_right": 14,
+          "top_left": 14,
+          "top_right": 14
+        },
+        "border_style": "solid",
+        "border_width": "narrow",
+        "fill_color": "#ffffff",
+        "fill_color_type": 1,
+        "fill_opacity": 100
+      },
+      "text": {
+        "angle": 0,
+        "font_size": 14,
+        "font_weight": "regular",
+        "horizontal_align": "center",
+        "italic": false,
+        "line_through": false,
+        "text": "",
+        "text_background_color_type": 0,
+        "text_color": "#1f2329",
+        "text_color_type": 0,
+        "theme_text_background_color_code": -1,
+        "theme_text_color_code": -1,
+        "underline": false,
+        "vertical_align": "mid"
+      },
+      "type": "composite_shape",
+      "width": 1184,
+      "x": 48,
+      "y": 232,
+      "z_index": 10
+    },
+    {
+      "angle": 0,
+      "composite_shape": {
+        "type": "round_rect"
+      },
+      "height": 84,
+      "id": "o2:33",
+      "style": {
+        "border_color": "#8b5cf6",
+        "border_color_type": 1,
+        "border_opacity": 100,
+        "border_radius": {
+          "bottom_left": 14,
+          "bottom_right": 14,
+          "top_left": 14,
+          "top_right": 14
+        },
+        "border_style": "solid",
+        "border_width": "narrow",
+        "fill_color": "#f2eafe",
+        "fill_color_type": 1,
+        "fill_opacity": 100
+      },
+      "text": {
+        "angle": 0,
+        "font_size": 14,
+        "font_weight": "regular",
+        "horizontal_align": "center",
+        "italic": false,
+        "line_through": false,
+        "text": "",
+        "text_background_color_type": 0,
+        "text_color": "#1f2329",
+        "text_color_type": 0,
+        "theme_text_background_color_code": -1,
+        "theme_text_color_code": -1,
+        "underline": false,
+        "vertical_align": "mid"
+      },
+      "type": "composite_shape",
+      "width": 249,
+      "x": 368,
+      "y": 296,
+      "z_index": 16
+    },
+    {
+      "angle": 0,
+      "composite_shape": {
+        "type": "round_rect"
+      },
+      "height": 84,
+      "id": "o2:35",
+      "style": {
+        "border_color": "#42a566",
+        "border_color_type": 1,
+        "border_opacity": 100,
+        "border_radius": {
+          "bottom_left": 14,
+          "bottom_right": 14,
+          "top_left": 14,
+          "top_right": 14
+        },
+        "border_style": "solid",
+        "border_width": "narrow",
+        "fill_color": "#eaf6ed",
+        "fill_color_type": 1,
+        "fill_opacity": 100
+      },
+      "text": {
+        "angle": 0,
+        "font_size": 14,
+        "font_weight": "regular",
+        "horizontal_align": "center",
+        "italic": false,
+        "line_through": false,
+        "text": "",
+        "text_background_color_type": 0,
+        "text_color": "#1f2329",
+        "text_color_type": 0,
+        "theme_text_background_color_code": -1,
+        "theme_text_color_code": -1,
+        "underline": false,
+        "vertical_align": "mid"
+      },
+      "type": "composite_shape",
+      "width": 248,
+      "x": 952,
+      "y": 296,
+      "z_index": 22
+    },
+    {
+      "angle": 0,
+      "connector": {
+        "caption_auto_direction": false,
+        "end": {
+          "arrow_style": "none",
+          "position": {
+            "x": 640,
+            "y": 570
+          }
+        },
+        "shape": "straight",
+        "specified_coordinate": true,
+        "start": {
+          "arrow_style": "none",
+          "position": {
+            "x": 640,
+            "y": 540
+          }
+        },
+        "turning_points": []
+      },
+      "height": 30,
+      "id": "c2:19",
+      "style": {
+        "border_color": "#5a6878",
+        "border_color_type": 1,
+        "border_opacity": 100,
+        "border_style": "solid",
+        "border_width": "medium"
+      },
+      "type": "connector",
+      "width": 0,
+      "x": 640,
+      "y": 540,
+      "z_index": 32
+    },
+    {
+      "angle": 0,
+      "composite_shape": {
+        "type": "ellipse"
+      },
+      "height": 14,
+      "id": "o2:37",
+      "style": {
+        "border_style": "none",
+        "fill_color": "#2583e8",
+        "fill_color_type": 1,
+        "fill_opacity": 100
+      },
+      "text": {
+        "angle": 0,
+        "font_size": 14,
+        "font_weight": "regular",
+        "horizontal_align": "center",
+        "italic": false,
+        "line_through": false,
+        "text": "",
+        "text_background_color_type": 0,
+        "text_color": "#1f2329",
+        "text_color_type": 0,
+        "theme_text_background_color_code": -1,
+        "theme_text_color_code": -1,
+        "underline": false,
+        "vertical_align": "mid"
+      },
+      "type": "composite_shape",
+      "width": 14,
+      "x": 69,
+      "y": 469,
+      "z_index": 29
+    },
+    {
+      "angle": 0,
+      "connector": {
+        "caption_auto_direction": false,
+        "end": {
+          "arrow_style": "none",
+          "position": {
+            "x": 640,
+            "y": 570
+          }
+        },
+        "shape": "straight",
+        "specified_coordinate": true,
+        "start": {
+          "arrow_style": "none",
+          "position": {
+            "x": 648,
+            "y": 562
+          }
+        },
+        "turning_points": []
+      },
+      "height": 8,
+      "id": "c2:21",
+      "style": {
+        "border_color": "#5a6878",
+        "border_color_type": 1,
+        "border_opacity": 100,
+        "border_style": "solid",
+        "border_width": "medium"
+      },
+      "type": "connector",
+      "width": 8,
+      "x": 640,
+      "y": 562,
+      "z_index": 34
+    },
+    {
+      "angle": 0,
+      "height": 28.959999084472656,
+      "id": "a2:50",
+      "text": {
+        "angle": 0,
+        "font_size": 20,
+        "font_weight": "bold",
+        "horizontal_align": "center",
+        "italic": false,
+        "line_through": false,
+        "text": "数据与基础设施",
+        "text_background_color_type": 0,
+        "text_color": "#ffffff",
+        "text_color_type": 1,
+        "theme_text_background_color_code": -1,
+        "underline": false,
+        "vertical_align": "top"
+      },
+      "type": "text_shape",
+      "width": 175,
+      "x": 552.5,
+      "y": 590.469970703125,
+      "z_index": 37
+    },
+    {
+      "angle": 0,
+      "composite_shape": {
+        "type": "rect"
+      },
+      "height": 720,
+      "id": "o2:27",
+      "style": {
+        "border_style": "none",
+        "fill_color": "#f5f7fb",
+        "fill_color_type": 1,
+        "fill_opacity": 100
+      },
+      "text": {
+        "angle": 0,
+        "font_size": 14,
+        "font_weight": "regular",
+        "horizontal_align": "center",
+        "italic": false,
+        "line_through": false,
+        "text": "",
+        "text_background_color_type": 0,
+        "text_color": "#1f2329",
+        "text_color_type": 0,
+        "theme_text_background_color_code": -1,
+        "theme_text_color_code": -1,
+        "underline": false,
+        "vertical_align": "mid"
+      },
+      "type": "composite_shape",
+      "width": 1280,
+      "x": 0,
+      "y": 0,
+      "z_index": 0
+    },
+    {
+      "angle": 0,
+      "height": 40.54399871826172,
+      "id": "a2:35",
+      "text": {
+        "angle": 0,
+        "font_size": 28,
+        "font_weight": "bold",
+        "horizontal_align": "left",
+        "italic": false,
+        "line_through": false,
+        "text": "SkillHub 一期｜应用架构",
+        "text_background_color_type": 0,
+        "text_color": "#142a4b",
+        "text_color_type": 1,
+        "theme_text_background_color_code": -1,
+        "underline": false,
+        "vertical_align": "top"
+      },
+      "type": "text_shape",
+      "width": 380,
+      "x": 48,
+      "y": 15.057999610900879,
+      "z_index": 1
+    },
+    {
+      "angle": 0,
+      "composite_shape": {
+        "type": "ellipse"
+      },
+      "height": 14,
+      "id": "o2:31",
+      "style": {
+        "border_style": "none",
+        "fill_color": "#8ea2bd",
+        "fill_color_type": 1,
+        "fill_opacity": 100
+      },
+      "text": {
+        "angle": 0,
+        "font_size": 14,
+        "font_weight": "regular",
+        "horizontal_align": "center",
+        "italic": false,
+        "line_through": false,
+        "text": "",
+        "text_background_color_type": 0,
+        "text_color": "#1f2329",
+        "text_color_type": 0,
+        "theme_text_background_color_code": -1,
+        "theme_text_color_code": -1,
+        "underline": false,
+        "vertical_align": "mid"
+      },
+      "type": "composite_shape",
+      "width": 14,
+      "x": 69,
+      "y": 253,
+      "z_index": 11
+    },
+    {
+      "angle": 0,
+      "height": 27.511999130249023,
+      "id": "a2:44",
+      "text": {
+        "angle": 0,
+        "font_size": 19,
+        "font_weight": "bold",
+        "horizontal_align": "center",
+        "italic": false,
+        "line_through": false,
+        "text": "审核治理",
+        "text_background_color_type": 0,
+        "text_color": "#142a4b",
+        "text_color_type": 1,
+        "theme_text_background_color_code": -1,
+        "underline": false,
+        "vertical_align": "top"
+      },
+      "type": "text_shape",
+      "width": 97,
+      "x": 740,
+      "y": 306.6465148925781,
+      "z_index": 20
+    },
+    {
+      "angle": 0,
+      "composite_shape": {
+        "type": "round_rect"
+      },
+      "height": 92,
+      "id": "o2:36",
+      "style": {
+        "border_color": "#2583e8",
+        "border_color_type": 1,
+        "border_opacity": 100,
+        "border_radius": {
+          "bottom_left": 14,
+          "bottom_right": 14,
+          "top_left": 14,
+          "top_right": 14
+        },
+        "border_style": "solid",
+        "border_width": "narrow",
+        "fill_color": "#ecf7ff",
+        "fill_color_type": 1,
+        "fill_opacity": 100
+      },
+      "text": {
+        "angle": 0,
+        "font_size": 14,
+        "font_weight": "regular",
+        "horizontal_align": "center",
+        "italic": false,
+        "line_through": false,
+        "text": "",
+        "text_background_color_type": 0,
+        "text_color": "#1f2329",
+        "text_color_type": 0,
+        "theme_text_background_color_code": -1,
+        "theme_text_color_code": -1,
+        "underline": false,
+        "vertical_align": "mid"
+      },
+      "type": "composite_shape",
+      "width": 1184,
+      "x": 48,
+      "y": 448,
+      "z_index": 28
+    },
+    {
+      "angle": 0,
+      "composite_shape": {
+        "type": "ellipse"
+      },
+      "height": 14,
+      "id": "o2:29",
+      "style": {
+        "border_style": "none",
+        "fill_color": "#3b82f6",
+        "fill_color_type": 1,
+        "fill_opacity": 100
+      },
+      "text": {
+        "angle": 0,
+        "font_size": 14,
+        "font_weight": "regular",
+        "horizontal_align": "center",
+        "italic": false,
+        "line_through": false,
+        "text": "",
+        "text_background_color_type": 0,
+        "text_color": "#1f2329",
+        "text_color_type": 0,
+        "theme_text_background_color_code": -1,
+        "theme_text_color_code": -1,
+        "underline": false,
+        "vertical_align": "mid"
+      },
+      "type": "composite_shape",
+      "width": 14,
+      "x": 69,
+      "y": 125,
+      "z_index": 4
+    },
+    {
+      "angle": 0,
+      "connector": {
+        "caption_auto_direction": false,
+        "end": {
+          "arrow_style": "none",
+          "position": {
+            "x": 640,
+            "y": 222
+          }
+        },
+        "shape": "straight",
+        "specified_coordinate": true,
+        "start": {
+          "arrow_style": "none",
+          "position": {
+            "x": 632,
+            "y": 214
+          }
+        },
+        "turning_points": []
+      },
+      "height": 8,
+      "id": "c2:14",
+      "style": {
+        "border_color": "#5a6878",
+        "border_color_type": 1,
+        "border_opacity": 100,
+        "border_style": "solid",
+        "border_width": "medium"
+      },
+      "type": "connector",
+      "width": 8,
+      "x": 632,
+      "y": 214,
+      "z_index": 8
+    },
+    {
+      "angle": 0,
+      "composite_shape": {
+        "type": "round_rect"
+      },
+      "height": 84,
+      "id": "o2:34",
+      "style": {
+        "border_color": "#f59e0b",
+        "border_color_type": 1,
+        "border_opacity": 100,
+        "border_radius": {
+          "bottom_left": 14,
+          "bottom_right": 14,
+          "top_left": 14,
+          "top_right": 14
+        },
+        "border_style": "solid",
+        "border_width": "narrow",
+        "fill_color": "#fff5e8",
+        "fill_color_type": 1,
+        "fill_opacity": 100
+      },
+      "text": {
+        "angle": 0,
+        "font_size": 14,
+        "font_weight": "regular",
+        "horizontal_align": "center",
+        "italic": false,
+        "line_through": false,
+        "text": "",
+        "text_background_color_type": 0,
+        "text_color": "#1f2329",
+        "text_color_type": 0,
+        "theme_text_background_color_code": -1,
+        "theme_text_color_code": -1,
+        "underline": false,
+        "vertical_align": "mid"
+      },
+      "type": "composite_shape",
+      "width": 249,
+      "x": 664,
+      "y": 296,
+      "z_index": 19
+    },
+    {
+      "angle": 0,
+      "connector": {
+        "caption_auto_direction": false,
+        "end": {
+          "arrow_style": "none",
+          "position": {
+            "x": 640,
+            "y": 438
+          }
+        },
+        "shape": "straight",
+        "specified_coordinate": true,
+        "start": {
+          "arrow_style": "none",
+          "position": {
+            "x": 640,
+            "y": 408
+          }
+        },
+        "turning_points": []
+      },
+      "height": 30,
+      "id": "c2:16",
+      "style": {
+        "border_color": "#5a6878",
+        "border_color_type": 1,
+        "border_opacity": 100,
+        "border_style": "solid",
+        "border_width": "medium"
+      },
+      "type": "connector",
+      "width": 0,
+      "x": 640,
+      "y": 408,
+      "z_index": 25
+    },
+    {
+      "angle": 0,
+      "connector": {
+        "caption_auto_direction": false,
+        "end": {
+          "arrow_style": "none",
+          "position": {
+            "x": 640,
+            "y": 570
+          }
+        },
+        "shape": "straight",
+        "specified_coordinate": true,
+        "start": {
+          "arrow_style": "none",
+          "position": {
+            "x": 632,
+            "y": 562
+          }
+        },
+        "turning_points": []
+      },
+      "height": 8,
+      "id": "c2:20",
+      "style": {
+        "border_color": "#5a6878",
+        "border_color_type": 1,
+        "border_opacity": 100,
+        "border_style": "solid",
+        "border_width": "medium"
+      },
+      "type": "connector",
+      "width": 8,
+      "x": 632,
+      "y": 562,
+      "z_index": 33
+    },
+    {
+      "angle": 0,
+      "height": 23.167999267578125,
+      "id": "a2:38",
+      "text": {
+        "angle": 0,
+        "font_size": 16,
+        "font_weight": "regular",
+        "horizontal_align": "center",
+        "italic": false,
+        "line_through": false,
+        "text": "Web 门户　｜　CLI 工具　｜　开放 API　｜　管理后台",
+        "text_background_color_type": 0,
+        "text_color": "#263b5e",
+        "text_color_type": 1,
+        "theme_text_background_color_code": -1,
+        "underline": false,
+        "vertical_align": "top"
+      },
+      "type": "text_shape",
+      "width": 405,
+      "x": 437.5,
+      "y": 149.17599487304688,
+      "z_index": 6
+    },
+    {
+      "angle": 0,
+      "height": 27.511999130249023,
+      "id": "a2:42",
+      "text": {
+        "angle": 0,
+        "font_size": 19,
+        "font_weight": "bold",
+        "horizontal_align": "center",
+        "italic": false,
+        "line_through": false,
+        "text": "能力发现",
+        "text_background_color_type": 0,
+        "text_color": "#142a4b",
+        "text_color_type": 1,
+        "theme_text_background_color_code": -1,
+        "underline": false,
+        "vertical_align": "top"
+      },
+      "type": "text_shape",
+      "width": 97,
+      "x": 444,
+      "y": 306.6465148925781,
+      "z_index": 17
+    },
+    {
+      "angle": 0,
+      "composite_shape": {
+        "type": "ellipse"
+      },
+      "height": 14,
+      "id": "o2:39",
+      "style": {
+        "border_style": "none",
+        "fill_color": "#6ea8ff",
+        "fill_color_type": 1,
+        "fill_opacity": 100
+      },
+      "text": {
+        "angle": 0,
+        "font_size": 14,
+        "font_weight": "regular",
+        "horizontal_align": "center",
+        "italic": false,
+        "line_through": false,
+        "text": "",
+        "text_background_color_type": 0,
+        "text_color": "#1f2329",
+        "text_color_type": 0,
+        "theme_text_background_color_code": -1,
+        "theme_text_color_code": -1,
+        "underline": false,
+        "vertical_align": "mid"
+      },
+      "type": "composite_shape",
+      "width": 14,
+      "x": 69,
+      "y": 601,
+      "z_index": 36
+    },
+    {
+      "angle": 0,
+      "height": 23.167999267578125,
+      "id": "a2:51",
+      "text": {
+        "angle": 0,
+        "font_size": 16,
+        "font_weight": "regular",
+        "horizontal_align": "center",
+        "italic": false,
+        "line_through": false,
+        "text": "PostgreSQL 16（事实与全文搜索）　｜　Redis 7（Session / 缓存 / 锁 / 限流）　｜　S3 / MinIO（包体与附件）　｜　Prometheus",
+        "text_background_color_type": 0,
+        "text_color": "#eaf2ff",
+        "text_color_type": 1,
+        "theme_text_background_color_code": -1,
+        "underline": false,
+        "vertical_align": "top"
+      },
+      "type": "text_shape",
+      "width": 945,
+      "x": 167.5,
+      "y": 628.176025390625,
+      "z_index": 38
+    },
+    {
+      "angle": 0,
+      "height": 20.27199935913086,
+      "id": "a2:36",
+      "text": {
+        "angle": 0,
+        "font_size": 14,
+        "font_weight": "regular",
+        "horizontal_align": "left",
+        "italic": false,
+        "line_through": false,
+        "text": "访问入口 → 核心业务域 → 平台支撑 → 数据基础设施；一期聚焦 Skill 注册中心",
+        "text_background_color_type": 0,
+        "text_color": "#5b6b84",
+        "text_color_type": 1,
+        "theme_text_background_color_code": -1,
+        "underline": false,
+        "vertical_align": "top"
+      },
+      "type": "text_shape",
+      "width": 520,
+      "x": 48,
+      "y": 61.52899932861328,
+      "z_index": 2
+    },
+    {
+      "angle": 0,
+      "height": 28.959999084472656,
+      "id": "a2:37",
+      "text": {
+        "angle": 0,
+        "font_size": 20,
+        "font_weight": "bold",
+        "horizontal_align": "center",
+        "italic": false,
+        "line_through": false,
+        "text": "访问与接入层",
+        "text_background_color_type": 0,
+        "text_color": "#142a4b",
+        "text_color_type": 1,
+        "theme_text_background_color_code": -1,
+        "underline": false,
+        "vertical_align": "top"
+      },
+      "type": "text_shape",
+      "width": 151,
+      "x": 564.5,
+      "y": 114.47000122070312,
+      "z_index": 5
+    },
+    {
+      "angle": 0,
+      "connector": {
+        "caption_auto_direction": false,
+        "end": {
+          "arrow_style": "none",
+          "position": {
+            "x": 640,
+            "y": 222
+          }
+        },
+        "shape": "straight",
+        "specified_coordinate": true,
+        "start": {
+          "arrow_style": "none",
+          "position": {
+            "x": 648,
+            "y": 214
+          }
+        },
+        "turning_points": []
+      },
+      "height": 8,
+      "id": "c2:15",
+      "style": {
+        "border_color": "#5a6878",
+        "border_color_type": 1,
+        "border_opacity": 100,
+        "border_style": "solid",
+        "border_width": "medium"
+      },
+      "type": "connector",
+      "width": 8,
+      "x": 640,
+      "y": 214,
+      "z_index": 9
+    },
+    {
+      "angle": 0,
+      "height": 27.511999130249023,
+      "id": "a2:40",
+      "text": {
+        "angle": 0,
+        "font_size": 19,
+        "font_weight": "bold",
+        "horizontal_align": "center",
+        "italic": false,
+        "line_through": false,
+        "text": "能力发布",
+        "text_background_color_type": 0,
+        "text_color": "#142a4b",
+        "text_color_type": 1,
+        "theme_text_background_color_code": -1,
+        "underline": false,
+        "vertical_align": "top"
+      },
+      "type": "text_shape",
+      "width": 97,
+      "x": 156,
+      "y": 306.6465148925781,
+      "z_index": 14
+    },
+    {
+      "angle": 0,
+      "height": 20.27199935913086,
+      "id": "a2:41",
+      "text": {
+        "angle": 0,
+        "font_size": 14,
+        "font_weight": "regular",
+        "horizontal_align": "center",
+        "italic": false,
+        "line_through": false,
+        "text": "上传 · 包校验 · 版本 · 生命周期",
+        "text_background_color_type": 0,
+        "text_color": "#566781",
+        "text_color_type": 1,
+        "theme_text_background_color_code": -1,
+        "underline": false,
+        "vertical_align": "top"
+      },
+      "type": "text_shape",
+      "width": 198,
+      "x": 105.5,
+      "y": 340.52899169921875,
+      "z_index": 15
+    },
+    {
+      "angle": 0,
+      "height": 23.167999267578125,
+      "id": "a2:49",
+      "text": {
+        "angle": 0,
+        "font_size": 16,
+        "font_weight": "regular",
+        "horizontal_align": "center",
+        "italic": false,
+        "line_through": false,
+        "text": "认证与会话（飞书 / 本地 / Token / Device Flow）　｜　安全扫描器　｜　通知中心（SSE / Email）　｜　审计与限流",
+        "text_background_color_type": 0,
+        "text_color": "#263b5e",
+        "text_color_type": 1,
+        "theme_text_background_color_code": -1,
+        "underline": false,
+        "vertical_align": "top"
+      },
+      "type": "text_shape",
+      "width": 841,
+      "x": 219.5,
+      "y": 495.1759948730469,
+      "z_index": 31
+    },
+    {
+      "angle": 0,
+      "height": 28.959999084472656,
+      "id": "a2:39",
+      "text": {
+        "angle": 0,
+        "font_size": 20,
+        "font_weight": "bold",
+        "horizontal_align": "center",
+        "italic": false,
+        "line_through": false,
+        "text": "核心业务域",
+        "text_background_color_type": 0,
+        "text_color": "#142a4b",
+        "text_color_type": 1,
+        "theme_text_background_color_code": -1,
+        "underline": false,
+        "vertical_align": "top"
+      },
+      "type": "text_shape",
+      "width": 126,
+      "x": 577,
+      "y": 240.47000122070312,
+      "z_index": 12
+    },
+    {
+      "angle": 0,
+      "height": 27.511999130249023,
+      "id": "a2:46",
+      "text": {
+        "angle": 0,
+        "font_size": 19,
+        "font_weight": "bold",
+        "horizontal_align": "center",
+        "italic": false,
+        "line_through": false,
+        "text": "命名空间",
+        "text_background_color_type": 0,
+        "text_color": "#142a4b",
+        "text_color_type": 1,
+        "theme_text_background_color_code": -1,
+        "underline": false,
+        "vertical_align": "top"
+      },
+      "type": "text_shape",
+      "width": 97,
+      "x": 1027.5,
+      "y": 306.6465148925781,
+      "z_index": 23
+    },
+    {
+      "angle": 0,
+      "height": 20.27199935913086,
+      "id": "a2:47",
+      "text": {
+        "angle": 0,
+        "font_size": 14,
+        "font_weight": "regular",
+        "horizontal_align": "center",
+        "italic": false,
+        "line_through": false,
+        "text": "团队隔离 · RBAC · 成员 · 策略",
+        "text_background_color_type": 0,
+        "text_color": "#566781",
+        "text_color_type": 1,
+        "theme_text_background_color_code": -1,
+        "underline": false,
+        "vertical_align": "top"
+      },
+      "type": "text_shape",
+      "width": 194,
+      "x": 979,
+      "y": 340.52899169921875,
+      "z_index": 24
+    },
+    {
+      "angle": 0,
+      "connector": {
+        "caption_auto_direction": false,
+        "end": {
+          "arrow_style": "none",
+          "position": {
+            "x": 640,
+            "y": 438
+          }
+        },
+        "shape": "straight",
+        "specified_coordinate": true,
+        "start": {
+          "arrow_style": "none",
+          "position": {
+            "x": 632,
+            "y": 430
+          }
+        },
+        "turning_points": []
+      },
+      "height": 8,
+      "id": "c2:17",
+      "style": {
+        "border_color": "#5a6878",
+        "border_color_type": 1,
+        "border_opacity": 100,
+        "border_style": "solid",
+        "border_width": "medium"
+      },
+      "type": "connector",
+      "width": 8,
+      "x": 632,
+      "y": 430,
+      "z_index": 26
+    },
+    {
+      "angle": 0,
+      "connector": {
+        "caption_auto_direction": false,
+        "end": {
+          "arrow_style": "none",
+          "position": {
+            "x": 640,
+            "y": 438
+          }
+        },
+        "shape": "straight",
+        "specified_coordinate": true,
+        "start": {
+          "arrow_style": "none",
+          "position": {
+            "x": 648,
+            "y": 430
+          }
+        },
+        "turning_points": []
+      },
+      "height": 8,
+      "id": "c2:18",
+      "style": {
+        "border_color": "#5a6878",
+        "border_color_type": 1,
+        "border_opacity": 100,
+        "border_style": "solid",
+        "border_width": "medium"
+      },
+      "type": "connector",
+      "width": 8,
+      "x": 640,
+      "y": 430,
+      "z_index": 27
+    },
+    {
+      "angle": 0,
+      "connector": {
+        "caption_auto_direction": false,
+        "end": {
+          "arrow_style": "none",
+          "position": {
+            "x": 640,
+            "y": 222
+          }
+        },
+        "shape": "straight",
+        "specified_coordinate": true,
+        "start": {
+          "arrow_style": "none",
+          "position": {
+            "x": 640,
+            "y": 192
+          }
+        },
+        "turning_points": []
+      },
+      "height": 30,
+      "id": "c2:13",
+      "style": {
+        "border_color": "#5a6878",
+        "border_color_type": 1,
+        "border_opacity": 100,
+        "border_style": "solid",
+        "border_width": "medium"
+      },
+      "type": "connector",
+      "width": 0,
+      "x": 640,
+      "y": 192,
+      "z_index": 7
+    },
+    {
+      "angle": 0,
+      "composite_shape": {
+        "type": "round_rect"
+      },
+      "height": 84,
+      "id": "o2:32",
+      "style": {
+        "border_color": "#625bff",
+        "border_color_type": 1,
+        "border_opacity": 100,
+        "border_radius": {
+          "bottom_left": 14,
+          "bottom_right": 14,
+          "top_left": 14,
+          "top_right": 14
+        },
+        "border_style": "solid",
+        "border_width": "narrow",
+        "fill_color": "#eef0ff",
+        "fill_color_type": 1,
+        "fill_opacity": 100
+      },
+      "text": {
+        "angle": 0,
+        "font_size": 14,
+        "font_weight": "regular",
+        "horizontal_align": "center",
+        "italic": false,
+        "line_through": false,
+        "text": "",
+        "text_background_color_type": 0,
+        "text_color": "#1f2329",
+        "text_color_type": 0,
+        "theme_text_background_color_code": -1,
+        "theme_text_color_code": -1,
+        "underline": false,
+        "vertical_align": "mid"
+      },
+      "type": "composite_shape",
+      "width": 249,
+      "x": 80,
+      "y": 296,
+      "z_index": 13
+    },
+    {
+      "angle": 0,
+      "height": 20.27199935913086,
+      "id": "a2:45",
+      "text": {
+        "angle": 0,
+        "font_size": 14,
+        "font_weight": "regular",
+        "horizontal_align": "center",
+        "italic": false,
+        "line_through": false,
+        "text": "扫描证据 · 人工审核 · 举报 · 下架",
+        "text_background_color_type": 0,
+        "text_color": "#566781",
+        "text_color_type": 1,
+        "theme_text_background_color_code": -1,
+        "underline": false,
+        "vertical_align": "top"
+      },
+      "type": "text_shape",
+      "width": 212,
+      "x": 682.5,
+      "y": 340.52899169921875,
+      "z_index": 21
+    },
+    {
+      "angle": 0,
+      "composite_shape": {
+        "type": "round_rect"
+      },
+      "height": 92,
+      "id": "o2:38",
+      "style": {
+        "border_color": "#19345e",
+        "border_color_type": 1,
+        "border_opacity": 100,
+        "border_radius": {
+          "bottom_left": 14,
+          "bottom_right": 14,
+          "top_left": 14,
+          "top_right": 14
+        },
+        "border_style": "solid",
+        "border_width": "narrow",
+        "fill_color": "#19345e",
+        "fill_color_type": 1,
+        "fill_opacity": 100
+      },
+      "text": {
+        "angle": 0,
+        "font_size": 14,
+        "font_weight": "regular",
+        "horizontal_align": "center",
+        "italic": false,
+        "line_through": false,
+        "text": "",
+        "text_background_color_type": 0,
+        "text_color": "#1f2329",
+        "text_color_type": 0,
+        "theme_text_background_color_code": -1,
+        "theme_text_color_code": -1,
+        "underline": false,
+        "vertical_align": "mid"
+      },
+      "type": "composite_shape",
+      "width": 1184,
+      "x": 48,
+      "y": 580,
+      "z_index": 35
+    }
+  ]
+}

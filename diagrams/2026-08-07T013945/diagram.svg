@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect x="0" y="0" width="1280" height="720" fill="#F5F7FB"/>
+
+  <text x="48" y="48" font-family="Noto Sans SC, sans-serif" font-size="28" font-weight="700" fill="#142A4B">SkillHub 一期｜应用架构</text>
+  <text x="48" y="78" font-family="Noto Sans SC, sans-serif" font-size="14" fill="#5B6B84">访问入口 → 核心业务域 → 平台支撑 → 数据基础设施；一期聚焦 Skill 注册中心</text>
+
+  <rect x="48" y="104" width="1184" height="88" rx="14" fill="#EAF3FF" stroke="#3B82F6" stroke-width="2"/>
+  <circle cx="76" cy="132" r="7" fill="#3B82F6"/>
+  <text x="640" y="138" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#142A4B">访问与接入层</text>
+  <text x="640" y="168" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="16" fill="#263B5E">Web 门户　｜　CLI 工具　｜　开放 API　｜　管理后台</text>
+
+  <line x1="640" y1="192" x2="640" y2="222" stroke="#5A6878" stroke-width="4"/>
+  <line x1="632" y1="214" x2="640" y2="222" stroke="#5A6878" stroke-width="4"/>
+  <line x1="648" y1="214" x2="640" y2="222" stroke="#5A6878" stroke-width="4"/>
+
+  <rect x="48" y="232" width="1184" height="176" rx="14" fill="#FFFFFF" stroke="#8EA2BD" stroke-width="2"/>
+  <circle cx="76" cy="260" r="7" fill="#8EA2BD"/>
+  <text x="640" y="264" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#142A4B">核心业务域</text>
+
+  <rect x="80" y="296" width="249" height="84" rx="14" fill="#EEF0FF" stroke="#625BFF" stroke-width="2"/>
+  <text x="204.5" y="329" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#142A4B">能力发布</text>
+  <text x="204.5" y="357" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="14" fill="#566781">上传 · 包校验 · 版本 · 生命周期</text>
+
+  <rect x="368" y="296" width="249" height="84" rx="14" fill="#F2EAFE" stroke="#8B5CF6" stroke-width="2"/>
+  <text x="492.5" y="329" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#142A4B">能力发现</text>
+  <text x="492.5" y="357" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="14" fill="#566781">全文搜索 · 分类 · 详情 · 订阅</text>
+
+  <rect x="664" y="296" width="249" height="84" rx="14" fill="#FFF5E8" stroke="#F59E0B" stroke-width="2"/>
+  <text x="788.5" y="329" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#142A4B">审核治理</text>
+  <text x="788.5" y="357" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="14" fill="#566781">扫描证据 · 人工审核 · 举报 · 下架</text>
+
+  <rect x="952" y="296" width="248" height="84" rx="14" fill="#EAF6ED" stroke="#42A566" stroke-width="2"/>
+  <text x="1076" y="329" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="19" font-weight="700" fill="#142A4B">命名空间</text>
+  <text x="1076" y="357" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="14" fill="#566781">团队隔离 · RBAC · 成员 · 策略</text>
+
+  <line x1="640" y1="408" x2="640" y2="438" stroke="#5A6878" stroke-width="4"/>
+  <line x1="632" y1="430" x2="640" y2="438" stroke="#5A6878" stroke-width="4"/>
+  <line x1="648" y1="430" x2="640" y2="438" stroke="#5A6878" stroke-width="4"/>
+
+  <rect x="48" y="448" width="1184" height="92" rx="14" fill="#ECF7FF" stroke="#2583E8" stroke-width="2"/>
+  <circle cx="76" cy="476" r="7" fill="#2583E8"/>
+  <text x="640" y="481" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#142A4B">统一平台支撑</text>
+  <text x="640" y="514" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="16" fill="#263B5E">认证与会话（飞书 / 本地 / Token / Device Flow）　｜　安全扫描器　｜　通知中心（SSE / Email）　｜　审计与限流</text>
+
+  <line x1="640" y1="540" x2="640" y2="570" stroke="#5A6878" stroke-width="4"/>
+  <line x1="632" y1="562" x2="640" y2="570" stroke="#5A6878" stroke-width="4"/>
+  <line x1="648" y1="562" x2="640" y2="570" stroke="#5A6878" stroke-width="4"/>
+
+  <rect x="48" y="580" width="1184" height="92" rx="14" fill="#19345E" stroke="#19345E" stroke-width="2"/>
+  <circle cx="76" cy="608" r="7" fill="#6EA8FF"/>
+  <text x="640" y="614" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF">数据与基础设施</text>
+  <text x="640" y="647" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="16" fill="#EAF2FF">PostgreSQL 16（事实与全文搜索）　｜　Redis 7（Session / 缓存 / 锁 / 限流）　｜　S3 / MinIO（包体与附件）　｜　Prometheus</text>
+</svg>

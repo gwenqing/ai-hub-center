@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect x="0" y="0" width="1280" height="720" rx="28" fill="#F6F8FC"/>
+
+  <circle cx="92" cy="642" r="26" fill="#E8F6ED"/>
+
+  <text x="64" y="72" font-size="30" font-weight="700" fill="#182F55">SkillHub｜交付里程碑与预期对齐</text>
+  <text x="64" y="108" font-size="15" fill="#62708A">需求方预期与实际开发节奏对齐（时间待补充）</text>
+
+  <rect x="929" y="44" width="274" height="74" rx="16" fill="#FFFFFF" stroke="#D8E0EC" stroke-width="1.5"/>
+  <circle cx="958" cy="70" r="7" fill="#FFFFFF" stroke="#66758C" stroke-width="2"/>
+  <text x="976" y="75" font-size="13" fill="#53627A">需求方预期</text>
+  <circle cx="1077" cy="70" r="7" fill="#182F55"/>
+  <text x="1095" y="75" font-size="13" fill="#53627A">实际时间</text>
+  <text x="958" y="100" font-size="12" fill="#8590A3">所有时间字段均可直接编辑</text>
+
+  <text x="64" y="180" font-size="13" font-weight="600" fill="#7A879B">DELIVERY ROADMAP</text>
+  <line x1="174" y1="272" x2="1106" y2="272" stroke="#CAD3E1" stroke-width="7" stroke-linecap="round"/>
+  <line x1="174" y1="272" x2="640" y2="272" stroke="#3478F6" stroke-width="7" stroke-linecap="round"/>
+  <line x1="640" y1="272" x2="1106" y2="272" stroke="#F59E0B" stroke-width="7" stroke-linecap="round"/>
+  <polyline points="1104,257 1128,272 1104,287" fill="none" stroke="#43A969" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <line x1="230" y1="272" x2="230" y2="318" stroke="#3478F6" stroke-width="3"/>
+  <circle cx="230" cy="272" r="26" fill="#FFFFFF" stroke="#3478F6" stroke-width="5"/>
+  <circle cx="230" cy="272" r="10" fill="#3478F6"/>
+  <text x="230" y="226" text-anchor="middle" font-size="13" font-weight="600" fill="#3478F6">阶段 01</text>
+
+  <line x1="640" y1="272" x2="640" y2="318" stroke="#F59E0B" stroke-width="3"/>
+  <circle cx="640" cy="272" r="26" fill="#FFFFFF" stroke="#F59E0B" stroke-width="5"/>
+  <circle cx="640" cy="272" r="10" fill="#F59E0B"/>
+  <text x="640" y="226" text-anchor="middle" font-size="13" font-weight="600" fill="#D98400">阶段 02</text>
+
+  <line x1="1050" y1="272" x2="1050" y2="318" stroke="#43A969" stroke-width="3"/>
+  <circle cx="1050" cy="272" r="26" fill="#FFFFFF" stroke="#43A969" stroke-width="5"/>
+  <circle cx="1050" cy="272" r="10" fill="#43A969"/>
+  <text x="1050" y="226" text-anchor="middle" font-size="13" font-weight="600" fill="#318453">阶段 03</text>
+
+  <rect x="72" y="318" width="316" height="294" rx="22" fill="#FFFFFF" stroke="#3478F6" stroke-width="2"/>
+  <rect x="72" y="318" width="316" height="74" rx="22" fill="#EAF2FF"/>
+  <rect x="72" y="372" width="316" height="20" fill="#EAF2FF"/>
+  <circle cx="112" cy="355" r="19" fill="#3478F6"/>
+  <path d="M102 355 L109 362 L123 347" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="145" y="363" font-size="23" font-weight="700" fill="#18345F">部署上线</text>
+  <text x="96" y="427" font-size="12" font-weight="600" fill="#7B879A">预期时间</text>
+  <rect x="96" y="444" width="268" height="47" rx="12" fill="#F8FAFD" stroke="#D7DFEA" stroke-width="1.5"/>
+  <circle cx="116" cy="467" r="6" fill="#FFFFFF" stroke="#66758C" stroke-width="2"/>
+  <text x="132" y="472" font-size="14" fill="#43516A">需求方 A 预期：待补充</text>
+  <rect x="96" y="502" width="268" height="47" rx="12" fill="#F8FAFD" stroke="#D7DFEA" stroke-width="1.5"/>
+  <circle cx="116" cy="525" r="6" fill="#FFFFFF" stroke="#66758C" stroke-width="2"/>
+  <text x="132" y="530" font-size="14" fill="#43516A">需求方 B 预期：待补充</text>
+  <rect x="96" y="560" width="268" height="35" rx="11" fill="#EAF2FF"/>
+  <circle cx="116" cy="577" r="6" fill="#3478F6"/>
+  <text x="132" y="582" font-size="14" font-weight="600" fill="#244F93">实际时间：待补充</text>
+
+  <rect x="482" y="318" width="316" height="294" rx="22" fill="#FFFFFF" stroke="#F59E0B" stroke-width="2"/>
+  <rect x="482" y="318" width="316" height="74" rx="22" fill="#FFF4E3"/>
+  <rect x="482" y="372" width="316" height="20" fill="#FFF4E3"/>
+  <circle cx="522" cy="355" r="19" fill="#F59E0B"/>
+  <path d="M512 355 L519 362 L533 347" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="555" y="363" font-size="23" font-weight="700" fill="#543A12">二开满足</text>
+  <text x="506" y="427" font-size="12" font-weight="600" fill="#7B879A">预期时间</text>
+  <rect x="506" y="444" width="268" height="47" rx="12" fill="#F8FAFD" stroke="#D7DFEA" stroke-width="1.5"/>
+  <circle cx="526" cy="467" r="6" fill="#FFFFFF" stroke="#66758C" stroke-width="2"/>
+  <text x="542" y="472" font-size="14" fill="#43516A">需求方 A 预期：待补充</text>
+  <rect x="506" y="502" width="268" height="47" rx="12" fill="#F8FAFD" stroke="#D7DFEA" stroke-width="1.5"/>
+  <circle cx="526" cy="525" r="6" fill="#FFFFFF" stroke="#66758C" stroke-width="2"/>
+  <text x="542" y="530" font-size="14" fill="#43516A">需求方 B 预期：待补充</text>
+  <rect x="506" y="560" width="268" height="35" rx="11" fill="#FFF4E3"/>
+  <circle cx="526" cy="577" r="6" fill="#F59E0B"/>
+  <text x="542" y="582" font-size="14" font-weight="600" fill="#8D5A00">实际时间：待补充</text>
+
+  <rect x="892" y="318" width="316" height="294" rx="22" fill="#FFFFFF" stroke="#43A969" stroke-width="2"/>
+  <rect x="892" y="318" width="316" height="74" rx="22" fill="#EAF7EF"/>
+  <rect x="892" y="372" width="316" height="20" fill="#EAF7EF"/>
+  <circle cx="932" cy="355" r="19" fill="#43A969"/>
+  <path d="M922 355 L929 362 L943 347" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="965" y="363" font-size="23" font-weight="700" fill="#204E32">能力中心拓展</text>
+  <text x="916" y="427" font-size="12" font-weight="600" fill="#7B879A">预期时间</text>
+  <rect x="916" y="444" width="268" height="47" rx="12" fill="#F8FAFD" stroke="#D7DFEA" stroke-width="1.5"/>
+  <circle cx="936" cy="467" r="6" fill="#FFFFFF" stroke="#66758C" stroke-width="2"/>
+  <text x="952" y="472" font-size="14" fill="#43516A">需求方 A 预期：待补充</text>
+  <rect x="916" y="502" width="268" height="47" rx="12" fill="#F8FAFD" stroke="#D7DFEA" stroke-width="1.5"/>
+  <circle cx="936" cy="525" r="6" fill="#FFFFFF" stroke="#66758C" stroke-width="2"/>
+  <text x="952" y="530" font-size="14" fill="#43516A">需求方 B 预期：待补充</text>
+  <rect x="916" y="560" width="268" height="35" rx="11" fill="#EAF7EF"/>
+  <circle cx="936" cy="577" r="6" fill="#43A969"/>
+  <text x="952" y="582" font-size="14" font-weight="600" fill="#2F7D4F">实际时间：待补充</text>
+
+  <rect x="72" y="648" width="1136" height="38" rx="12" fill="#182F55"/>
+  <text x="640" y="673" text-anchor="middle" font-size="14" fill="#FFFFFF">对齐原则：以需求方预期为输入，以实际交付时间为基准，滚动更新里程碑</text>
+</svg>

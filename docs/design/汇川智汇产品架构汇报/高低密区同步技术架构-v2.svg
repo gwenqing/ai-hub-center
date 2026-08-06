@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F8FAFD"/><stop offset="1" stop-color="#EEF3F9"/></linearGradient>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#102B53"/><stop offset="1" stop-color="#1E477C"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#EAF4FF"/><stop offset="1" stop-color="#F8FBFF"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E9F8EF"/><stop offset="1" stop-color="#F8FCF9"/></linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF2DF"/><stop offset="1" stop-color="#FFF9F0"/></linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFECEC"/><stop offset="1" stop-color="#FFF9F9"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#16365F" flood-opacity=".10"/></filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#2B6CB0"/></marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#248A57"/></marker>
+    <style>
+      text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;fill:#142A4A}
+      .title{font-size:34px;font-weight:800}.sub{font-size:16px;fill:#5C6F89}.band{font-size:21px;font-weight:750;fill:white}
+      .h{font-size:18px;font-weight:750}.b{font-size:14px;fill:#526681}.s{font-size:12px;fill:#667A94}.tiny{font-size:11px;fill:#6C7F97}
+      .box{fill:white;stroke:#B8C8DA;stroke-width:1.3}.blue{fill:url(#blue);stroke:#3A86E8;stroke-width:1.5}.green{fill:url(#green);stroke:#42A56A;stroke-width:1.5}.orange{fill:url(#orange);stroke:#E59322;stroke-width:1.5}.red{fill:url(#red);stroke:#E04B50;stroke-width:1.5}
+      .line{stroke:#2B6CB0;stroke-width:2.2;fill:none;marker-end:url(#arrow)}.gline{stroke:#248A57;stroke-width:3;fill:none;marker-end:url(#arrowGreen)}
+      .dash{stroke:#D64545;stroke-width:2;stroke-dasharray:8 7;fill:none}.pill{fill:#F3F6FA;stroke:#CAD5E2;stroke-width:1}
+    </style>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <text x="54" y="60" class="title">SkillHub｜高低密区同步技术架构</text>
+  <text x="54" y="91" class="sub">逻辑分层、模块职责与权限决策链｜技术架构不表达集群、节点或实例数量</text>
+
+  <!-- left layer labels -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="120" width="150" height="92" rx="14" fill="url(#navy)"/><text x="115" y="158" text-anchor="middle" class="band">1. 访问渠道</text><text x="115" y="184" text-anchor="middle" class="s" fill="#DCE8F7">用户与管理入口</text>
+    <rect x="40" y="228" width="150" height="128" rx="14" fill="#1769C2"/><text x="115" y="274" text-anchor="middle" class="band">2. 接入与身份</text><text x="115" y="302" text-anchor="middle" class="s" fill="#E6F1FF">认证、网关、上下文</text>
+    <rect x="40" y="372" width="150" height="230" rx="14" fill="#288454"/><text x="115" y="460" text-anchor="middle" class="band" font-size="18">3. 业务与控制面</text><text x="115" y="488" text-anchor="middle" class="s" fill="#E9FFF2">目录、治理、同步管理</text>
+    <rect x="40" y="618" width="150" height="212" rx="14" fill="#D17B12"/><text x="115" y="700" text-anchor="middle" class="band">4. 同步数据面</text><text x="115" y="728" text-anchor="middle" class="s" fill="#FFF4DF">机器身份搬运数据</text>
+    <rect x="40" y="846" width="150" height="100" rx="14" fill="#42566F"/><text x="115" y="887" text-anchor="middle" class="band">5. 可信底座</text><text x="115" y="913" text-anchor="middle" class="s" fill="#EDF3FA">安全与可观测</text>
+  </g>
+
+  <!-- access -->
+  <rect x="214" y="120" width="980" height="92" rx="16" class="box" filter="url(#shadow)"/>
+  <g><rect x="238" y="141" width="200" height="50" rx="11" class="blue"/><text x="338" y="171" text-anchor="middle" class="h">员工门户 Web</text>
+  <rect x="454" y="141" width="200" height="50" rx="11" class="blue"/><text x="554" y="171" text-anchor="middle" class="h">CLI / OpenAPI</text>
+  <rect x="670" y="141" width="230" height="50" rx="11" class="green"/><text x="785" y="171" text-anchor="middle" class="h">治理与审核工作台</text>
+  <rect x="916" y="141" width="250" height="50" rx="11" class="green"/><text x="1041" y="171" text-anchor="middle" class="h">同步管理台（超管）</text></g>
+
+  <!-- identity -->
+  <rect x="214" y="228" width="980" height="128" rx="16" class="blue" filter="url(#shadow)"/>
+  <g><rect x="238" y="253" width="200" height="76" rx="11" class="box"/><text x="338" y="282" text-anchor="middle" class="h">API Gateway</text><text x="338" y="307" text-anchor="middle" class="b">路由 / 限流 / CSRF</text>
+  <rect x="454" y="253" width="220" height="76" rx="11" class="box"/><text x="564" y="282" text-anchor="middle" class="h">AuthN 身份认证</text><text x="564" y="307" text-anchor="middle" class="b">SSO / OIDC / Session / Token</text>
+  <rect x="690" y="253" width="220" height="76" rx="11" class="box"/><text x="800" y="282" text-anchor="middle" class="h">身份上下文</text><text x="800" y="307" text-anchor="middle" class="b">userId / roles / namespace</text>
+  <rect x="926" y="253" width="240" height="76" rx="11" class="box"/><text x="1046" y="282" text-anchor="middle" class="h">工作负载认证</text><text x="1046" y="307" text-anchor="middle" class="b">mTLS / Service Account</text></g>
+
+  <!-- right permission control -->
+  <rect x="1218" y="120" width="342" height="710" rx="18" class="green" filter="url(#shadow)"/>
+  <text x="1389" y="158" text-anchor="middle" class="h">统一权限管控体系</text>
+  <text x="1244" y="193" class="b">认证 AuthN</text><rect x="1242" y="207" width="290" height="54" rx="10" class="box"/><text x="1387" y="230" text-anchor="middle" class="b">SSO / OIDC / Session / API Token</text><text x="1387" y="249" text-anchor="middle" class="tiny">人身份与机器身份严格分离</text>
+  <text x="1244" y="292" class="b">授权 AuthZ</text><rect x="1242" y="306" width="290" height="78" rx="10" class="box"/><text x="1387" y="332" text-anchor="middle" class="h">PDP 权限决策点</text><text x="1387" y="354" text-anchor="middle" class="b">RBAC + ABAC + Resource ACL</text><text x="1387" y="374" text-anchor="middle" class="tiny">角色、资源、密级、来源区、审批状态</text>
+  <text x="1244" y="415" class="b">职责分离</text><rect x="1242" y="429" width="290" height="94" rx="10" class="box"/><text x="1260" y="454" class="b">平台超管：配置与任务管理</text><text x="1260" y="476" class="b">数据所有者：申请与内容负责</text><text x="1260" y="498" class="b">安全审核人：双人审批</text><text x="1260" y="518" class="b">审计员：脱敏审计只读</text>
+  <text x="1244" y="555" class="b">SUPER_ADMIN 权限边界</text><rect x="1242" y="569" width="290" height="114" rx="10" class="box"/><text x="1260" y="595" class="b" fill="#248A57">✓ integration.manage</text><text x="1260" y="617" class="b" fill="#248A57">✓ sync.job.manage</text><text x="1260" y="639" class="b" fill="#248A57">✓ audit.metadata.read</text><text x="1260" y="662" class="b" fill="#D64545">✕ content.read / download / decrypt</text>
+  <text x="1244" y="716" class="b">强制执行点 PEP</text><rect x="1242" y="730" width="290" height="72" rx="10" class="box"/><text x="1387" y="756" text-anchor="middle" class="b">详情 / 搜索 / 下载 / 文件 / 同步</text><text x="1387" y="780" text-anchor="middle" class="tiny">所有读路径统一调用 PDP，不设超管旁路</text>
+
+  <!-- business/control -->
+  <rect x="214" y="372" width="980" height="230" rx="16" class="green" filter="url(#shadow)"/>
+  <text x="238" y="405" class="h">SkillHub 业务能力</text>
+  <g><rect x="238" y="421" width="210" height="66" rx="11" class="box"/><text x="343" y="449" text-anchor="middle" class="h">能力目录与搜索</text><text x="343" y="472" text-anchor="middle" class="b">Skill / Capability Catalog</text>
+  <rect x="464" y="421" width="210" height="66" rx="11" class="box"/><text x="569" y="449" text-anchor="middle" class="h">发布与版本生命周期</text><text x="569" y="472" text-anchor="middle" class="b">校验 / 扫描 / 审核 / 发布</text>
+  <rect x="690" y="421" width="210" height="66" rx="11" class="box"/><text x="795" y="449" text-anchor="middle" class="h">治理与审计</text><text x="795" y="472" text-anchor="middle" class="b">隐藏 / 下架 / 举报 / 追踪</text>
+  <rect x="916" y="421" width="250" height="66" rx="11" class="box"/><text x="1041" y="449" text-anchor="middle" class="h">资源访问服务</text><text x="1041" y="472" text-anchor="middle" class="b">详情 / 文件 / 下载 / 安装</text></g>
+  <text x="238" y="527" class="h">跨区同步控制面（不处理正文）</text>
+  <g><rect x="238" y="543" width="210" height="40" rx="10" class="pill"/><text x="343" y="568" text-anchor="middle" class="b">平台与连接器配置</text>
+  <rect x="464" y="543" width="210" height="40" rx="10" class="pill"/><text x="569" y="568" text-anchor="middle" class="b">同步任务状态机</text>
+  <rect x="690" y="543" width="210" height="40" rx="10" class="pill"/><text x="795" y="568" text-anchor="middle" class="b">审批 / 幂等 / 重试 / 死信</text>
+  <rect x="916" y="543" width="250" height="40" rx="10" class="pill"/><text x="1041" y="568" text-anchor="middle" class="b">Manifest / Hash / 来源映射</text></g>
+
+  <!-- data plane -->
+  <rect x="214" y="618" width="980" height="212" rx="16" class="orange" filter="url(#shadow)"/>
+  <rect x="238" y="649" width="248" height="146" rx="13" class="blue"/><text x="362" y="678" text-anchor="middle" class="h">低密数据访问域</text><rect x="258" y="696" width="208" height="36" rx="8" class="box"/><text x="362" y="719" text-anchor="middle" class="b">低密内容服务 / 对象存储</text><rect x="258" y="742" width="208" height="36" rx="8" class="box"/><text x="362" y="765" text-anchor="middle" class="b">Export Worker（机器身份）</text>
+  <rect x="528" y="649" width="350" height="146" rx="13" class="orange"/><text x="703" y="678" text-anchor="middle" class="h">跨区交换能力</text><rect x="548" y="696" width="145" height="36" rx="8" class="box"/><text x="620" y="719" text-anchor="middle" class="b">隔离队列</text><rect x="713" y="696" width="145" height="36" rx="8" class="box"/><text x="785" y="719" text-anchor="middle" class="b">签名与哈希</text><rect x="548" y="742" width="145" height="36" rx="8" class="box"/><text x="620" y="765" text-anchor="middle" class="b">DLP / 病毒扫描</text><rect x="713" y="742" width="145" height="36" rx="8" class="box"/><text x="785" y="765" text-anchor="middle" class="b">审批校验 / 防重放</text>
+  <rect x="920" y="649" width="246" height="146" rx="13" class="red"/><text x="1043" y="678" text-anchor="middle" class="h">高密数据访问域</text><rect x="940" y="696" width="206" height="36" rx="8" class="box"/><text x="1043" y="719" text-anchor="middle" class="b">Import Worker（机器身份）</text><rect x="940" y="742" width="206" height="36" rx="8" class="box"/><text x="1043" y="765" text-anchor="middle" class="b">高密内容服务 / 对象存储</text>
+  <path d="M486 722 H523" class="gline"/><path d="M878 722 H915" class="gline"/><text x="703" y="816" text-anchor="middle" class="b">批准后的单向数据包；控制面只持有任务 ID、对象 ID、版本、哈希和审批单号</text>
+
+  <!-- foundation -->
+  <rect x="214" y="846" width="1346" height="100" rx="16" fill="#F5F7FA" stroke="#899AAF" stroke-width="1.3" filter="url(#shadow)"/>
+  <g><rect x="238" y="868" width="232" height="55" rx="10" class="box"/><text x="354" y="892" text-anchor="middle" class="h">独立 KMS / Secret</text><text x="354" y="912" text-anchor="middle" class="tiny">信封加密，超管无 Decrypt</text>
+  <rect x="486" y="868" width="232" height="55" rx="10" class="box"/><text x="602" y="892" text-anchor="middle" class="h">不可篡改审计</text><text x="602" y="912" text-anchor="middle" class="tiny">审批、任务、访问拒绝、哈希</text>
+  <rect x="734" y="868" width="232" height="55" rx="10" class="box"/><text x="850" y="892" text-anchor="middle" class="h">可观测与告警</text><text x="850" y="912" text-anchor="middle" class="tiny">Metrics / Trace / 脱敏日志</text>
+  <rect x="982" y="868" width="232" height="55" rx="10" class="box"/><text x="1098" y="892" text-anchor="middle" class="h">网络与零信任</text><text x="1098" y="912" text-anchor="middle" class="tiny">最小权限 / mTLS / 防横移</text>
+  <rect x="1230" y="868" width="302" height="55" rx="10" class="box"/><text x="1381" y="892" text-anchor="middle" class="h">现有模块 + 新 integration 模块</text><text x="1381" y="912" text-anchor="middle" class="tiny">app / domain / auth / search / storage / notification</text></g>
+  <rect x="214" y="963" width="1346" height="25" rx="12" fill="url(#navy)"/><text x="887" y="981" text-anchor="middle" font-size="13" font-weight="700" style="fill:#FFFFFF">核心边界：人只管理任务与策略；业务内容只在受控数据面由工作负载身份处理</text>
+</svg>

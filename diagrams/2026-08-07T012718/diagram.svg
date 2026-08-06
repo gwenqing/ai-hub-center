@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect x="0" y="0" width="1280" height="720" fill="#F7F9FC"/>
+
+  <text x="55" y="49" fill="#142B4F" font-family="Noto Sans SC, sans-serif" font-size="28" font-weight="700">SkillHub｜企业 AI 能力注册中心定位</text>
+  <text x="56" y="79" fill="#526985" font-family="Noto Sans SC, sans-serif" font-size="14">连接器而非替代者：在各团队现有平台之上建立统一注册、治理、发现与分发层</text>
+
+  <rect x="55" y="124" width="321" height="416" rx="15" fill="#F0F3F7" stroke="#7890AC" stroke-width="1.5"/>
+  <text x="215.5" y="165" text-anchor="middle" fill="#142B4F" font-family="Noto Sans SC, sans-serif" font-size="21" font-weight="700">各团队现有能力与平台</text>
+
+  <rect x="92" y="200" width="248" height="64" rx="14" fill="#FFFFFF" stroke="#9EB5D0" stroke-width="1.5"/>
+  <text x="216" y="239" text-anchor="middle" fill="#142B4F" font-family="Noto Sans SC, sans-serif" font-size="16">研发团队 Skill / 脚本</text>
+
+  <rect x="92" y="292" width="248" height="64" rx="14" fill="#FFFFFF" stroke="#9EB5D0" stroke-width="1.5"/>
+  <text x="216" y="332" text-anchor="middle" fill="#142B4F" font-family="Noto Sans SC, sans-serif" font-size="16">inoai / Dify Agent · Workflow</text>
+
+  <rect x="92" y="384" width="248" height="64" rx="14" fill="#FFFFFF" stroke="#9EB5D0" stroke-width="1.5"/>
+  <text x="216" y="424" text-anchor="middle" fill="#142B4F" font-family="Noto Sans SC, sans-serif" font-size="16">部门平台 / Git / IDE 工具</text>
+
+  <line x1="376" y1="332" x2="424" y2="332" stroke="#536575" stroke-width="2.5"/>
+  <polygon points="424,324 447,332 424,340" fill="#536575"/>
+
+  <rect x="448" y="108" width="384" height="449" rx="15" fill="#EAF3FF" stroke="#3788FF" stroke-width="1.7"/>
+  <text x="640" y="153" text-anchor="middle" fill="#142B4F" font-family="Noto Sans SC, sans-serif" font-size="21" font-weight="700">SkillHub 注册与分发层</text>
+
+  <rect x="488" y="192" width="144" height="77" rx="14" fill="#FFFFFF" stroke="#3D8BFF" stroke-width="1.6"/>
+  <text x="560" y="225" text-anchor="middle" fill="#142B4F" font-family="Noto Sans SC, sans-serif" font-size="19" font-weight="700">统一注册</text>
+  <text x="560" y="249" text-anchor="middle" fill="#526985" font-family="Noto Sans SC, sans-serif" font-size="14">目录 · 版本 · 来源</text>
+
+  <rect x="648" y="192" width="144" height="77" rx="14" fill="#FFF8EC" stroke="#F18B00" stroke-width="1.6"/>
+  <text x="720" y="225" text-anchor="middle" fill="#142B4F" font-family="Noto Sans SC, sans-serif" font-size="19" font-weight="700">可信治理</text>
+  <text x="720" y="249" text-anchor="middle" fill="#526985" font-family="Noto Sans SC, sans-serif" font-size="14">扫描 · 审核 · 审计</text>
+
+  <rect x="488" y="296" width="144" height="77" rx="14" fill="#F4EEFF" stroke="#8B5CFF" stroke-width="1.6"/>
+  <text x="560" y="329" text-anchor="middle" fill="#142B4F" font-family="Noto Sans SC, sans-serif" font-size="19" font-weight="700">统一发现</text>
+  <text x="560" y="353" text-anchor="middle" fill="#526985" font-family="Noto Sans SC, sans-serif" font-size="14">搜索 · 分类 · 订阅</text>
+
+  <rect x="648" y="296" width="144" height="77" rx="14" fill="#EAF7EF" stroke="#45A665" stroke-width="1.6"/>
+  <text x="720" y="329" text-anchor="middle" fill="#142B4F" font-family="Noto Sans SC, sans-serif" font-size="19" font-weight="700">统一分发</text>
+  <text x="720" y="353" text-anchor="middle" fill="#526985" font-family="Noto Sans SC, sans-serif" font-size="14">CLI · 下载 · API</text>
+
+  <rect x="488" y="411" width="305" height="87" rx="14" fill="#16345F"/>
+  <text x="640.5" y="446" text-anchor="middle" fill="#FFFFFF" font-family="Noto Sans SC, sans-serif" font-size="19" font-weight="700">一期只做 Skill 主链路</text>
+  <text x="640.5" y="474" text-anchor="middle" fill="#EDF4FF" font-family="Noto Sans SC, sans-serif" font-size="14">注册 → 审核 → 搜索 → 分发</text>
+
+  <line x1="832" y1="332" x2="880" y2="332" stroke="#536575" stroke-width="2.5"/>
+  <polygon points="880,324 903,332 880,340" fill="#536575"/>
+
+  <rect x="904" y="124" width="321" height="416" rx="15" fill="#EEF6FF" stroke="#2582E5" stroke-width="1.7"/>
+  <text x="1064.5" y="165" text-anchor="middle" fill="#142B4F" font-family="Noto Sans SC, sans-serif" font-size="21" font-weight="700">全公司用户与消费场景</text>
+
+  <rect x="940" y="200" width="249" height="64" rx="14" fill="#FFFFFF" stroke="#9EB5D0" stroke-width="1.5"/>
+  <text x="1064.5" y="239" text-anchor="middle" fill="#142B4F" font-family="Noto Sans SC, sans-serif" font-size="16">业务人员：发现与获取</text>
+
+  <rect x="940" y="292" width="249" height="64" rx="14" fill="#FFFFFF" stroke="#9EB5D0" stroke-width="1.5"/>
+  <text x="1064.5" y="332" text-anchor="middle" fill="#142B4F" font-family="Noto Sans SC, sans-serif" font-size="16">开发者：发布与安装</text>
+
+  <rect x="940" y="384" width="249" height="64" rx="14" fill="#FFFFFF" stroke="#9EB5D0" stroke-width="1.5"/>
+  <text x="1064.5" y="424" text-anchor="middle" fill="#142B4F" font-family="Noto Sans SC, sans-serif" font-size="16">治理与运营：审核、权限、审计</text>
+
+  <rect x="136" y="600" width="1008" height="72" rx="14" fill="#FFF9EA" stroke="#F18B00" stroke-width="1.7"/>
+  <text x="640" y="631" text-anchor="middle" fill="#142B4F" font-family="Noto Sans SC, sans-serif" font-size="19" font-weight="700">明确边界</text>
+  <text x="640" y="657" text-anchor="middle" fill="#233D63" font-family="Noto Sans SC, sans-serif" font-size="15">一期不建设 MCP 市场、Agent 在线运行、Workflow 编排、自然语言语义匹配和需求共创；后续以统一 Capability 目录逐步接入</text>
+</svg>

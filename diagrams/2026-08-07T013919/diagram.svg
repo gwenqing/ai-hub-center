@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect x="0" y="0" width="1280" height="720" fill="#f7f9fc"/>
+
+  <text x="48" y="48" font-family="Noto Sans SC" font-size="28" font-weight="700" fill="#182f55">SkillHub｜Skill 发布、审核与分发闭环</text>
+  <text x="48" y="77" font-family="Noto Sans SC" font-size="14" fill="#5f708a">三种发布入口统一进入包校验、安全扫描、人工审核和版本生命周期</text>
+
+  <rect x="48" y="123" width="200" height="72" rx="14" fill="#eaf3ff" stroke="#3b82f6" stroke-width="2"/>
+  <circle cx="76" cy="159" r="12" fill="#3b82f6"/>
+  <text x="76" y="164" text-anchor="middle" font-family="Noto Sans SC" font-size="13" font-weight="700" fill="#ffffff">1</text>
+  <text x="148" y="157" text-anchor="middle" font-family="Noto Sans SC" font-size="20" font-weight="700" fill="#182f55">CLI publish</text>
+  <text x="148" y="181" text-anchor="middle" font-family="Noto Sans SC" font-size="13" fill="#5f708a">开发者推荐入口</text>
+
+  <rect x="48" y="228" width="200" height="72" rx="14" fill="#eaf3ff" stroke="#3b82f6" stroke-width="2"/>
+  <circle cx="76" cy="264" r="12" fill="#3b82f6"/>
+  <text x="76" y="269" text-anchor="middle" font-family="Noto Sans SC" font-size="13" font-weight="700" fill="#ffffff">2</text>
+  <text x="148" y="262" text-anchor="middle" font-family="Noto Sans SC" font-size="20" font-weight="700" fill="#182f55">Web 上传 ZIP</text>
+  <text x="148" y="286" text-anchor="middle" font-family="Noto Sans SC" font-size="13" fill="#5f708a">拖拽发布</text>
+
+  <rect x="48" y="333" width="200" height="72" rx="14" fill="#eaf3ff" stroke="#3b82f6" stroke-width="2"/>
+  <circle cx="76" cy="369" r="12" fill="#3b82f6"/>
+  <text x="76" y="374" text-anchor="middle" font-family="Noto Sans SC" font-size="13" font-weight="700" fill="#ffffff">3</text>
+  <text x="148" y="367" text-anchor="middle" font-family="Noto Sans SC" font-size="20" font-weight="700" fill="#182f55">开放 API</text>
+  <text x="148" y="391" text-anchor="middle" font-family="Noto Sans SC" font-size="13" fill="#5f708a">内部平台自动注册</text>
+
+  <line x1="248" y1="159" x2="304" y2="223" stroke="#536273" stroke-width="3"/>
+  <line x1="300" y1="229" x2="312" y2="232" stroke="#536273" stroke-width="3"/>
+  <line x1="309" y1="220" x2="312" y2="232" stroke="#536273" stroke-width="3"/>
+  <line x1="248" y1="264" x2="300" y2="264" stroke="#536273" stroke-width="3"/>
+  <line x1="300" y1="257" x2="312" y2="264" stroke="#536273" stroke-width="3"/>
+  <line x1="300" y1="271" x2="312" y2="264" stroke="#536273" stroke-width="3"/>
+  <line x1="248" y1="369" x2="304" y2="305" stroke="#536273" stroke-width="3"/>
+  <line x1="300" y1="299" x2="312" y2="296" stroke="#536273" stroke-width="3"/>
+  <line x1="309" y1="308" x2="312" y2="296" stroke="#536273" stroke-width="3"/>
+
+  <rect x="312" y="204" width="200" height="120" rx="14" fill="#ffffff" stroke="#7c8da6" stroke-width="2"/>
+  <circle cx="340" cy="232" r="7" fill="#3b82f6"/>
+  <text x="412" y="241" text-anchor="middle" font-family="Noto Sans SC" font-size="20" font-weight="700" fill="#182f55">Skill 包校验</text>
+  <text x="412" y="270" text-anchor="middle" font-family="Noto Sans SC" font-size="14" fill="#5f708a">SKILL.md · YAML 元数据</text>
+  <text x="412" y="293" text-anchor="middle" font-family="Noto Sans SC" font-size="14" fill="#5f708a">文件类型 · 大小 · 数量 · 签名</text>
+
+  <line x1="512" y1="264" x2="564" y2="264" stroke="#536273" stroke-width="3"/>
+  <line x1="564" y1="257" x2="576" y2="264" stroke="#536273" stroke-width="3"/>
+  <line x1="564" y1="271" x2="576" y2="264" stroke="#536273" stroke-width="3"/>
+
+  <rect x="576" y="204" width="200" height="120" rx="14" fill="#fff7ea" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="604" cy="232" r="7" fill="#f59e0b"/>
+  <text x="676" y="241" text-anchor="middle" font-family="Noto Sans SC" font-size="20" font-weight="700" fill="#182f55">安全扫描</text>
+  <text x="676" y="270" text-anchor="middle" font-family="Noto Sans SC" font-size="14" fill="#5f708a">脚本 · 依赖 · 危险模式</text>
+  <text x="676" y="293" text-anchor="middle" font-family="Noto Sans SC" font-size="14" fill="#5f708a">生成扫描报告与证据</text>
+
+  <line x1="776" y1="264" x2="828" y2="264" stroke="#536273" stroke-width="3"/>
+  <line x1="828" y1="257" x2="840" y2="264" stroke="#536273" stroke-width="3"/>
+  <line x1="828" y1="271" x2="840" y2="264" stroke="#536273" stroke-width="3"/>
+
+  <rect x="840" y="204" width="200" height="120" rx="14" fill="#f3eaff" stroke="#8b5cf6" stroke-width="2"/>
+  <circle cx="868" cy="232" r="7" fill="#8b5cf6"/>
+  <text x="940" y="241" text-anchor="middle" font-family="Noto Sans SC" font-size="20" font-weight="700" fill="#182f55">人工审核</text>
+  <text x="940" y="270" text-anchor="middle" font-family="Noto Sans SC" font-size="14" fill="#5f708a">扫描报告 · 质量 · 权限</text>
+  <text x="940" y="293" text-anchor="middle" font-family="Noto Sans SC" font-size="14" fill="#5f708a">通过 / 驳回 / 退回修改</text>
+
+  <line x1="1040" y1="264" x2="1084" y2="264" stroke="#536273" stroke-width="3"/>
+  <line x1="1084" y1="257" x2="1096" y2="264" stroke="#536273" stroke-width="3"/>
+  <line x1="1084" y1="271" x2="1096" y2="264" stroke="#536273" stroke-width="3"/>
+
+  <rect x="1096" y="204" width="144" height="120" rx="14" fill="#eaf7ed" stroke="#45a461" stroke-width="2"/>
+  <circle cx="1120" cy="232" r="7" fill="#45a461"/>
+  <text x="1168" y="241" text-anchor="middle" font-family="Noto Sans SC" font-size="20" font-weight="700" fill="#182f55">发布上线</text>
+  <text x="1168" y="270" text-anchor="middle" font-family="Noto Sans SC" font-size="14" fill="#5f708a">PUBLISHED</text>
+  <text x="1168" y="293" text-anchor="middle" font-family="Noto Sans SC" font-size="14" fill="#5f708a">更新最新版本</text>
+
+  <line x1="940" y1="324" x2="940" y2="396" stroke="#d32f2f" stroke-width="3" stroke-dasharray="8 7"/>
+  <line x1="933" y1="396" x2="940" y2="408" stroke="#536273" stroke-width="3"/>
+  <line x1="947" y1="396" x2="940" y2="408" stroke="#536273" stroke-width="3"/>
+  <rect x="840" y="408" width="200" height="80" rx="14" fill="#fff1f1" stroke="#e53935" stroke-width="2"/>
+  <circle cx="868" cy="436" r="7" fill="#e53935"/>
+  <text x="940" y="441" text-anchor="middle" font-family="Noto Sans SC" font-size="20" font-weight="700" fill="#182f55">驳回 / 修改</text>
+  <text x="940" y="468" text-anchor="middle" font-family="Noto Sans SC" font-size="14" fill="#5f708a">REJECTED → 重新提交</text>
+
+  <polyline points="840,448 676,448 676,340" fill="none" stroke="#d32f2f" stroke-width="3" stroke-dasharray="8 7"/>
+  <line x1="669" y1="338" x2="676" y2="324" stroke="#536273" stroke-width="3"/>
+  <line x1="683" y1="338" x2="676" y2="324" stroke="#536273" stroke-width="3"/>
+
+  <rect x="48" y="512" width="200" height="124" rx="14" fill="#ffffff" stroke="#9cb1cd" stroke-width="2"/>
+  <text x="148" y="544" text-anchor="middle" font-family="Noto Sans SC" font-size="18" font-weight="700" fill="#182f55">包规范</text>
+  <text x="148" y="572" text-anchor="middle" font-family="Noto Sans SC" font-size="14" fill="#5f708a">单文件 ≤ 10 MB</text>
+  <text x="148" y="595" text-anchor="middle" font-family="Noto Sans SC" font-size="14" fill="#5f708a">总包 ≤ 100 MB</text>
+  <text x="148" y="618" text-anchor="middle" font-family="Noto Sans SC" font-size="14" fill="#5f708a">文件数 ≤ 500</text>
+
+  <line x1="1168" y1="324" x2="1168" y2="540" stroke="#536273" stroke-width="3"/>
+  <line x1="1161" y1="540" x2="1168" y2="552" stroke="#536273" stroke-width="3"/>
+  <line x1="1175" y1="540" x2="1168" y2="552" stroke="#536273" stroke-width="3"/>
+
+  <rect x="312" y="552" width="928" height="84" rx="14" fill="#19345e" stroke="#19345e" stroke-width="2"/>
+  <circle cx="352" cy="594" r="18" fill="#ffffff" fill-opacity="0.14"/>
+  <path d="M343 594 L350 601 L362 586" fill="none" stroke="#ffffff" stroke-width="3"/>
+  <text x="776" y="580" text-anchor="middle" font-family="Noto Sans SC" font-size="20" font-weight="700" fill="#ffffff">发布后的消费与治理</text>
+  <text x="776" y="606" text-anchor="middle" font-family="Noto Sans SC" font-size="13" fill="#ffffff">全文搜索 / 分类浏览 → Web 下载 / CLI install / API 拉取 → 收藏 · 评分 · 订阅 · 安装统计</text>
+  <text x="776" y="626" text-anchor="middle" font-family="Noto Sans SC" font-size="13" fill="#ffffff">→ 举报 · 隐藏 · 下架 · 归档 · 审计追溯</text>
+</svg>

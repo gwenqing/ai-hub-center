@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="900" viewBox="0 0 1280 900">
+  <rect x="0" y="0" width="1280" height="900" fill="#f7f9fc"/>
+
+  <text x="48" y="48" font-family="Noto Sans SC" font-size="28" font-weight="700" fill="#182f55">SkillHub｜高密区 / 低密区隔离部署与单向分发</text>
+  <text x="48" y="76" font-family="Noto Sans SC" font-size="14" fill="#5f708a">同一内容可关联，但传输方式是“低密导出包 → 高密重新发布”，不是数据库同步或双向复制</text>
+
+  <rect x="36" y="100" width="490" height="632" rx="16" fill="#ebf5ff" stroke="#2384e8" stroke-width="2"/>
+  <circle cx="64" cy="128" r="8" fill="#2384e8"/>
+  <text x="281" y="133" text-anchor="middle" font-family="Noto Sans SC" font-size="21" font-weight="700" fill="#182f55">低密区</text>
+  <text x="281" y="161" text-anchor="middle" font-family="Noto Sans SC" font-size="13" fill="#5f708a">独立账号域、应用、数据、日志和密钥</text>
+
+  <rect x="64" y="183" width="432" height="77" rx="14" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+  <circle cx="92" cy="221" r="7" fill="#3b82f6"/>
+  <text x="280" y="216" text-anchor="middle" font-family="Noto Sans SC" font-size="20" font-weight="700" fill="#182f55">Web / CLI / API / Server / Scanner</text>
+  <text x="280" y="242" text-anchor="middle" font-family="Noto Sans SC" font-size="13" fill="#5f708a">Skill 正常注册、审核、发布与使用</text>
+
+  <rect x="64" y="284" width="432" height="117" rx="14" fill="#eaf7ed" stroke="#45a461" stroke-width="2"/>
+  <circle cx="92" cy="314" r="7" fill="#45a461"/>
+  <text x="280" y="318" text-anchor="middle" font-family="Noto Sans SC" font-size="20" font-weight="700" fill="#182f55">跨区分发控制台</text>
+  <text x="280" y="348" text-anchor="middle" font-family="Noto Sans SC" font-size="15" fill="#182f55">1. 提交传输申请　2. 安全 / 业务审批　3. 冻结版本</text>
+  <text x="280" y="378" text-anchor="middle" font-family="Noto Sans SC" font-size="15" fill="#182f55">4. 生成 manifest　5. 计算哈希　6. 使用低密区私钥签名</text>
+
+  <rect x="64" y="429" width="432" height="88" rx="14" fill="#fff7ea" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="92" cy="457" r="7" fill="#f59e0b"/>
+  <text x="280" y="464" text-anchor="middle" font-family="Noto Sans SC" font-size="20" font-weight="700" fill="#182f55">Export Worker</text>
+  <text x="280" y="492" text-anchor="middle" font-family="Noto Sans SC" font-size="13" fill="#5f708a">输出不可变签名包，不直接连接高密数据库或 API</text>
+
+  <rect x="64" y="544" width="432" height="84" rx="14" fill="#ffffff" stroke="#7c8da6" stroke-width="2"/>
+  <circle cx="92" cy="572" r="7" fill="#7c8da6"/>
+  <text x="280" y="579" text-anchor="middle" font-family="Noto Sans SC" font-size="20" font-weight="700" fill="#182f55">低密区本地底座</text>
+  <text x="280" y="607" text-anchor="middle" font-family="Noto Sans SC" font-size="13" fill="#5f708a">PostgreSQL / Redis / S3 / 密钥 / 传输台账</text>
+
+  <rect x="64" y="656" width="432" height="48" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="280" y="686" text-anchor="middle" font-family="Noto Sans SC" font-size="13" fill="#5f708a">出区记录：approvalId + coordinate + version + contentHash</text>
+
+  <rect x="756" y="100" width="488" height="632" rx="16" fill="#fff1f1" stroke="#e53935" stroke-width="2"/>
+  <circle cx="784" cy="128" r="8" fill="#e53935"/>
+  <text x="1000" y="133" text-anchor="middle" font-family="Noto Sans SC" font-size="21" font-weight="700" fill="#182f55">高密区</text>
+  <text x="1000" y="161" text-anchor="middle" font-family="Noto Sans SC" font-size="13" fill="#5f708a">独立网络、账号域、应用、数据、日志和密钥</text>
+
+  <rect x="784" y="183" width="432" height="77" rx="14" fill="#ffffff" stroke="#ef4444" stroke-width="2"/>
+  <circle cx="812" cy="221" r="7" fill="#ef4444"/>
+  <text x="1000" y="216" text-anchor="middle" font-family="Noto Sans SC" font-size="20" font-weight="700" fill="#182f55">内网 Web / API / Server / Scanner</text>
+  <text x="1000" y="242" text-anchor="middle" font-family="Noto Sans SC" font-size="13" fill="#5f708a">高密内容只在高密区发布与使用</text>
+
+  <rect x="784" y="284" width="432" height="117" rx="14" fill="#fff7ea" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="812" cy="314" r="7" fill="#f59e0b"/>
+  <text x="1000" y="318" text-anchor="middle" font-family="Noto Sans SC" font-size="20" font-weight="700" fill="#182f55">隔离导入区</text>
+  <text x="1000" y="348" text-anchor="middle" font-family="Noto Sans SC" font-size="15" fill="#182f55">1. 接收签名包　2. 验签与哈希校验　3. 需等检查</text>
+  <text x="1000" y="378" text-anchor="middle" font-family="Noto Sans SC" font-size="15" fill="#182f55">4. 高密区重新扫描　5. 人工复核　6. 本地发布</text>
+
+  <rect x="784" y="429" width="432" height="88" rx="14" fill="#fff1f1" stroke="#ef4444" stroke-width="2"/>
+  <circle cx="812" cy="457" r="7" fill="#ef4444"/>
+  <text x="1000" y="464" text-anchor="middle" font-family="Noto Sans SC" font-size="20" font-weight="700" fill="#182f55">Import Worker</text>
+  <text x="1000" y="492" text-anchor="middle" font-family="Noto Sans SC" font-size="13" fill="#5f708a">建立本地副本与来源映射，不保留回写通道</text>
+
+  <rect x="784" y="544" width="432" height="84" rx="14" fill="#ffffff" stroke="#7c8da6" stroke-width="2"/>
+  <circle cx="812" cy="572" r="7" fill="#7c8da6"/>
+  <text x="1000" y="579" text-anchor="middle" font-family="Noto Sans SC" font-size="20" font-weight="700" fill="#182f55">高密区本地底座</text>
+  <text x="1000" y="607" text-anchor="middle" font-family="Noto Sans SC" font-size="13" fill="#5f708a">PostgreSQL / Redis / S3 / 密钥 / 导入台账</text>
+
+  <rect x="784" y="656" width="432" height="48" rx="12" fill="#ffffff" stroke="#ef4444" stroke-width="2"/>
+  <text x="1000" y="686" text-anchor="middle" font-family="Noto Sans SC" font-size="13" fill="#5f708a">高密日志、附件、反馈、统计、衍生内容禁止外流</text>
+
+  <rect x="544" y="240" width="192" height="240" rx="14" fill="#ffffff" stroke="#2e7d4f" stroke-width="2"/>
+  <circle cx="640" cy="272" r="14" fill="#eaf7ed" stroke="#2e7d4f" stroke-width="2"/>
+  <line x1="634" y1="272" x2="646" y2="272" stroke="#2e7d4f" stroke-width="2"/>
+  <line x1="642" y1="268" x2="646" y2="272" stroke="#2e7d4f" stroke-width="2"/>
+  <line x1="642" y1="276" x2="646" y2="272" stroke="#2e7d4f" stroke-width="2"/>
+  <text x="640" y="311" text-anchor="middle" font-family="Noto Sans SC" font-size="20" font-weight="700" fill="#182f55">单向交换边界</text>
+  <text x="640" y="346" text-anchor="middle" font-family="Noto Sans SC" font-size="13" fill="#5f708a">单向网闸</text>
+  <text x="640" y="379" text-anchor="middle" font-family="Noto Sans SC" font-size="13" fill="#5f708a">或审批后的离线介质</text>
+  <text x="640" y="412" text-anchor="middle" font-family="Noto Sans SC" font-size="13" fill="#5f708a">只传不可变签名包</text>
+  <text x="640" y="445" text-anchor="middle" font-family="Noto Sans SC" font-size="13" fill="#5f708a">不传查询、日志、反馈</text>
+  <text x="640" y="471" text-anchor="middle" font-family="Noto Sans SC" font-size="13" fill="#5f708a">全链路留痕</text>
+
+  <polyline points="496,472 544,432 736,432 784,472" fill="none" stroke="#2e7d4f" stroke-width="4"/>
+  <line x1="771" y1="459" x2="784" y2="472" stroke="#2e7d4f" stroke-width="4"/>
+  <line x1="770" y1="476" x2="784" y2="472" stroke="#2e7d4f" stroke-width="4"/>
+  <text x="640" y="510" text-anchor="middle" font-family="Noto Sans SC" font-size="19" font-weight="700" fill="#182f55">仅允许 低密 → 高密</text>
+
+  <polyline points="784,579 714,614 566,614 496,579" fill="none" stroke="#d32f2f" stroke-width="4" stroke-dasharray="10 8"/>
+  <line x1="627" y1="603" x2="653" y2="625" stroke="#d32f2f" stroke-width="4"/>
+  <line x1="653" y1="603" x2="627" y2="625" stroke="#d32f2f" stroke-width="4"/>
+  <rect x="532" y="628" width="216" height="50" rx="10" fill="#f7f9fc"/>
+  <text x="640" y="649" text-anchor="middle" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#182f55">高密 → 低密</text>
+  <text x="640" y="670" text-anchor="middle" font-family="Noto Sans SC" font-size="15" font-weight="700" fill="#182f55">无接口、无路由、无回传</text>
+
+  <rect x="36" y="763" width="1208" height="78" rx="14" fill="#19345e" stroke="#19345e" stroke-width="2"/>
+  <circle cx="80" cy="802" r="18" fill="#ffffff" fill-opacity="0.14"/>
+  <line x1="72" y1="802" x2="78" y2="808" stroke="#ffffff" stroke-width="3"/>
+  <line x1="78" y1="808" x2="90" y2="793" stroke="#ffffff" stroke-width="3"/>
+  <text x="640" y="794" text-anchor="middle" font-family="Noto Sans SC" font-size="20" font-weight="700" fill="#ffffff">跨区关联而非跨区共享</text>
+  <text x="640" y="824" text-anchor="middle" font-family="Noto Sans SC" font-size="14" fill="#ffffff">namespace + skillSlug + version + contentHash + sourceZone 建立来源映射；两区分别拥有本地 ID、本地状态和本地数据</text>
+
+  <text x="48" y="875" font-family="Noto Sans SC" font-size="13" fill="#5f708a">必须新增：跨区分发控制台、Export Worker、Import Worker、签名密钥、隔离暂存区、传输台账与幂等映射</text>
+</svg>

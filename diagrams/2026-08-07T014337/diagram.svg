@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="900" viewBox="0 0 1280 900">
+  <rect x="0" y="0" width="1280" height="900" fill="#F5F7FB"/>
+
+  <text x="48" y="48" fill="#172B4D" font-family="Noto Sans SC, sans-serif" font-size="28" font-weight="700">SkillHub｜技术架构（现有基座 + 跨区分发增量）</text>
+
+  <!-- frontend and access -->
+  <rect x="48" y="80" width="1184" height="84" rx="12" fill="#E8F2FF" stroke="#3B82F6" stroke-width="2"/>
+  <text x="640" y="112" text-anchor="middle" fill="#172B4D" font-family="Noto Sans SC, sans-serif" font-size="18" font-weight="700">前端与接入</text>
+  <text x="640" y="143" text-anchor="middle" fill="#172B4D" font-family="Noto Sans SC, sans-serif" font-size="15">React 19 · TypeScript · Vite · Nginx · Spring Security · 飞书 OAuth2 · Device Flow · API Token</text>
+  <line x1="640" y1="164" x2="640" y2="196" stroke="#536273" stroke-width="4"/>
+
+  <!-- modular monolith -->
+  <rect x="48" y="196" width="1184" height="312" rx="12" fill="#FFFFFF" stroke="#879BB5" stroke-width="1.6"/>
+  <text x="640" y="227" text-anchor="middle" fill="#172B4D" font-family="Noto Sans SC, sans-serif" font-size="20" font-weight="700">Java 21 · Spring Boot 3.2.3｜模块化单体</text>
+
+  <rect x="72" y="256" width="216" height="96" rx="12" fill="#EEF0FF" stroke="#6366F1" stroke-width="2"/>
+  <text x="180" y="288" text-anchor="middle" fill="#172B4D" font-family="Noto Sans SC, sans-serif" font-size="18" font-weight="700">skillhub-app</text>
+  <text x="180" y="315" text-anchor="middle" fill="#53657D" font-family="Noto Sans SC, sans-serif" font-size="13">Controller · App Service</text>
+  <text x="180" y="337" text-anchor="middle" fill="#53657D" font-family="Noto Sans SC, sans-serif" font-size="13">Query · Task · SSE</text>
+
+  <rect x="308" y="256" width="216" height="96" rx="12" fill="#E8F5EA" stroke="#45A564" stroke-width="2"/>
+  <text x="416" y="288" text-anchor="middle" fill="#172B4D" font-family="Noto Sans SC, sans-serif" font-size="18" font-weight="700">skillhub-domain</text>
+  <text x="416" y="315" text-anchor="middle" fill="#53657D" font-family="Noto Sans SC, sans-serif" font-size="13">Skill · Namespace · Review</text>
+  <text x="416" y="337" text-anchor="middle" fill="#53657D" font-family="Noto Sans SC, sans-serif" font-size="13">Lifecycle · Audit</text>
+
+  <rect x="544" y="256" width="216" height="96" rx="12" fill="#FFF3E5" stroke="#F59E0B" stroke-width="2"/>
+  <text x="652" y="288" text-anchor="middle" fill="#172B4D" font-family="Noto Sans SC, sans-serif" font-size="18" font-weight="700">skillhub-auth</text>
+  <text x="652" y="315" text-anchor="middle" fill="#53657D" font-family="Noto Sans SC, sans-serif" font-size="13">Security · RBAC · OAuth</text>
+  <text x="652" y="337" text-anchor="middle" fill="#53657D" font-family="Noto Sans SC, sans-serif" font-size="13">Session · Token</text>
+
+  <rect x="780" y="256" width="216" height="96" rx="12" fill="#E5FAF8" stroke="#14B8A6" stroke-width="2"/>
+  <text x="888" y="288" text-anchor="middle" fill="#172B4D" font-family="Noto Sans SC, sans-serif" font-size="18" font-weight="700">search / storage</text>
+  <text x="888" y="315" text-anchor="middle" fill="#53657D" font-family="Noto Sans SC, sans-serif" font-size="13">PostgreSQL Full Text</text>
+  <text x="888" y="337" text-anchor="middle" fill="#53657D" font-family="Noto Sans SC, sans-serif" font-size="13">LocalFile · S3 SPI</text>
+
+  <rect x="1016" y="256" width="192" height="96" rx="12" fill="#EDF2F7" stroke="#7C8FA8" stroke-width="2"/>
+  <text x="1112" y="288" text-anchor="middle" fill="#172B4D" font-family="Noto Sans SC, sans-serif" font-size="18" font-weight="700">infra / notify</text>
+  <text x="1112" y="315" text-anchor="middle" fill="#53657D" font-family="Noto Sans SC, sans-serif" font-size="13">JPA · Flyway</text>
+  <text x="1112" y="337" text-anchor="middle" fill="#53657D" font-family="Noto Sans SC, sans-serif" font-size="13">SSE · Email</text>
+
+  <!-- incremental integration zone -->
+  <rect x="72" y="384" width="832" height="92" rx="12" fill="#FFF2F2" stroke="#EF4444" stroke-width="1.6" stroke-dasharray="8 7"/>
+  <text x="488" y="414" text-anchor="middle" fill="#172B4D" font-family="Noto Sans SC, sans-serif" font-size="18" font-weight="700">skillhub-integration / zone-transfer（跨区部署必需，当前待实现）</text>
+  <text x="488" y="442" text-anchor="middle" fill="#172B4D" font-family="Noto Sans SC, sans-serif" font-size="14">transfer-request · approval · export · import · manifest · signature · mapping · ledger · retry</text>
+  <text x="488" y="465" text-anchor="middle" fill="#53657D" font-family="Noto Sans SC, sans-serif" font-size="13">外部 SDK、签名、重试和同步编排不进入 domain；由 App Service / Worker 编排</text>
+
+  <rect x="928" y="384" width="280" height="92" rx="12" fill="#FFF0F0" stroke="#EF4444" stroke-width="2"/>
+  <text x="1068" y="416" text-anchor="middle" fill="#172B4D" font-family="Noto Sans SC, sans-serif" font-size="18" font-weight="700">安全扫描器</text>
+  <text x="1068" y="444" text-anchor="middle" fill="#172B4D" font-family="Noto Sans SC, sans-serif" font-size="15">Python · FastAPI</text>
+  <text x="1068" y="467" text-anchor="middle" fill="#53657D" font-family="Noto Sans SC, sans-serif" font-size="13">导入包必须在高密区重扫</text>
+
+  <line x1="640" y1="508" x2="640" y2="544" stroke="#536273" stroke-width="4"/>
+
+  <!-- deployment zones -->
+  <rect x="48" y="544" width="568" height="168" rx="12" fill="#E9F5FF" stroke="#2087C9" stroke-width="2"/>
+  <text x="332" y="577" text-anchor="middle" fill="#172B4D" font-family="Noto Sans SC, sans-serif" font-size="18" font-weight="700">低密区实例</text>
+  <text x="80" y="613" fill="#172B4D" font-family="Noto Sans SC, sans-serif" font-size="15">• Export Worker：冻结版本、生成 manifest、哈希、签名</text>
+  <text x="80" y="646" fill="#172B4D" font-family="Noto Sans SC, sans-serif" font-size="15">• 本地 PostgreSQL / Redis / S3 / 密钥 / 审计台账</text>
+  <text x="80" y="679" fill="#172B4D" font-family="Noto Sans SC, sans-serif" font-size="15">• 仅生成经审批的不可变传输包</text>
+
+  <rect x="664" y="544" width="568" height="168" rx="12" fill="#FFF0F0" stroke="#DC2626" stroke-width="2"/>
+  <text x="948" y="577" text-anchor="middle" fill="#172B4D" font-family="Noto Sans SC, sans-serif" font-size="18" font-weight="700">高密区实例</text>
+  <text x="696" y="613" fill="#172B4D" font-family="Noto Sans SC, sans-serif" font-size="15">• Import Worker：隔离接收、验签、幂等、重扫、本地发布</text>
+  <text x="696" y="646" fill="#172B4D" font-family="Noto Sans SC, sans-serif" font-size="15">• 本地 PostgreSQL / Redis / S3 / 密钥 / 审计台账</text>
+  <text x="696" y="679" fill="#172B4D" font-family="Noto Sans SC, sans-serif" font-size="15">• 不提供高密到低密的导出接口和网络路由</text>
+
+  <!-- boundary bar and footnote -->
+  <rect x="48" y="744" width="1184" height="84" rx="12" fill="#19345C" stroke="#19345C" stroke-width="2"/>
+  <text x="48" y="860" fill="#53657D" font-family="Noto Sans SC, sans-serif" font-size="13">现有七模块继续保留；跨区分发增加 integration / worker 能力，不把两区做成共享数据库或双向平台同步</text>
+</svg>
